@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti · Corsini Ceramiche, Capriolo (BS)</title>
+<meta name="description" content="Corsini Ceramiche, via per Calepio 214, Capriolo (BS). Telefono 030 7364273, info@corsiniceramiche.it. Aperti dal lunedì al sabato, 8:00-12:30 e 14:00-19:30.">
+<!-- ANTEPRIMA PAGINA CONTATTI (03/12/2026). Orari dal sito ufficiale; punto sulla mappa dalla scheda Google. -->
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .cx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 100svh; }
+  .cx .l { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--hh) + 50px) var(--pad) 50px; }
+  .cx h1 { margin: 22px 0 18px; font-size: clamp(56px, min(6.4vw, 11vh), 120px); }
+  .cx h1 .it { color: var(--red); }
+  .cx .lead { max-width: 30em; color: var(--ink2); font-size: 17px; margin-bottom: 30px; }
+  .now { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 14px 8px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; margin-bottom: 26px; }
+  .now i { width: 9px; height: 9px; border-radius: 50%; background: #2E9D5B; box-shadow: 0 0 0 4px rgba(46,157,91,.18); }
+  .now.off i { background: var(--red); box-shadow: 0 0 0 4px rgba(210,20,28,.15); }
+  .rows { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 120px 1fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .row dt { color: var(--mute); font-size: 14px; }
+  .row dd { font-size: 17px; }
+  .row dd small { display: block; color: var(--mute); font-size: 14px; }
+  .row .go { font-size: 14px; font-weight: 600; border-bottom: 1.5px solid var(--red); padding-bottom: 2px; white-space: nowrap; }
+  .hours { display: grid; grid-template-columns: auto auto; gap: 4px 18px; font-size: 15.5px; }
+  .hours span.today { font-weight: 700; color: var(--ink); }
+  .cx .acts { display: flex; gap: 26px; align-items: center; margin-top: 30px; }
+  .cx .map { position: relative; }
+  #map { position: absolute; inset: 0; background: #e8e4dc; }
+  .leaflet-container { font-family: 'Albert Sans', sans-serif; }
+  .leaflet-bar a { width: 38px !important; height: 38px !important; line-height: 38px !important; }
+  .pinM { position: relative; width: 58px; height: 70px; }
+  .pinM .b { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); box-shadow: 0 14px 30px -10px rgba(120,10,15,.7); }
+  .pinM svg { position: absolute; left: 11px; top: 17px; width: 36px; } .pinM svg .rd { fill: #fff; } .pinM svg .wh { fill: rgba(255,255,255,.25); }
+  .maphint { position: absolute; z-index: 500; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 14px; border-radius: 99px; background: rgba(21,19,17,.82); color: #fff; font-size: 12.5px; pointer-events: none; transition: opacity .4s; white-space: nowrap; }
+  .maphint.gone { opacity: 0; }
+  .bring { padding: clamp(90px, 13vh, 150px) var(--pad); background: var(--paper); }
+  .bring h2 { margin: 22px 0 46px; font-size: clamp(44px, 5vw, 88px); } .bring h2 .it { color: var(--red); }
+  .bring ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: b; }
+  .bring li { padding: 30px 28px; border-radius: 8px; background: #fff; border: 1px solid #E6E0D6; }
+  .bring li b { display: block; font: 800 24px/1.05 'Archivo'; font-stretch: 85%; text-transform: uppercase; margin-bottom: 12px; }
+  .bring li p { color: var(--ink2); font-size: 15.5px; }
+  @media (max-width: 960px) { .cx, .bring ol { grid-template-columns: 1fr; } .cx .map { height: 460px; } .row { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+</head>
+<body>
+<div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
+<header class="top" id="top">
+  <a class="logo" href="home.html" aria-label="Corsini Ceramiche, torna alla home"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a>
+  <nav aria-label="Principale"><div class="dd"><a href="home.html">Home</a><div class="ddm"><a href="home.html#mestiere">Come lavoriamo</a><a href="home.html#distingue">Chi siamo</a><a href="home.html#materiali">I materiali</a><a href="home.html#stanza">Prova i materiali</a><a href="home.html#lavori">Lavori</a><a href="home.html#recensioni">Recensioni</a><a href="home.html#contatti">Dove siamo</a></div></div><a href="catalogo.html">Catalogo</a><a href="storia.html">La storia</a><a href="contatti.html" class="here" aria-current="page">Contatti</a></nav>
+  <a class="btn" href="tel:+390307364273">Chiamaci <i></i></a><a class="btn only-desk" href="https://www.google.com/maps/dir/?api=1&destination=Corsini+Ceramiche+Via+per+Calepio+214+Capriolo" target="_blank" rel="noopener">Come arrivare <i></i></a>
+</header>
+
+<main>
+  <section class="cx">
+    <div class="l">
+      <p class="eyebrow">Contatti</p>
+      <h1><span class="ln"><span>Passa</span></span><span class="ln"><span class="it">a trovarci.</span></span></h1>
+      <p class="lead" data-in>In sala mostre ti seguiamo dalla scelta del materiale al progetto della posa. Per un preventivo chiamaci o scrivici, oppure passa negli orari di apertura.</p>
+      <p class="now" id="now" data-in><i></i><span id="nowTxt">Orari</span></p>
+      <dl class="rows" data-in="1">
+        <div class="row"><dt>Indirizzo</dt><dd>Via per Calepio 214<small>25031 Capriolo (BS), località Porto, sull'Oglio</small></dd><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Corsini+Ceramiche+Via+per+Calepio+214+Capriolo" target="_blank" rel="noopener">Come arrivare</a></div>
+        <div class="row"><dt>Telefono</dt><dd><a href="tel:+390307364273">030 7364273</a><small>anche fax</small></dd><a class="go" href="tel:+390307364273">Chiama</a></div>
+        <div class="row"><dt>Email</dt><dd><a href="mailto:info@corsiniceramiche.it">info@corsiniceramiche.it</a></dd><a class="go" href="mailto:info@corsiniceramiche.it?subject=Richiesta%20preventivo">Scrivi</a></div>
+        <div class="row"><dt>Orari</dt><dd><div class="hours" id="hours"></div></dd><span></span></div>
+      </dl>
+      <div class="acts" data-in="2"><a class="btn" href="tel:+390307364273">Chiamaci per un preventivo <i></i></a><a class="lnk" href="mailto:info@corsiniceramiche.it?subject=Richiesta%20preventivo">Scrivici una email</a></div>
+    </div>
+    <div class="map" id="mapBox"><div id="map" aria-label="Mappa: Corsini Ceramiche, via per Calepio 214, Capriolo"></div><p class="maphint" id="mapHint">Clicca sulla mappa per ingrandire con la rotella</p></div>
+  </section>
+
+  <section class="bring">
+    <p class="eyebrow">Prima di venire</p>
+    <h2><span class="ln"><span>Cosa portare</span></span><span class="ln"><span class="it">in sala mostre.</span></span></h2>
+    <ol>
+      <li data-in><b>La pianta della casa</b><p>Anche disegnata a mano, con le misure delle stanze: su quella progettiamo insieme formati e schema di posa.</p></li>
+      <li data-in="1"><b>Qualche foto</b><p>Delle stanze come sono oggi, dei mobili che restano e della luce: aiutano a scegliere colori e finiture.</p></li>
+      <li data-in="2"><b>Le tue idee</b><p>Immagini che ti piacciono, materiali che hai visto, un budget indicativo. Partiamo da lì e ti proponiamo le alternative.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="r1"><a class="logo" href="home.html"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a><p class="motto2">Esperienza, qualità e competenza.</p></div>
+  <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · P.IVA <span class="todo">da chiedere</span> · Privacy · Cookie</span></div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import { $, reveal, CELLS, reduce } from './site.js';
+reveal();
+
+/* orari dal sito ufficiale: lunedì-sabato 8:00-12:30 e 14:00-19:30; "aperto ora" calcolato sull'ora italiana */
+const DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'], SLOTS = [[8 * 60, 12 * 60 + 30], [14 * 60, 19 * 60 + 30]];
+const it = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' })), d = (it.getDay() + 6) % 7, m = it.getHours() * 60 + it.getMinutes();
+$('#hours').innerHTML = DAYS.map((n, i) => `<span class="${i === d ? 'today' : ''}">${n}</span><span class="${i === d ? 'today' : ''}">${i < 6 ? '8:00 – 12:30 · 14:00 – 19:30' : 'Chiuso'}</span>`).join('');
+const open = d < 6 && SLOTS.some(([a, b]) => m >= a && m < b), hh = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+let txt = 'Aperto ora';
+if (open) { const s = SLOTS.find(([a, b]) => m >= a && m < b); txt = `Aperto ora · chiude alle ${hh(s[1])}`; }
+else { const later = d < 6 ? SLOTS.find(([a]) => m < a) : null; txt = later ? `Chiuso ora · riapre alle ${hh(later[0])}` : `Chiuso ora · riapre ${d >= 5 ? 'lunedì' : 'domani'} alle 8:00`; }
+$('#nowTxt').textContent = txt; $('#now').classList.toggle('off', !open);
+
+/* mappa a colori, la rotella ingrandisce solo dopo un clic */
+(function map() { if (!window.L) return; const at = [45.648628, 9.9177691];
+  const mp = L.map('map', { center: [45.6475, 9.9135], zoom: 15, minZoom: 9, scrollWheelZoom: false, wheelPxPerZoomLevel: 90, zoomControl: false });
+  /* mappa realistica: foto satellitare, con sopra strade e nomi dei luoghi */
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Foto &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19 }).addTo(mp);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .75 }).addTo(mp);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(mp);
+  L.control.zoom({ position: 'bottomright' }).addTo(mp);
+  const icon = L.divIcon({ className: '', html: `<div class="pinM"><span class="b"></span><svg viewBox="0 0 122 38">${CELLS.map((k) => `<path class="${k.red ? 'rd' : 'wh'}" d="M${k.p.map((q) => q.join(' ')).join(' L')}Z"/>`).join('')}</svg></div>`, iconSize: [58, 70], iconAnchor: [29, 70] });
+  L.marker(at, { icon, title: 'Corsini Ceramiche' }).addTo(mp);
+  const box = $('#mapBox'), on = (v) => { v ? mp.scrollWheelZoom.enable() : mp.scrollWheelZoom.disable(); v ? box.setAttribute('data-lenis-prevent', '') : box.removeAttribute('data-lenis-prevent'); $('#mapHint').classList.toggle('gone', v); };
+  mp.on('click', () => on(true)); box.addEventListener('mouseleave', () => on(false));
+  if (!reduce) setTimeout(() => mp.flyTo([45.6482, 9.9165], 16, { duration: 2 }), 600);
+})();
+</script>
+</body>
+</html>

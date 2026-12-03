@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La nostra storia · Corsini Ceramiche, dal bilancèr alla sala mostre</title>
+<meta name="description" content="Un secolo di storia: dalle mattonelle stampate a mano con il bilancèr, alla fabbrica sull'Oglio del 1953, fino alla sala mostre di Capriolo.">
+<!-- ANTEPRIMA PAGINA STORIA (03/12/2026). Film a fermate come Gincana: bilancèr + 4 clip Flow incatenate (03/12), le foto vere dell'azienda come stampe; definitivo poi con kie.ai. -->
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+<style>
+  body { background: #0d0b09; }
+  .film { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #0d0b09; color: #fff; }
+  .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .film .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,8,6,.78) 0%, rgba(10,8,6,.38) 40%, rgba(10,8,6,0) 64%), linear-gradient(0deg, rgba(10,8,6,.6), rgba(10,8,6,0) 34%); }
+  .film .dim { position: absolute; inset: 0; background: #0d0b09; opacity: 0; transition: opacity 1.2s var(--io); pointer-events: none; }
+  .film.print-on .dim { opacity: .72; }
+  /* le foto vere dell'azienda: intere, senza filtri, come stampe appoggiate sopra il film */
+  .print { position: absolute; z-index: 2; right: calc(var(--pad) + 40px); top: 50%; width: min(46vw, 760px); transform: translateY(-50%); pointer-events: none; }
+  .print figure { display: grid; gap: 12px; opacity: 0; transform: translateY(40px) rotate(1.2deg); transition: opacity .8s, transform 1.2s var(--out); }
+  .print figure.on { opacity: 1; transform: none; transition-delay: .25s; }
+  .print figure + figure { position: absolute; inset: 0 0 auto; }
+  .print img { width: 100%; max-height: 58vh; object-fit: contain; object-position: center; padding: 10px; background: #F4EFE6; box-shadow: 0 50px 90px -30px rgba(0,0,0,.85); }
+  .print figcaption { font-size: 13px; color: rgba(250,248,244,.65); text-align: center; }
+  .chap { position: absolute; z-index: 3; left: var(--pad); bottom: 15vh; width: min(640px, 44vw); pointer-events: none; --d: 1; }
+  .chap.intro { width: min(860px, 70vw); }
+  .chap .k { display: inline-block; padding: 7px 11px; border-radius: 3px; background: var(--red); color: #fff; font: 700 11.5px/1 'Albert Sans'; letter-spacing: .18em; text-transform: uppercase; }
+  .chap h1, .chap h2 { margin: 20px 0 18px; font-size: clamp(46px, 5.2vw, 96px); }
+  .chap h1 { font-size: clamp(64px, 9vw, 170px); }
+  .chap .it { color: var(--red); }
+  .chap p { font-size: 17.5px; line-height: 1.62; color: rgba(255,255,255,.9); max-width: 31em; }
+  .chap .sub { font: italic 400 clamp(30px, 3vw, 50px)/1.1 'Instrument Serif'; color: #fff; }
+  .chap .acts { display: flex; gap: 24px; align-items: center; margin-top: 28px; pointer-events: auto; }
+  .chap .lnk { color: #fff; }
+  .chap .k, .chap p, .chap .acts { opacity: 0; transform: translateY(calc(28px * var(--d))); transition: opacity .5s, transform .8s var(--io); }
+  .chap .ln > span { transform: translateY(calc(140% * var(--d))); transition: transform .8s var(--io); }
+  .chap.on { --d: 0; }
+  .chap.on .k, .chap.on p, .chap.on .acts { opacity: 1; transition: opacity .9s .25s, transform 1.2s var(--out) .2s; }
+  .chap.on .ln > span { transition: transform 1.2s var(--out) .08s; }
+  .chap.on .ln:nth-child(2) > span { transition-delay: .17s; }
+  .yr { position: absolute; z-index: 3; right: var(--pad); bottom: 26px; overflow: hidden; padding: 0 .04em .08em 0; font: 800 clamp(90px, 11vw, 190px)/.9 'Archivo'; font-stretch: 75%; letter-spacing: -.03em; color: #fff; pointer-events: none; }
+  .yr span { display: block; transition: transform .9s var(--out), opacity .5s; }
+  .yr span.out { transform: translateY(100%); opacity: 0; }
+  .dots2 { position: absolute; z-index: 3; right: var(--pad); top: 50%; transform: translateY(-50%); display: grid; gap: 14px; }
+  .dots2 i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); transform: scale(var(--s, 1)); transition: transform .6s var(--out), background-color .4s; }
+  .dots2 i.on { --s: 1.5; background: #fff; }
+  .film.print-on .dots2 { opacity: 0; }
+  .hint { position: absolute; z-index: 3; left: 50%; bottom: 30px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font: 600 11px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; color: #fff; opacity: .8; transition: opacity .6s; }
+  .hint::after { content: ''; width: 1px; height: 34px; background: linear-gradient(#fff, transparent); animation: drip 1.8s var(--io) infinite; transform-origin: top; }
+  .hint.gone { opacity: 0; }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .film .skip { position: absolute; z-index: 4; left: var(--pad); bottom: 28px; height: 38px; padding: 0 16px; border-radius: 99px; background: rgba(250,248,244,.14); border: 1px solid rgba(250,248,244,.28); color: #fff; font-size: 13px; font-weight: 600; backdrop-filter: blur(10px); transition: background-color .3s, color .3s; }
+  .film .skip:hover { background: #fff; color: var(--ink); }
+  .next { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: clamp(90px, 13vh, 140px) var(--pad); background: var(--white); }
+  .next a { display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; padding: 34px; border-radius: 8px; background: var(--paper); transition: background-color .5s, color .5s; }
+  .next a:hover { background: var(--ink); color: var(--white); }
+  .next small { font: 600 11px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .next b { font: 800 clamp(40px, 4.4vw, 76px)/.95 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .next em { font: italic 400 26px/1.2 'Instrument Serif'; color: var(--red); }
+  @media (max-width: 960px) { .chap, .chap.intro { width: auto; right: var(--pad); } .print { left: var(--pad); right: var(--pad); width: auto; top: calc(var(--hh) + 30px); transform: none; } .next { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
+<header class="top on-dark" id="top">
+  <a class="logo" href="home.html" aria-label="Corsini Ceramiche, torna alla home"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a>
+  <nav aria-label="Principale"><div class="dd"><a href="home.html">Home</a><div class="ddm"><a href="home.html#mestiere">Come lavoriamo</a><a href="home.html#distingue">Chi siamo</a><a href="home.html#materiali">I materiali</a><a href="home.html#stanza">Prova i materiali</a><a href="home.html#lavori">Lavori</a><a href="home.html#recensioni">Recensioni</a><a href="home.html#contatti">Dove siamo</a></div></div><a href="catalogo.html">Catalogo</a><a href="storia.html" class="here" aria-current="page">La storia</a><a href="contatti.html">Contatti</a></nav>
+  <a class="btn" href="contatti.html">Richiedi un preventivo <i></i></a>
+</header>
+
+<main>
+  <section class="film dark" id="film" aria-label="La nostra storia">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <i class="shade"></i><i class="dim"></i>
+    <div class="print" aria-hidden="true">
+      <figure data-p="3"><img src="./img/materiale/wp-content_themes_corsiniceramiche_immagini_azienda2.jpg" alt="Il capannone Corsini a Capriolo, foto aerea d'epoca"><figcaption>Il capannone sull'Oglio, in una foto d'epoca della famiglia</figcaption></figure>
+      <figure data-p="4"><img src="./img/materiale/2012_11_slide42.jpg" alt="Il portico della sede di Capriolo con i clienti"><figcaption>La sede di Capriolo, da una foto dell'azienda</figcaption></figure>
+      <figure data-p="5"><img src="./img/materiale/2012_11_slide31.jpg" alt="L'accoglienza della sala mostre"><figcaption>L'accoglienza in sala mostre, da una foto dell'azienda</figcaption></figure>
+    </div>
+    <article class="chap intro"><p class="k">La nostra storia</p><h1><span class="ln"><span>Un secolo</span></span><span class="ln"><span>di storia.</span></span></h1><p class="sub">Dal bilancèr alla sala mostre.</p></article>
+    <article class="chap"><p class="k">Primo Novecento · Nigoline di Corte Franca</p><h2><span class="ln"><span>Le mattonelle,</span></span><span class="ln"><span class="it">a mano.</span></span></h2><p>Giovanni Corsini produce mattonelle con la pressa detta "bilancèr", con i disegni classici e lineari dei pavimenti delle chiese. Una alla volta.</p></article>
+    <article class="chap"><p class="k">Il figlio Luigi</p><h2><span class="ln"><span>Graniglia</span></span><span class="ln"><span class="it">e palladiana.</span></span></h2><p>Luigi continua la tradizione di famiglia e aggiunge la produzione di marmette in graniglia e di palladiana di marmo.</p></article>
+    <article class="chap"><p class="k">1953 · Capriolo, località Porto</p><h2><span class="ln"><span>La fabbrica</span></span><span class="ln"><span class="it">sull'Oglio.</span></span></h2><p>Luigi apre la fabbrica di mattonelle sulla sponda orientale dell'Oglio, in un vecchio maglio. L'acqua del fiume, pompata in una serie di vasche, serve per gli impasti e per le levigatrici, poi torna al fiume pulita. Con lui i figli Paride e Carlino.</p></article>
+    <article class="chap"><p class="k">Fine anni '60 · 1984</p><h2><span class="ln"><span>Scegliere</span></span><span class="ln"><span class="it">e posare.</span></span></h2><p>Alle mattonelle si affiancano la vendita e la posa delle piastrelle in ceramica. Nel 1984 chiude il reparto produttivo: da allora Corsini Ceramiche si dedica alla scelta e alla posa.</p></article>
+    <article class="chap"><p class="k">Oggi</p><h2><span class="ln"><span>La sala</span></span><span class="ln"><span class="it">mostre.</span></span></h2><p>Paride ed Emi hanno trasmesso la passione al figlio Luigi e al genero Beppe. Nella sala mostre rinnovata ti seguono in ogni fase: la scelta del materiale, il progetto, la posa.</p><div class="acts"><a class="btn light" href="contatti.html">Vieni a trovarci <i></i></a><a class="lnk" href="catalogo.html">Sfoglia il catalogo</a></div></article>
+    <div class="yr" aria-hidden="true"><span id="yr"></span></div>
+    <div class="dots2" id="dots"></div>
+    <p class="hint" id="hint">Scorri</p>
+    <button class="skip" id="skip" type="button">Salta il video ↓</button>
+  </section>
+
+  <section class="next">
+    <a href="catalogo.html"><small>Il catalogo</small><b>Tutto quello<br>che si posa</b><em>Gres, parquet, sughero, pietra, mosaico</em></a>
+    <a href="contatti.html"><small>Contatti</small><b>Passa<br>a trovarci</b><em>Via per Calepio 214, Capriolo</em></a>
+  </section>
+</main>
+
+<footer>
+  <div class="r1"><a class="logo" href="home.html"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a><p class="motto2">Esperienza, qualità e competenza.</p></div>
+  <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · P.IVA <span class="todo">da chiedere</span> · Privacy · Cookie</span></div>
+</footer>
+
+<script type="module">
+import { $, $$, lenis, setGate, Seq, clamp, reduce } from './site.js';
+
+/* il film: pezzi in fila (per ora solo il bilancèr; le clip nuove si aggiungono qui) */
+const pad = (n) => String(n).padStart(3, '0');
+const SEGS = [   // bilancèr (Blender + Kling 4.0 Flash), pressa, bottega→fiume (Veo), fiume→anni '70, anni '70→oggi (Veo): ogni clip parte dall'ultimo fotogramma della precedente
+  { dir: './img/v9/seq/storia2', from: 1, to: 757 },
+];
+const srcs = SEGS.flatMap((s) => Array.from({ length: s.to - s.from + 1 }, (_, i) => `${s.dir}/${pad(s.from + i)}.webp`));
+const seq = new Seq($('#cv'), srcs), LAST = srcs.length - 1;
+// fermate: [fotogramma, anno grande, foto vera da mostrare]
+const STOPS = [[0, '', 0], [200, "'900", 0], [320, '', 0], [478, '1953', 3], [598, '1984', 4], [756, 'Oggi', 5]];
+const chaps = $$('.chap'), film = $('#film');
+$('#dots').innerHTML = STOPS.map(() => '<i></i>').join('');
+const dots = $$('#dots i');
+let idx = 0, flight = null, arrived = 0, active = true;
+function show(pos) {
+  chaps.forEach((ch, k) => { ch.classList.toggle('on', k === pos); ch.style.setProperty('--d', k < pos ? -1 : k > pos ? 1 : 0); });
+  dots.forEach((d, k) => d.classList.toggle('on', k === Math.round(pos)));
+  $('#hint').classList.toggle('gone', pos !== 0);
+  const st = STOPS[Math.round(pos)], p = Number.isInteger(pos) ? st[2] : 0;
+  $$('.print figure').forEach((f) => f.classList.toggle('on', +f.dataset.p === p));
+  film.classList.toggle('print-on', !!p);
+  const yr = $('#yr'), want = Number.isInteger(pos) ? st[1] : '';
+  if (yr.textContent !== want) { yr.classList.add('out'); setTimeout(() => { yr.textContent = want; yr.classList.remove('out'); }, want ? 260 : 0); }
+}
+show(0);
+const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+function go(dir) {
+  const now = performance.now(); if (flight || now - arrived < 450) return;
+  const to = idx + dir;
+  if (to < 0) return;
+  if (to >= STOPS.length) { active = false; lenis.scrollTo(film.offsetTop + film.offsetHeight, { duration: 1.3, force: true }); return; }
+  const a = STOPS[idx][0], b = STOPS[to][0];
+  const fast = Math.min(a, b) === 0 ? .42 : .8;   // il bilancèr (primo tratto) più veloce: Daniele, 03/12
+  flight = { a, b, to, t0: now, dur: a === b ? 900 : Math.max(1800, Math.abs(b - a) / 24 * 1000 * fast) };
+  show(idx + dir * .5);
+}
+setGate(({ deltaY, event }) => {
+  if (Math.abs(deltaY) < 1) return true;
+  if (active) { event.preventDefault?.(); if (Math.abs(deltaY) > 3) go(Math.sign(deltaY)); return false; }
+  // tornando su dal fondo: la pagina rientra nel film all'ultima fermata
+  if (deltaY < 0 && lenis.targetScroll + deltaY <= film.offsetHeight * .78) { event.preventDefault?.(); active = true; idx = STOPS.length - 1; seq.target = seq.cur = STOPS[idx][0];
+    lenis.scrollTo(0, { duration: .8, force: true, onComplete: () => show(idx) }); return false; }
+  return true;
+});
+$('#skip').addEventListener('click', () => { active = false; flight = null; lenis.scrollTo(film.offsetTop + film.offsetHeight, { duration: 1.2, force: true }); });
+addEventListener('keydown', (e) => { if (!active) return; const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
+let last = performance.now();
+(function loop(t) { const dt = Math.min(64, Math.max(0, t - last)); last = t;
+  if (flight) { const k = clamp((t - flight.t0) / flight.dur); seq.target = seq.cur = flight.a + (flight.b - flight.a) * ease(k);
+    if (k >= 1) { idx = flight.to; flight = null; arrived = t; show(idx); } }
+  seq.tick(dt); requestAnimationFrame(loop); })(last);
+</script>
+</body>
+</html>

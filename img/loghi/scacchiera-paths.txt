@@ -1,0 +1,18 @@
+<path data-r="0" data-c="0" class="rd" d="M2.00 35.50 L19.00 35.50 L33.30 27.00 L16.94 27.00Z"/>
+<path data-r="0" data-c="1" class="wh" d="M19.00 35.50 L36.00 35.50 L49.65 27.00 L33.30 27.00Z"/>
+<path data-r="0" data-c="2" class="rd" d="M36.00 35.50 L53.00 35.50 L66.01 27.00 L49.65 27.00Z"/>
+<path data-r="0" data-c="3" class="wh" d="M53.00 35.50 L70.00 35.50 L82.36 27.00 L66.01 27.00Z"/>
+<path data-r="1" data-c="0" class="wh" d="M16.94 27.00 L33.30 27.00 L47.59 18.50 L31.88 18.50Z"/>
+<path data-r="1" data-c="1" class="rd" d="M33.30 27.00 L49.65 27.00 L63.30 18.50 L47.59 18.50Z"/>
+<path data-r="1" data-c="2" class="wh" d="M49.65 27.00 L66.01 27.00 L79.02 18.50 L63.30 18.50Z"/>
+<path data-r="1" data-c="3" class="rd" d="M66.01 27.00 L82.36 27.00 L94.73 18.50 L79.02 18.50Z"/>
+<path data-r="2" data-c="0" class="rd" d="M31.88 18.50 L47.59 18.50 L61.05 10.50 L45.94 10.50Z"/>
+<path data-r="2" data-c="1" class="wh" d="M47.59 18.50 L63.30 18.50 L76.15 10.50 L61.05 10.50Z"/>
+<path data-r="2" data-c="2" class="rd" d="M63.30 18.50 L79.02 18.50 L91.26 10.50 L76.15 10.50Z"/>
+<path data-r="2" data-c="3" class="wh" d="M79.02 18.50 L94.73 18.50 L106.36 10.50 L91.26 10.50Z"/>
+<path data-r="3" data-c="0" class="wh" d="M45.94 10.50 L61.05 10.50 L74.50 2.50 L60.00 2.50Z"/>
+<path data-r="3" data-c="1" class="rd" d="M61.05 10.50 L76.15 10.50 L89.00 2.50 L74.50 2.50Z"/>
+<path data-r="3" data-c="2" class="wh" d="M76.15 10.50 L91.26 10.50 L103.50 2.50 L89.00 2.50Z"/>
+<path data-r="3" data-c="3" class="rd" d="M91.26 10.50 L106.36 10.50 L118.00 2.50 L103.50 2.50Z"/>
+<!--outline M2.00 35.50 L70.00 35.50 L118.00 2.50 L60.00 2.50Z -->
+<path class="sp" d="M60 0.5 L61 4 M56.5 2.3 L59.6 4.2 M63.8 2 L61.4 4.3 M54 5 L58 5.2"/>

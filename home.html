@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corsini Ceramiche · Pavimenti, rivestimenti, parquet e arredo bagno a Capriolo dal 1953</title>
+<meta name="description" content="Corsini Ceramiche, Capriolo (BS): quattro generazioni di pavimenti. Sala mostre con oltre 50 case produttrici, progetto della posa e posa in opera.">
+<!-- ANTEPRIMA HOME v7 (03/12/2026). v6 in home-v6.html, v5 in home-v5.html, v4 in home-v4.html.
+     Film e immagini: Flow (Omni 1.2 Flash 720p e Nano Banana) partendo da foto e collezioni vere del cliente; con kie.ai diventeranno definitivi.
+     Foto dell'azienda (capannone d'epoca) = originali, mai modificate. Slogan: solo il loro. Loghi: dalla loro pagina Fornitori. -->
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --white: #FAF8F4; --paper: #F2EEE7; --stone: #E6E0D6; --ink: #151311; --ink2: #3B3631; --mute: #807870; --line: rgba(21,19,17,.12);
+    --red: #D2141C; --out: cubic-bezier(.16,1,.3,1); --io: cubic-bezier(.65,0,.35,1); --pad: clamp(20px, 4vw, 64px); --hh: 84px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--white); }
+  html.lenis, html.lenis body { height: auto; }
+  body { color: var(--ink); font: 400 16px/1.62 'Albert Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body.lock { overflow: hidden; }
+  a, button { color: inherit; text-decoration: none; font: inherit; background: none; border: 0; cursor: pointer; }
+  img, video, canvas { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; line-height: .95; text-transform: uppercase; }
+  .it { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -.01em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font: 600 11.5px/1 'Albert Sans'; letter-spacing: .22em; text-transform: uppercase; }
+  .eyebrow::before { content: ''; width: 10px; height: 10px; background: conic-gradient(var(--red) 0 25%, #fff 0 50%, var(--red) 0 75%, #fff 0); outline: 1px solid var(--red); }
+  .ln { display: block; overflow: hidden; padding: .1em .08em .22em; margin: -.1em -.08em -.22em; }
+  .ln > span { display: inline-block; will-change: transform; }
+  .todo { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; border: 1px dashed #b4a998; font: 500 11px/1.5 'Albert Sans'; color: #8a7f72; vertical-align: middle; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+  .dark .todo { border-color: rgba(250,248,244,.3); color: rgba(250,248,244,.6); }
+
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 26px; border-radius: 4px; background: var(--red); color: #fff; font-weight: 600; font-size: 15px; overflow: hidden; isolation: isolate; white-space: nowrap; }
+  .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateY(101%); transition: transform .55s var(--out); }
+  .btn:hover::after { transform: none; }
+  .btn i { width: 16px; height: 1.5px; background: currentColor; position: relative; }
+  .btn i::after { content: ''; position: absolute; right: 0; top: -3.5px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .btn.light { background: #fff; color: var(--ink); } .btn.light::after { background: var(--red); } .btn.light:hover { color: #fff; }
+  .lnk { display: inline-flex; align-items: center; height: 54px; font-weight: 600; font-size: 15px; position: relative; }
+  .lnk::after { content: ''; position: absolute; left: 0; right: 0; bottom: 14px; height: 1.5px; background: currentColor; transform-origin: right; transition: transform .5s var(--out); }
+  .lnk:hover::after { transform: scaleX(0); }
+
+  /* ---------- il logo vero: scacchiera 4x4 in prospettiva + CORSINI / CERAMICHE ---------- */
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo svg { width: 66px; height: auto; flex: none; overflow: visible; }
+  .logo .rd { fill: var(--red); } .logo .wh { fill: #fff; stroke: #EE8A8F; stroke-width: .35; } .logo .sp { fill: none; stroke: var(--red); stroke-width: .55; stroke-linecap: round; }
+  .logo span { display: grid; gap: 2px; font-family: 'Montserrat', sans-serif; font-size: 14.5px; line-height: 1; letter-spacing: .02em; color: #1e1c1b; }
+  .logo span b { font-weight: 700; } .logo span em { font-style: normal; font-weight: 400; }
+  .top.on-dark .logo span, .top.on-hero .logo span { color: #fff; }
+
+  /* ---------- caricamento ---------- */
+  .loader { position: fixed; inset: 0; z-index: 1210; display: grid; place-items: center; pointer-events: none; }
+  .loader .mk { display: grid; justify-items: center; gap: 28px; }
+  .loader svg { width: 230px; overflow: visible; }
+  .loader svg path { opacity: 0; }
+  .loader .rd { fill: var(--red); } .loader .wh { fill: #fff; stroke: #EE8A8F; stroke-width: .35; } .loader .sp { fill: none; stroke: var(--red); stroke-width: .55; stroke-linecap: round; }
+  .loader .yr { font: 800 13px/1 'Archivo'; font-stretch: 85%; letter-spacing: .32em; font-variant-numeric: tabular-nums; }
+  .loader .yr span { color: var(--red); }
+  /* il sipario: colonne che scendono verso il basso, col bordo a scacchi in testa */
+  .curtain { position: fixed; inset: 0; z-index: 1200; display: flex; pointer-events: none; }
+  .curtain i { flex: 1; position: relative; background: var(--white); will-change: transform; margin-right: -1px; }
+  .curtain i::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--cs); background: conic-gradient(var(--red) 0 25%, var(--white) 0 50%, var(--red) 0 75%, var(--white) 0) 0 0 / var(--cs) var(--cs); }
+
+  /* ---------- barra (sempre visibile) ---------- */
+  .top { position: fixed; inset: 0 0 auto; z-index: 1000; height: var(--hh); display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 var(--pad); color: var(--ink); transition: background .45s, color .45s, box-shadow .45s; }
+  .top.on-hero { color: #fff; background: linear-gradient(180deg, rgba(14,10,7,.45), rgba(14,10,7,0)); }
+  .top.solid { background: rgba(250,248,244,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .top.on-dark { color: #fff; background: rgba(21,19,17,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .top nav { display: flex; gap: 30px; font-size: 14.5px; font-weight: 500; }
+  .top nav a { position: relative; padding: 6px 0; }
+  .top nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--out); }
+  .top nav a:hover::after, .top nav a.is-cur::after { transform: scaleX(1); transform-origin: left; }
+  .top .btn { height: 44px; padding: 0 18px; font-size: 14px; }
+  .top nav { align-items: center; gap: 34px; }
+  .dd { position: relative; }
+  .dd > a::before { content: ''; position: absolute; right: -14px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; }
+  .ddm { position: absolute; left: -18px; top: calc(100% + 14px); display: grid; min-width: 210px; padding: 10px; border-radius: 8px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -20px rgba(21,19,17,.35), 0 0 0 1px var(--line); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .5s var(--out); }
+  .ddm::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  .dd:hover .ddm, .dd:has(:focus-visible) .ddm { opacity: 1; transform: none; pointer-events: auto; }
+  .dd.shut .ddm { opacity: 0 !important; transform: translateY(8px) !important; pointer-events: none !important; }
+  .ddm a { padding: 9px 12px !important; border-radius: 5px; font-size: 14px; white-space: nowrap; transition: background-color .25s; }
+  .ddm a::after { display: none; }
+  .ddm a:hover, .ddm a.is-cur { background: var(--paper); }
+
+  /* ---------- 1 · apertura ---------- */
+  .hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #fff; background: #2b2520; }
+  .hero canvas.st { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 60% 60%; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(16,12,9,.74) 0%, rgba(16,12,9,.4) 38%, rgba(16,12,9,0) 62%), linear-gradient(0deg, rgba(16,12,9,.6) 0%, rgba(16,12,9,0) 30%); }
+  .hero .in { position: absolute; z-index: 3; left: var(--pad); top: calc(var(--hh) + 16px); bottom: 96px; width: min(720px, 56vw); display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { margin: 24px 0 22px; font-size: clamp(50px, min(7.4vw, 11.5vh), 128px); }
+  .hero h1 .it { font-size: 1.04em; }
+  .hero p.lead { max-width: 33em; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.88); }
+  .hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 30px; }
+  @media (max-height: 760px) { .hero h1 { margin: 16px 0 16px; } .hero .acts { margin-top: 22px; } .hero p.lead { font-size: 16px; } }
+  .rating { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; margin-left: 4px; padding: 9px 16px 9px 10px; border-radius: 99px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13.5px; }
+  .rating .g { width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 700 13px/1 'Albert Sans'; color: #4285F4; }
+  .rating .st2 { color: #FBBC04; letter-spacing: .08em; }
+  .hero .coll { position: absolute; z-index: 3; right: var(--pad); bottom: 104px; text-align: right; }
+  .hero .coll small { display: block; font: 600 10.5px/1 'Albert Sans'; letter-spacing: .24em; text-transform: uppercase; opacity: .75; margin-bottom: 10px; }
+  .hero .coll b { display: block; font: 800 22px/1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .hero .coll em { display: block; margin-top: 6px; font: italic 400 19px/1 'Instrument Serif'; opacity: .92; }
+  .hero .dots { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .hero .dots button { width: 30px; height: 18px; position: relative; }
+  .hero .dots button::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(255,255,255,.3); }
+  .hero .dots button i { position: absolute; left: 0; top: 8px; height: 2px; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .brands { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 78px; display: flex; align-items: center; border-top: 1px solid rgba(255,255,255,.16); background: rgba(16,12,9,.34); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .brands .lab { flex: none; padding: 0 26px 0 var(--pad); font: 600 10.5px/1.4 'Albert Sans'; letter-spacing: .22em; text-transform: uppercase; opacity: .75; }
+  .brands .rw { flex: 1; min-width: 0; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 40px), transparent); }
+  .brands .row { display: flex; align-items: center; gap: 56px; height: 100%; width: max-content; will-change: transform; }
+  .brands .row img { width: auto; filter: brightness(0) invert(1); opacity: .86; }
+
+  /* ---------- 2 · film "come lavoriamo", come Gincana: un colpo di rotella = il film va da solo alla fermata dopo ---------- */
+  .film { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #0f0c0a; color: #fff; }
+  .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .film .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,9,7,.72) 0%, rgba(12,9,7,.34) 38%, rgba(12,9,7,0) 62%), linear-gradient(0deg, rgba(12,9,7,.45), rgba(12,9,7,0) 30%); pointer-events: none; }
+  .film .head { position: absolute; left: var(--pad); top: calc(var(--hh) + 26px); display: flex; align-items: center; gap: 14px; font: 600 11.5px/1 'Albert Sans'; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .film .dots2 { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); display: grid; gap: 14px; }
+  .film .dots2 i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); transform: scale(var(--s, 1)); transition: transform .6s var(--out), background-color .4s; }
+  .film .dots2 i.on { --s: 1.5; background: #fff; }
+  .film .hint { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font: 600 11px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; opacity: .8; transition: opacity .6s; }
+  .film .hint::after { content: ''; width: 1px; height: 34px; background: linear-gradient(#fff, transparent); animation: drip 1.8s var(--io) infinite; transform-origin: top; }
+  .film .hint.gone { opacity: 0; }
+  .film .skip { position: absolute; z-index: 4; right: var(--pad); bottom: 28px; display: flex; gap: 8px; }
+  .film .skip button { height: 38px; padding: 0 16px; border-radius: 99px; background: rgba(250,248,244,.14); border: 1px solid rgba(250,248,244,.28); color: #fff; font-size: 13px; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background-color .3s, color .3s; }
+  .film .skip button:hover { background: #fff; color: var(--ink); }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  /* i titoli: quelli già passati sono "sopra", quelli che arrivano "sotto": salgono come una pagina che scorre */
+  .chap { position: absolute; z-index: 2; left: var(--pad); bottom: 16vh; width: min(700px, 54vw); pointer-events: none; --d: 1; }
+  .chap .k { display: inline-block; padding: 7px 11px; border-radius: 3px; background: var(--red); color: #fff; font: 700 11.5px/1 'Albert Sans'; letter-spacing: .18em; text-transform: uppercase; }
+  .chap h2 { margin: 20px 0 18px; font-size: clamp(44px, 5vw, 90px); }
+  .chap p { font-size: 17.5px; line-height: 1.62; color: rgba(255,255,255,.9); max-width: 31em; }
+  .chap .k, .chap p { opacity: 0; transform: translateY(calc(28px * var(--d))); transition: opacity .5s, transform .8s var(--io); }
+  .chap .ln > span { transform: translateY(calc(140% * var(--d))); transition: transform .8s var(--io); }
+  .chap.on { --d: 0; }
+  .chap.on .k, .chap.on p { opacity: 1; transition: opacity .9s .25s, transform 1.2s var(--out) .2s; }
+  .chap.on .ln > span { transition: transform 1.2s var(--out) .08s; }
+  .chap.on .ln:nth-child(2) > span { transition-delay: .17s; }
+
+  /* ---------- 3 · chi siamo: la squadra a sinistra, la foto ad arco a destra (uno schermo) ---------- */
+  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(40px, 6vw, 110px); align-items: center; height: 100svh; min-height: 600px; padding: calc(var(--hh) + 26px) var(--pad) 26px; background: var(--white); }
+  .wimg { position: relative; height: calc(100svh - var(--hh) - 56px); min-height: 0; max-height: 760px; display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+  .wimg img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 999px 999px 22px 22px; clip-path: inset(100% 0 0 0 round 999px 999px 22px 22px); transition: clip-path 1.6s var(--io); }
+  .why.in .wimg img { clip-path: inset(0 0 0 0 round 999px 999px 22px 22px); }
+  .wimg figcaption { font-size: 12.5px; color: var(--mute); text-align: center; }
+  .why h2 { margin: 16px 0 16px; font-size: clamp(40px, min(5vw, 8.6vh), 96px); }
+  .why h2 .it, .sec h2 .it { color: var(--red); }
+  .why .lead { max-width: 36em; color: var(--ink2); font-size: clamp(14.5px, 2.2vh, 16.5px); }
+  .team { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; margin-top: clamp(18px, 3vh, 30px); }
+  .team li { display: grid; align-content: start; gap: 6px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .team b { font: 800 clamp(18px, 1.6vw, 22px)/1.1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .team span { font: italic 400 clamp(16px, 1.3vw, 19px)/1.25 'Instrument Serif'; color: var(--ink2); }
+  .tnote { margin-top: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 40px; margin-top: clamp(16px, 3vh, 30px); }
+  .stats dt { font: 800 clamp(34px, min(3.4vw, 6vh), 54px)/.9 'Archivo'; font-stretch: 78%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stats dt em { font-style: normal; color: var(--red); }
+  .stats dd { margin-top: 6px; font-size: 13px; color: var(--mute); }
+  @media (max-height: 760px) { .why .lead { font-size: 14px; } .team { margin-top: 14px; } .team li { padding-top: 10px; gap: 3px; } .team span { font-size: 15px; } .stats { margin-top: 12px; } .stats dt { font-size: 30px; } .stats dd { margin-top: 3px; font-size: 12px; } .why h2 { margin: 8px 0 10px; font-size: clamp(38px, 7.2vh, 60px); } .why { padding-top: calc(var(--hh) + 14px); padding-bottom: 14px; } .tnote { margin-top: 4px; } }
+
+  /* ---------- 4 · prova i materiali: tutto in uno schermo ---------- */
+  .room { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); height: 100svh; min-height: 680px; padding: calc(var(--hh) + 22px) var(--pad) 26px; background: var(--paper); }
+  .rl { display: flex; flex-direction: column; min-height: 0; }
+  .room h2 { margin: 16px 0 12px; font-size: clamp(36px, min(3.4vw, 6.4vh), 60px); }
+  .room .tabs button small { display: none; }
+  @media (max-height: 780px) { .card p:not(.kmeta):not(:last-child) { font-size: 13px; } .room .lead { font-size: 13.5px; margin-bottom: 10px; } .room h2 { margin: 10px 0 8px; } }
+  .room .lead { font-size: 14.5px; color: var(--ink2); margin-bottom: 16px; }
+  .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 99px; background: #fff; box-shadow: 0 1px 0 var(--line); margin-bottom: 14px; align-self: flex-start; position: relative; }
+  .tabs button { position: relative; z-index: 1; height: 38px; padding: 0 16px; border-radius: 99px; font-weight: 600; font-size: 14.5px; transition: color .4s; }
+  .tabs button small { font-weight: 400; color: var(--mute); margin-left: 6px; transition: color .4s; }
+  .tabs button.on { color: #fff; } .tabs button.on small { color: rgba(255,255,255,.7); }
+  .tabs .pill { position: absolute; z-index: 0; top: 6px; height: 38px; border-radius: 99px; background: var(--ink); transition: transform .6s var(--out), width .6s var(--out); }
+  /* stanza a sinistra, campioni sotto la stanza, scheda a destra alta quanto le due insieme */
+  .room .spot { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; transition: left .9s var(--out), top .9s var(--out); }
+  .room .spot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(255,255,255,.3); animation: pulse 2.2s var(--out) infinite; }
+  .room .spot b { position: relative; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 500 20px/1 'Albert Sans'; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: transform .4s var(--out); }
+  .room .spot:hover b { transform: scale(1.12) rotate(90deg); }
+  .room .spot span { position: absolute; left: 50px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 8px 12px; border-radius: 4px; background: rgba(255,255,255,.94); font-size: 13px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.4); }
+  .room .spot span b { all: unset; font-weight: 700; }
+  @keyframes pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+  .room .where { position: absolute; z-index: 2; left: 18px; top: 16px; padding: 7px 12px; border-radius: 99px; background: rgba(21,19,17,.7); color: #fff; font: 600 11px/1 'Albert Sans'; letter-spacing: .16em; text-transform: uppercase; }
+  .room .view { position: relative; border-radius: 22px; overflow: hidden; background: #d8d0c4; cursor: pointer; }
+  .room .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .sw button { position: relative; aspect-ratio: 1.45; border-radius: 4px; background: #ccc center / 900% no-repeat; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 12px 20px -16px rgba(40,24,10,.6); transition: transform .5s var(--out), box-shadow .5s var(--out); }
+  .sw button::after { content: ''; position: absolute; inset: -4px; border-radius: 7px; border: 2px solid var(--red); opacity: 0; transform: scale(.94); transition: opacity .3s, transform .5s var(--out); }
+  .sw button:hover { transform: translateY(-3px); }
+  .sw button:active { transform: scale(.95); }
+  .sw button.on::after { opacity: 1; transform: none; }
+  .sw button em { position: absolute; left: 5px; bottom: 5px; right: 5px; padding: 3px 5px; border-radius: 3px; background: rgba(255,255,255,.92); font: 600 10px/1.2 'Albert Sans'; font-style: normal; text-align: left; }
+  .card { position: absolute; z-index: 3; left: 18px; bottom: 18px; width: min(360px, 44%); display: flex; flex-direction: column; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); cursor: auto; }
+  .card small { font: 600 10px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .card h3 { margin: 10px 0 2px; font-size: 26px; }
+  .card em { font: italic 400 19px/1.1 'Instrument Serif'; color: var(--ink2); }
+  .card p { margin: 10px 0 0; color: var(--ink2); font-size: 14px; }
+  .card .kmeta { font-size: 12.5px; color: var(--mute); }
+  .card .btn { margin-top: 14px; align-self: flex-start; height: 42px; font-size: 14px; }
+  .card .swap > * { transition: opacity .35s, transform .6s var(--out); }
+  .card.chg .swap > * { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+
+  /* ---------- 5 · i materiali, schermo diviso ---------- */
+  .mats { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
+  .mats .fix { position: sticky; top: calc(var(--hh) + 16px); height: calc(100svh - var(--hh) - 32px); margin: 16px 0 16px var(--pad); overflow: hidden; border-radius: 22px; background: #2b2520; }
+  .mats .fix canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mats .fix .cap { position: absolute; left: 30px; bottom: 28px; z-index: 2; color: #fff; font: 600 11px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .mats .fix .big { position: absolute; right: 26px; bottom: 6px; z-index: 2; color: #fff; font: 800 160px/1 'Archivo'; font-stretch: 75%; letter-spacing: -.04em; opacity: .9; text-shadow: 0 10px 40px rgba(0,0,0,.3); font-variant-numeric: tabular-nums; }
+  .mats .list { padding: calc(var(--hh) + 40px) var(--pad) 14vh clamp(40px, 5vw, 90px); }
+  .mats .list > h2 { font-size: clamp(44px, 4.6vw, 84px); margin-bottom: 18px; }
+  .mats .list > p { color: var(--ink2); font-size: 17px; max-width: 30em; margin-bottom: 8vh; }
+  .mat { min-height: 58vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); padding: 40px 0; opacity: .35; transition: opacity .6s; }
+  .mat.on { opacity: 1; }
+  .mat .n { font: 800 13px/1 'Archivo'; letter-spacing: .12em; color: var(--red); }
+  .mat h3 { margin: 16px 0 14px; font-size: clamp(32px, 3vw, 52px); }
+  .mat p { color: var(--ink2); max-width: 30em; }
+  .mat .cat { margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line); }
+  .mat .ct { font: 600 11px/1 'Albert Sans'; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin-bottom: 14px; }
+  .mat .cat ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mat .cat li { padding: 7px 12px; border-radius: 99px; background: var(--paper); font-size: 13px; color: var(--ink2); }
+  .mat .cat li b { font-weight: 600; color: var(--ink); }
+  .mat .cat li.x { display: none; }
+  .mat .more { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 600; font-size: 14.5px; border-bottom: 1.5px solid var(--red); padding-bottom: 4px; }
+  .mat .more i { width: 14px; height: 1.5px; background: currentColor; position: relative; } .mat .more i::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .mats .all { margin-top: 30px; }
+  .mat .lg { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; margin-top: 24px; }
+  .mat .lg img { height: 30px; width: auto; filter: grayscale(1) contrast(1.2); opacity: .95; mix-blend-mode: multiply; transition: filter .4s, opacity .4s; }
+  .mat .lg img:hover { filter: none; opacity: 1; }
+
+  /* ---------- 6 · la storia, schermo diviso con il film del bilancèr ---------- */
+  .story { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: var(--white); }
+  .story .fix { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0d0b09; }
+  .story .fix > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .story .fix .m { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--io); }
+  .story .fix .m.on { clip-path: inset(0 0 0 0); }
+  /* le foto vere dell'azienda: intere, senza filtri, come stampe */
+  .story .fix .m.print { display: grid; place-items: center; padding: calc(var(--hh) + 40px) 8% 190px; background: radial-gradient(circle at 50% 45%, #2a231d, #0d0b09 70%); }
+  .story .fix .m.print figure { display: grid; gap: 14px; justify-items: center; width: 100%; }
+  .story .fix .m.print img { width: 100%; max-height: 50vh; object-fit: contain; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+  .story .fix .m.print figcaption { font-size: 13px; color: rgba(250,248,244,.6); }
+  .story .fix .sh { background: linear-gradient(0deg, rgba(10,8,6,.75), rgba(10,8,6,0) 40%); pointer-events: none; }
+  .story .fix .yr { inset: auto auto 22px 30px; width: auto; height: auto; padding: 0 .04em .1em 0; font: 800 clamp(110px, 12vw, 200px)/.9 'Archivo'; font-stretch: 75%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; overflow: hidden; }
+  .story .fix .yr span { display: block; }
+  .story .fix .pl { inset: auto 30px 40px auto; width: auto; height: auto; max-width: 40%; font: italic 400 22px/1.2 'Instrument Serif'; color: rgba(250,248,244,.8); text-align: right; }
+  .story .col { padding: calc(var(--hh) + 70px) var(--pad) 22vh clamp(40px, 5vw, 90px); position: relative; }
+  .story .col > h2 { font-size: clamp(64px, 7vw, 132px); margin: 22px 0 10px; }
+  .story .col > .sub { font: italic 400 clamp(32px, 3vw, 52px)/1.05 'Instrument Serif'; color: var(--red); margin-bottom: 28px; }
+  .story .col > p.lead { font-size: 17.5px; color: rgba(250,248,244,.84); max-width: 30em; margin-bottom: 12vh; }
+  .story .rail { position: absolute; left: clamp(16px, 2.4vw, 46px); top: calc(var(--hh) + 70px); bottom: 22vh; width: 2px; background: rgba(250,248,244,.12); }
+  .story .rail i { position: absolute; inset: 0; background: var(--red); transform-origin: top; transform: scaleY(var(--k, 0)); }
+  .ev { min-height: 70vh; padding: 30px 0 60px; }
+  .ev .k { font: 800 13px/1 'Archivo'; letter-spacing: .12em; color: var(--red); }
+  .ev h3 { margin: 16px 0 14px; font-size: clamp(30px, 2.8vw, 48px); }
+  .ev p { color: rgba(250,248,244,.78); max-width: 32em; font-size: 16.5px; }
+  .ev .k, .ev h3, .ev p { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform 1s var(--out); }
+  .ev.in .k, .ev.in h3, .ev.in p { opacity: 1; transform: none; }
+  .ev.in h3 { transition-delay: .08s; } .ev.in p { transition-delay: .16s; }
+  .storia-cta { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; padding: clamp(110px, 16vh, 180px) var(--pad); background: var(--ink); color: var(--white); overflow: hidden; }
+  .storia-cta h2 { margin: 22px 0 22px; font-size: clamp(64px, 7vw, 132px); } .storia-cta h2 .it { color: var(--red); }
+  .storia-cta .in > p:not(.eyebrow) { max-width: 31em; font-size: 17.5px; color: rgba(250,248,244,.82); margin-bottom: 34px; }
+  .storia-cta .years { list-style: none; display: grid; gap: 0; border-top: 1px solid rgba(250,248,244,.14); }
+  .storia-cta .years li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgba(250,248,244,.14); }
+  .storia-cta .years b { font: 800 clamp(44px, 4.4vw, 76px)/.9 'Archivo'; font-stretch: 78%; letter-spacing: -.03em; }
+  .storia-cta .years span { max-width: 20em; text-align: right; font: italic 400 20px/1.2 'Instrument Serif'; color: rgba(250,248,244,.75); }
+  .storia-cta { min-height: 100svh; align-items: center; }
+  .motto { padding: clamp(100px, 15vh, 160px) var(--pad); text-align: center; background: var(--ink); color: var(--white); border-top: 1px solid rgba(250,248,244,.1); }
+  .motto small { font: 600 11px/1 'Albert Sans'; letter-spacing: .24em; text-transform: uppercase; color: rgba(250,248,244,.55); }
+  .motto p { margin-top: 22px; font: italic 400 clamp(44px, 6vw, 104px)/1 'Instrument Serif'; }
+  .motto p span { display: inline-block; }
+  .motto p .r { color: var(--red); }
+
+  /* ---------- 7 · lavori, scorrimento orizzontale ---------- */
+  .works { position: relative; background: var(--white); }
+  .works .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--hh); }
+  .works .hd { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding: 0 var(--pad); margin-bottom: 34px; }
+  .works h2 { font-size: clamp(40px, 4.6vw, 84px); }
+  .works h2 .it { color: var(--red); }
+  .works .hd p { max-width: 28em; color: var(--ink2); }
+  .works .count { font: 800 15px/1 'Archivo'; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  .track { display: flex; gap: 26px; padding: 0 var(--pad); width: max-content; will-change: transform; }
+  .work { width: clamp(320px, 36vw, 620px); flex: none; }
+  .work .im { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
+  .work .im img { position: absolute; top: 0; left: -8%; width: 116%; height: 100%; object-fit: cover; will-change: transform; }
+  .work .c { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; font-size: 14px; color: var(--mute); }
+  .work .c b { font: 800 16px/1.2 'Archivo'; font-stretch: 85%; text-transform: uppercase; color: var(--ink); }
+  .works .prog { margin: 34px var(--pad) 0; height: 2px; background: var(--line); position: relative; }
+  .works .prog i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, 0)); }
+
+  /* ---------- 8 · recensioni ---------- */
+  .reviews { padding: clamp(90px, 13vh, 150px) var(--pad); background: var(--white); }
+  .reviews .rh { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 44px; }
+  .reviews h2 { margin-top: 22px; font-size: clamp(44px, 5vw, 88px); }
+  .reviews h2 .it { color: var(--red); }
+  .revs { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 18px; align-items: stretch; }
+  .rev { display: flex; flex-direction: column; height: 100%; min-height: 300px; padding: 22px 22px 24px; border-radius: 16px; background: #fff; border: 1px solid #E4DED4; box-shadow: 0 1px 2px rgba(21,19,17,.04); }
+  .rev header { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; }
+  .rev .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 600 17px/1 'Albert Sans'; }
+  .rev .who { display: grid; gap: 3px; line-height: 1.2; } .rev .who b { font-weight: 600; font-size: 15px; } .rev .who small { font-size: 12.5px; color: var(--mute); }
+  .rev .g { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 'Albert Sans'; color: #4285F4; border: 1px solid #E4DED4; }
+  .rev .st { margin: 16px 0 8px; color: #F2A900; letter-spacing: .1em; font-size: 16px; line-height: 1; }
+  .rev .tx { font-size: 15px; line-height: 1.6; color: var(--ink2); }
+
+  /* ---------- 9 · contatti con la mappa: tutta la sezione sta in uno schermo ---------- */
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 0 clamp(20px, 3vw, 50px); height: 100svh; min-height: 600px; padding: calc(var(--hh) + 20px) var(--pad) 20px 0; background: var(--ink); color: var(--white); }
+  .contact .l { display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 var(--pad); min-height: 0; }
+  .contact h2 { font-size: clamp(44px, min(5.4vw, 9vh), 96px); margin: 16px 0 clamp(16px, 3vh, 30px); }
+  .contact h2 .it { color: var(--red); }
+  .contact dl { display: grid; grid-template-columns: 110px 1fr; gap: clamp(8px, 1.5vh, 16px) 20px; padding: clamp(14px, 2.4vh, 26px) 0; border-top: 1px solid rgba(250,248,244,.14); border-bottom: 1px solid rgba(250,248,244,.14); margin-bottom: clamp(18px, 3vh, 34px); font-size: 16px; }
+  .contact dt { color: rgba(250,248,244,.55); }
+  .contact dd a { border-bottom: 1px solid rgba(250,248,244,.35); }
+  .contact .acts { display: flex; align-items: center; gap: 28px; }
+  .contact .lnk { color: var(--white); }
+  .contact .map { position: relative; height: 100%; border-radius: 22px; overflow: hidden; isolation: isolate; }
+  #map { position: absolute; inset: 0; background: #e8e4dc; }
+  .leaflet-container { font-family: 'Albert Sans', sans-serif; }
+  .pinM { position: relative; width: 58px; height: 70px; }
+  .pinM .b { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); box-shadow: 0 14px 30px -10px rgba(120,10,15,.7); }
+  .pinM svg { position: absolute; left: 11px; top: 17px; width: 36px; }
+  .pinM svg .rd { fill: #fff; } .pinM svg .wh { fill: rgba(255,255,255,.25); }
+  .pinM::after { content: ''; position: absolute; left: 21px; top: 62px; width: 16px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.25); filter: blur(2px); }
+  .mapcard { position: absolute; z-index: 500; left: 24px; top: 24px; width: 300px; padding: 22px 22px 20px; border-radius: 6px; background: var(--white); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0,0,0,.45); }
+  .mapcard b { display: block; font: 800 18px/1.1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .mapcard p { margin: 8px 0 14px; font-size: 14px; color: var(--ink2); }
+  .mapcard .row { display: flex; gap: 8px; }
+  .mapcard .btn { height: 44px; padding: 0 16px; font-size: 14px; }
+  .mapcard .ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+  .maphint { position: absolute; z-index: 500; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 14px; border-radius: 99px; background: rgba(21,19,17,.82); color: #fff; font-size: 12.5px; pointer-events: none; transition: opacity .4s; white-space: nowrap; }
+  .maphint.gone { opacity: 0; }
+  .leaflet-bar a { width: 38px !important; height: 38px !important; line-height: 38px !important; }
+
+  footer { padding: 60px var(--pad) 30px; background: var(--white); }
+  footer .r1 { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  footer .logo svg { width: 110px; } footer .logo span { font-size: 24px; }
+  footer .motto2 { font: italic 400 28px/1.1 'Instrument Serif'; color: var(--ink2); }
+  footer .r2 { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-top: 24px; font-size: 13.5px; color: var(--mute); }
+  .proof { position: fixed; z-index: 300; right: var(--pad); top: calc(var(--hh) + 8px); transition: opacity .5s; font: 600 10px/1 'Albert Sans'; letter-spacing: .1em; text-transform: uppercase; background: rgba(21,19,17,.8); color: #fff; padding: 7px 11px; border-radius: 99px; pointer-events: none; }
+  .proof.gone { opacity: 0; }
+  .hsw { position: fixed; z-index: 300; right: var(--pad); top: calc(var(--hh) + 40px); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(21,19,17,.8); color: #fff; font: 600 11px/1 'Albert Sans'; transition: opacity .5s; }
+  .hsw span { padding: 0 8px 0 10px; opacity: .6; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+  .hsw a { padding: 7px 11px; border-radius: 99px; }
+  .hsw a.on { background: #fff; color: var(--ink); }
+  .hsw.gone { opacity: 0; pointer-events: none; }
+  .hsw { top: calc(var(--hh) + 44px); }
+  /* ===== idee per la hero ===== */
+  .hv-cv, .hv-lab, .hv-strip, .hv-wall, .hv-pano { display: none; }
+  .hv-fasce .hero canvas.st, .hv-fasce .hero .coll, .hv-muro .hero canvas.st, .hv-muro .hero .coll, .hv-panorama .hero canvas.st, .hv-panorama .hero .coll { display: none; }
+  /* 1 · fasce: la stessa stanza, il pavimento diviso in strisce di materiali diversi */
+  .hv-fasce .hv-cv { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hv-fasce .hv-lab { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .hv-lab .hl { position: absolute; bottom: 96px; left: 0; width: max-content; display: grid; justify-items: center; gap: 5px; padding: 9px 14px 10px; border-radius: 12px; color: #fff; background: rgba(16,12,9,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; opacity: 0; transition: background-color .45s, color .45s, opacity .6s; }
+  .hv-lab .hl.vis { opacity: 1; }
+  .hv-lab .hl small { font: 600 9.5px/1 'Albert Sans'; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+  .hv-lab .hl b { font: 800 14px/1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .hv-lab .hl em { font: italic 400 14px/1 'Instrument Serif'; opacity: .9; }
+  .hv-lab .hl.on { background: #fff; color: var(--ink); }
+  .hv-fasce .hero::before { background: linear-gradient(90deg, rgba(16,12,9,.78) 0%, rgba(16,12,9,.5) 30%, rgba(16,12,9,0) 50%), linear-gradient(0deg, rgba(16,12,9,.55) 0%, rgba(16,12,9,0) 26%); }
+  .hv-fasce .hero .in { width: min(640px, 46vw); }
+  /* 3 · striscia: la foto grande e, sotto, i campioni da toccare */
+  .hv-striscia .hv-strip { display: flex; position: absolute; z-index: 4; right: var(--pad); bottom: 100px; gap: 10px; }
+  .hv-striscia .hero .dots { display: none; }
+  .hv-striscia .hero .coll { bottom: 206px; }
+  .hv-strip button { position: relative; width: 74px; height: 74px; border-radius: 12px; overflow: hidden; background: #2b2520 center / cover; box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); outline: 2px solid transparent; outline-offset: 3px; transform: translateY(0); transition: transform .6s var(--out), outline-color .4s, filter .4s; filter: saturate(.85) brightness(.82); }
+  .hv-strip button:hover { transform: translateY(-6px); filter: none; }
+  .hv-strip button.on { outline-color: #fff; transform: translateY(-10px); filter: none; }
+  .hv-strip button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
+  /* 2 · muro: colonne di campioni che scorrono come gli espositori della sala mostre */
+  .hv-muro .hero { background: #1d1814; }
+  .hv-muro .hv-wall { display: flex; position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; left: 47%; gap: 14px; padding: 0 var(--pad) 0 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+  .hv-wall .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; will-change: transform; }
+  .hv-wall .tile { position: relative; flex: none; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #2b2520 center / cover; box-shadow: 0 18px 36px -18px rgba(0,0,0,.8); }
+  .hv-wall .tile span { position: absolute; left: 10px; right: 10px; bottom: 9px; font: 600 10px/1.25 'Albert Sans'; letter-spacing: .04em; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.7); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--out); }
+  .hv-wall .tile:hover span { opacity: 1; transform: none; }
+  .hv-muro .hero::before { background: linear-gradient(90deg, rgba(29,24,20,1) 0%, rgba(29,24,20,.96) 42%, rgba(29,24,20,0) 56%), linear-gradient(0deg, rgba(16,12,9,.5) 0%, rgba(16,12,9,0) 24%); }
+  .hv-muro .hero .in { width: min(640px, 42vw); }
+  .hv-muro .hero h1 { font-size: clamp(44px, min(5.4vw, 10.5vh), 110px); }
+  /* 4 · panorama: una sola ripresa che attraversa la casa */
+  .hv-panorama .hv-pano { display: block; position: absolute; inset: 0; overflow: hidden; }
+  .hv-pano .tr { position: absolute; top: 0; left: 0; height: 100%; display: flex; will-change: transform; }
+  .hv-pano .tr img { height: 100%; width: auto; display: block; flex: none; }
+  .hv-pano .room { position: absolute; z-index: 3; bottom: 104px; right: var(--pad); text-align: right; color: #fff; }
+  .hv-panorama .hv-lab { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  @media (max-width: 900px) { .hv-strip button { width: 54px; height: 54px; } .hv-muro .hv-wall { left: 0; opacity: .35; } .hv-lab .hl small { display: none; } }
+  /* versione B: tre ambienti composti come una pagina di rivista: un arco grande, una lastra, un tondo */
+  .tri { display: none; position: absolute; z-index: 2; right: var(--pad); top: calc(var(--hh) + 2vh); bottom: 96px; width: min(56vw, 900px); }
+  .h-tri .tri { display: block; }
+  .h-tri .hero { background: radial-gradient(120% 90% at 78% 40%, #3a2f27 0%, #1c1612 60%); }
+  .h-tri .hero::before { display: none; }
+  .h-tri .hero canvas.st, .h-tri .hero .coll { display: none; }
+  .tp { position: absolute; display: block; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); transition: transform 1.2s var(--out); will-change: transform; }
+  .tp canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1.4s var(--out); }
+  .tp:hover canvas { transform: scale(1.05); }
+  .tp1 { left: 30%; top: 0; width: 40%; height: 100%; border-radius: 999px 999px 26px 26px; }
+  .tp2 { left: 0; bottom: 4%; width: 34%; height: 46%; border-radius: 26px; }
+  .tp3 { right: 0; top: 10%; width: 26%; aspect-ratio: 1; border-radius: 50%; }
+  .tp > span { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; padding: 40px 14px 18px; text-align: center; color: #fff; background: linear-gradient(0deg, rgba(14,10,8,.6), rgba(14,10,8,0)); }
+  .tp3 > span { padding-bottom: 22%; background: none; text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+  .tp small { font: 600 10px/1 'Albert Sans'; letter-spacing: .22em; text-transform: uppercase; opacity: .85; margin-bottom: 7px; }
+  .tp b { font: 800 17px/1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
+  .tp em { margin-top: 4px; font: italic 400 15px/1 'Instrument Serif'; opacity: .92; }
+  .h-tri .hero .in { z-index: 5; width: min(560px, 38vw); }
+  .h-tri .hero h1 { font-size: clamp(44px, min(5.6vw, 10vh), 104px); }
+
+  /* ---------- cursore: una piccola piastrella a scacchi con un anello che la segue ---------- */
+  .cur { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cur, html.has-cur * { cursor: none !important; }
+    html.has-cur .leaflet-container, html.has-cur .leaflet-container * { cursor: none !important; }
+    .cur { display: block; position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none; }
+    .cur .dot, .cur .ring { position: absolute; left: 0; top: 0; will-change: transform; }
+    .cur .dot i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: conic-gradient(var(--red) 0 25%, #fff 0 50%, var(--red) 0 75%, #fff 0); outline: 1px solid var(--red); transform: rotate(45deg) scale(var(--s, 1)); transition: transform .35s var(--out); }
+    .cur .ring i { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; border: 1.5px solid rgba(210,20,28,.55); transform: scale(var(--s, 1)); transition: transform .5s var(--out), background-color .4s, border-color .4s; }
+    .cur .ring b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font: 700 8.5px/1 'Albert Sans'; letter-spacing: .12em; text-transform: uppercase; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+    .cur.on-link .ring i { --s: 1.3; background: rgba(210,20,28,.1); border-color: var(--red); }
+    .cur.on-link .dot i { --s: .5; }
+    .cur.on-tile .ring i { --s: 1.45; background: var(--red); border-color: var(--red); }
+    .cur.on-tile .ring b { opacity: 1; }
+    .cur.on-tile .dot i { --s: 0; }
+    .cur.on-map .ring i { --s: 1.2; border-color: var(--ink); }
+    .cur.down .ring i { --s: .8; }
+    .cur.gone { opacity: 0; }
+  }
+
+  @media (max-width: 960px) {
+    :root { --hh: 70px; }
+    .top nav { display: none; }
+    .hero .in { width: auto; right: var(--pad); } .chap .tx { width: auto; }
+    .hero .coll { display: none; }
+    .why, .contact, .revs, .mats, .storia-cta, .room { grid-template-columns: 1fr; height: auto; } .wimg { height: 60vh; } .mats .fix { margin: 0; border-radius: 0; }
+    .gtabs, .mtabs { grid-template-columns: repeat(2, 1fr); } .room .view { height: 60vh; } .mimg { height: 50vh; }
+    .sw { grid-template-columns: repeat(3, 1fr); }
+    .why .col + .col { padding-left: 0; margin-top: 30px; } .fact + .fact { border-left: 0; border-top: 1px solid var(--line); }
+    .mats .fix, .story .fix { height: 56svh; z-index: 2; }
+    .contact { height: auto; } .contact .map { height: 460px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; animation: none !important; } }
+  /* sul computer i tasti "chiama" e "scrivi" non servono: si vedono solo sul telefono */
+  @media (hover: hover) and (pointer: fine) {
+    .btn[href^="tel:"], .lnk[href^="tel:"], .go[href^="tel:"], .ghost[href^="tel:"], .btn[href^="mailto:"], .lnk[href^="mailto:"], .go[href^="mailto:"] { display: none !important; }
+    a[href^="tel:"], a[href^="mailto:"] { pointer-events: none; }
+    .only-touch { display: none !important; }
+  }
+  @media not all and (hover: hover) and (pointer: fine) { .only-desk { display: none !important; } }
+</style>
+</head>
+<body class="lock">
+<span class="proof">Anteprima · immagini e film fatti con Flow dalle loro collezioni</span>
+<nav class="hsw" aria-label="Prima schermata da scegliere"><span>Prima schermata</span><a href="home.html" data-v="">A · Foto</a><a href="home.html?hero=muro" data-v="muro">B · Muro di campioni</a></nav>
+<div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
+
+<div class="loader" id="loader" aria-hidden="true"><div class="mk"><svg viewBox="0 0 122 38" id="ldMark"></svg><p class="yr"><span id="ldY">1953</span> · CAPRIOLO</p></div></div>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<header class="top on-hero" id="top">
+  <a class="logo" href="#" aria-label="Corsini Ceramiche, torna all'inizio"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a>
+  <nav aria-label="Principale"><div class="dd"><a href="#hero" class="here">Home</a><div class="ddm"><a href="#mestiere">Come lavoriamo</a><a href="#distingue">Chi siamo</a><a href="#materiali">I materiali</a><a href="#stanza">Prova i materiali</a><a href="#lavori">Lavori</a><a href="#recensioni">Recensioni</a><a href="#contatti">Dove siamo</a></div></div><a href="catalogo.html">Catalogo</a><a href="storia.html">La storia</a><a href="contatti.html">Contatti</a></nav>
+  <a class="btn" href="contatti.html">Richiedi un preventivo <i></i></a>
+</header>
+
+<main>
+  <!-- 1 · APERTURA: le collezioni vere, posate, si danno il cambio a tessere -->
+  <section class="hero" id="hero" aria-label="Apertura">
+    <canvas class="st" id="heroCv" aria-hidden="true"></canvas>
+    <canvas class="hv-cv" id="hvCv" aria-hidden="true"></canvas>
+    <div class="hv-lab" id="hvLab" aria-hidden="true"></div>
+    <div class="hv-strip" id="hvStrip"></div>
+    <div class="hv-wall" id="hvWall" aria-hidden="true"></div>
+    <div class="hv-pano" id="hvPano" aria-hidden="true"><div class="tr" id="hvPanoTr"></div></div>
+    <div class="tri" id="tri" aria-label="Pavimenti, rivestimenti, legno e pietra">
+      <a class="tp tp1" href="catalogo.html#gres"><canvas aria-hidden="true"></canvas><span><small>Pavimenti</small><b></b><em></em></span></a>
+      <a class="tp tp2" href="catalogo.html#gres"><canvas aria-hidden="true"></canvas><span><small>Rivestimenti</small><b></b><em></em></span></a>
+      <a class="tp tp3" href="catalogo.html#parquet"><canvas aria-hidden="true"></canvas><span><small>Legno e pietra</small><b></b><em></em></span></a>
+    </div>
+    <div class="in">
+      <p class="eyebrow">Capriolo · Brescia · dal 1953</p>
+      <h1><span class="ln"><span>Quattro</span></span><span class="ln"><span>generazioni</span></span><span class="ln"><span class="it">di pavimenti.</span></span></h1>
+      <p class="lead">Pavimenti, rivestimenti, parquet e arredo bagno da oltre cinquanta case produttrici. Li scegli con noi in sala mostre, li progettiamo insieme e li facciamo posare a regola d'arte.</p>
+      <div class="acts"><a class="btn" href="#contatti">Richiedi un preventivo <i></i></a><a class="lnk" href="#contatti">Contattaci</a><a class="rating" href="#recensioni"><span class="g">G</span><b>4,6</b><span class="st2">★★★★★</span><span>154 recensioni su Google</span></a></div>
+    </div>
+    <div class="coll" aria-live="polite"><small>In foto, dalla sala mostre</small><b id="cBrand"></b><em id="cName"></em><div class="dots" id="heroDots"></div></div>
+    <div class="brands"><span class="lab">Le marche<br>che trovi da noi</span><div class="rw"><div class="row" id="brandRow"></div></div></div>
+  </section>
+
+  <!-- 2 · FILM: dalla sala mostre alla casa finita, guidato dallo scroll -->
+  <section class="film" id="mestiere" aria-label="Come lavoriamo">
+    <canvas id="filmCv" aria-hidden="true"></canvas>
+    <i class="shade"></i>
+    <p class="head"><b style="color:var(--red)">●</b> Come lavoriamo</p>
+    <div class="dots2" id="filmDots"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="hint" id="filmHint">Scorri</p>
+    <div class="skip" aria-label="Salta il video"><button type="button" data-d="-1">↑ Torna su</button><button type="button" data-d="1">Salta il video ↓</button></div>
+    <div class="chs">
+      <article class="chap"><div class="tx"><h2><span class="ln"><span>Il pavimento giusto</span></span><span class="ln"><span class="it">si sceglie dal vivo.</span></span></h2><p>In sala mostre trovi lastre grandi, campioni veri e ambienti già allestiti con gres, parquet, sughero, pietra e mosaico. Vedi ogni materiale alla luce giusta, lo accosti agli altri, lo prendi in mano e confronti finiture e colori con calma, insieme a chi lo posa da una vita.</p></div></article>
+      <article class="chap"><div class="tx"><h2><span class="ln"><span>Disegniamo la posa</span></span><span class="ln"><span class="it">insieme a te.</span></span></h2><p>Partiamo dalla pianta di casa tua, anche disegnata a mano. Decidiamo insieme formati, colori, fughe e schema di posa, stanza per stanza, così prima di posare una sola piastrella sai già come sarà la casa finita.</p></div></article>
+      <article class="chap"><div class="tx"><h2><span class="ln"><span>Posata</span></span><span class="ln"><span class="it">a regola d'arte.</span></span></h2><p>La posa la affidiamo a posatori qualificati, scelti da noi. Seguiamo il cantiere dalla preparazione del fondo all'ultima fuga e controlliamo che ogni pezzo sia al suo posto, allineato e pulito.</p></div></article>
+      <article class="chap"><div class="tx"><h2><span class="ln"><span>Finita la posa,</span></span><span class="ln"><span class="it">ci trovi ancora qui.</span></span></h2><p>Ti spieghiamo come pulire e curare il pavimento nuovo e ti seguiamo anche nella manutenzione dei materiali. Per un consiglio, un ritocco o il prossimo lavoro chiami la sala mostre e trovi le stesse persone che ti hanno aiutato a scegliere e a posare.</p></div></article>
+    </div>
+  </section>
+
+  <!-- 3 · CHI SIAMO: chi sono oggi, la sala mostre e le persone che ti seguono (la storia sta nella sua sezione) -->
+  <section class="why" id="distingue">
+    <div class="wr">
+      <p class="eyebrow">Chi siamo</p>
+      <h2><span class="ln"><span>Le persone che ti seguono,</span></span><span class="ln"><span class="it">dalla scelta alla posa.</span></span></h2>
+      <p class="lead">Entri con una pianta di casa e qualche idea, esci con il pavimento scelto. Ti ascoltiamo, ti mettiamo davanti i materiali adatti alla tua casa e al tuo budget, disegniamo con te la posa e la affidiamo a posatori di fiducia. Poi restiamo al tuo fianco fino all'ultima fuga.</p>
+      <ul class="team">
+        <li><b>Luigi e Beppe</b><span>i titolari, ti seguono dalla scelta alla posa</span></li>
+        <li><b>Laura</b><span>l'architetto, per il progetto della posa</span></li>
+        <li><b>Roberta e Stefano</b><span>in sala mostre, per consigliarti i materiali</span></li>
+      </ul>
+      <p class="tnote"><span class="todo">nomi e ruoli presi dalle recensioni Google: da confermare con Corsini</span></p>
+      <dl class="stats"><div><dt><span data-count="50">50</span><em>+</em></dt><dd>marche in sala mostre</dd></div><div><dt><span data-count="130">130</span><em>+</em></dt><dd>collezioni a catalogo</dd></div><div><dt>6</dt><dd>famiglie di materiali</dd></div></dl>
+    </div>
+    <figure class="wimg"><img src="./img/v6/sala-mostre-nitida.webp" alt="La sala mostre di Corsini Ceramiche a Capriolo: espositori di piastrelle e pavimento a scacchi" loading="lazy"><figcaption>La sala mostre di Capriolo</figcaption></figure>
+  </section>
+
+  <!-- 5 · COSA TROVI IN SALA MOSTRE: metà schermo ferma, metà che scorre -->
+  <section class="mats" id="materiali">
+    <div class="fix"><canvas id="matCv" aria-hidden="true"></canvas><span class="cap" id="matCap"></span><span class="big" id="matN">01</span></div>
+    <div class="list">
+      <p class="eyebrow">Il nostro catalogo</p>
+      <h2 style="margin-top:22px"><span class="ln"><span>Tutti i materiali</span></span><span class="ln"><span class="it" style="color:var(--red)">che trattiamo.</span></span></h2>
+      <p>Sei famiglie di materiali, più di 130 collezioni di oltre cinquanta case produttrici: le trovi tutte in sala mostre. Scorri per vederle una per una.</p>
+      <div id="matList"></div>
+      <a class="btn all" href="catalogo.html">Sfoglia il catalogo completo <i></i></a>
+    </div>
+  </section>
+  <!-- 4 · PROVA I MATERIALI: scegli la stanza e il materiale, la foto cambia (tutto in uno schermo) -->
+  <section class="sec room" id="stanza">
+    <div class="rl">
+      <p class="eyebrow">Prova i materiali</p>
+      <h2><span class="ln"><span>Scegli il pavimento,</span></span><span class="ln"><span class="it">guardalo posato.</span></span></h2>
+      <p class="lead">Scegli una stanza e tocca un materiale qui sotto: la foto cambia e vedi subito come starebbe posato. Puoi anche toccare la foto per passare al materiale successivo.</p>
+      <div class="tabs" id="tabs" role="tablist"><span class="pill" id="pill"></span></div>
+      <div class="sw" id="sw" role="radiogroup" aria-label="Materiali da provare"></div>
+    </div>
+    <div class="view" id="cfgView"><canvas id="cfgCv" aria-hidden="true"></canvas><span class="where" id="cfgWhere"></span><button class="spot" id="spot" type="button" aria-label="Materiale in uso"><b>+</b><span id="spotTxt"></span></button>
+      <article class="card" id="card"><div class="swap"><small id="kType"></small><h3 id="kBrand"></h3><em id="kName"></em><p id="kText"></p><p class="kmeta" id="kDl"></p></div><a class="btn" href="contatti.html">Vienilo a vedere in sala mostre <i></i></a></article>
+    </div>
+  </section>
+
+  <!-- 6 · LA STORIA: ora ha una pagina sua, qui solo l'invito -->
+  <section class="storia-cta dark" id="storia">
+    <div class="in">
+      <p class="eyebrow">La nostra storia</p>
+      <h2><span class="ln"><span>Un secolo</span></span><span class="ln"><span class="it">di storia.</span></span></h2>
+      <p>Corsini Ceramiche è un'azienda di famiglia di Capriolo. Da quattro generazioni lavora con i pavimenti: prima li faceva a mano, oggi li sceglie con te e li fa posare a regola d'arte. Dal bilancèr di Giovanni alla sala mostre di oggi, raccontato come un film.</p>
+      <a class="btn light" href="storia.html">Guarda la nostra storia <i></i></a>
+    </div>
+    <ol class="years"><li><b>'900</b><span>Giovanni stampa le prime mattonelle a mano, con il bilancèr</span></li><li><b>1953</b><span>Luigi apre la fabbrica di mattonelle sull'Oglio, a Capriolo</span></li><li><b>1984</b><span>Dalla produzione alla scelta e alla posa delle piastrelle</span></li><li><b>Oggi</b><span>Luigi e Beppe ti accolgono nella sala mostre rinnovata</span></li></ol>
+  </section>
+  <div class="motto"><small>Il nostro motto, da sempre</small><p id="motto"><span>Esperienza,</span> <span>qualità</span> <span class="r">e</span> <span>competenza.</span></p></div>
+
+  <!-- 7 · LAVORI: galleria che scorre di lato -->
+  <section class="works" id="lavori">
+    <div class="pin">
+      <div class="hd"><h2><span class="ln"><span>Case vere,</span></span><span class="ln"><span class="it">posate da noi.</span></span></h2><div><p>Le foto che i clienti hanno pubblicato con le loro recensioni su Google, a lavoro appena finito.</p><p class="count" style="margin-top:14px"><span id="wN">01</span> / <span id="wT">05</span></p></div></div>
+      <div class="track" id="track">
+        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-bagno-foglie.webp" alt="Bagno con parete in piastrelle a foglie tropicali" loading="lazy"></div><div class="c"><b>Bagno, parete a foglie</b><span>Foto di un cliente, da Google</span></div></a>
+        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-soggiorno-spina.webp" alt="Soggiorno con pavimento effetto legno posato a spina" loading="lazy"></div><div class="c"><b>Soggiorno, posa a spina</b><span>Foto di un cliente, da Google</span></div></a>
+        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-cucina-cementine.webp" alt="Cucina con rivestimento in piastrelle decorate effetto cementina" loading="lazy"></div><div class="c"><b>Cucina, rivestimento a cementine</b><span>Dal nostro archivio lavori</span></div></a>
+        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-piscina-mosaico.webp" alt="Piscina con scala rivestita in mosaico azzurro" loading="lazy"></div><div class="c"><b>Piscina, mosaico azzurro</b><span>Dal nostro archivio lavori</span></div></a>
+        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-terrazzo-esterno.webp" alt="Terrazzo esterno con pavimento effetto pietra a correre" loading="lazy"></div><div class="c"><b>Terrazzo, effetto pietra</b><span>Dal nostro archivio lavori</span></div></a>
+      </div>
+      <div class="prog"><i id="wProg"></i></div>
+    </div>
+  </section>
+
+  <!-- 8 · RECENSIONI -->
+  <section class="reviews" id="recensioni">
+    <div class="rh">
+      <div><p class="eyebrow">Recensioni dei clienti su Google</p><h2><span class="ln"><span>Chi è passato</span></span><span class="ln"><span class="it">da noi.</span></span></h2></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Corsini+Ceramiche+Capriolo" target="_blank" rel="noopener">Leggi le altre recensioni su Google <i></i></a>
+    </div>
+    <div class="revs">
+      <article class="rev"><header><span class="av" style="background:#7B5EA7">G</span><span class="who"><b>Gaia B.</b><small>Recensione su Google · un anno fa</small></span><span class="g" aria-label="Google">G</span></header><p class="st" aria-label="5 stelle su 5">★★★★★</p><p class="tx">Io ed il mio ragazzo abbiamo ristrutturato casa e abbiamo preso pavimento e piastrelle per il bagno in questo fantastico posto, personale cordiale e preparato. Ci ha saputo ascoltare e consigliare e alla fine è uscito un capolavoro sia per il bagno che per i pavimenti.</p></article>
+      <article class="rev"><header><span class="av" style="background:#2E7D6B">T</span><span class="who"><b>Teo B.</b><small>Recensione su Google · un anno fa</small></span><span class="g" aria-label="Google">G</span></header><p class="st" aria-label="5 stelle su 5">★★★★★</p><p class="tx">Sono appena stato ad acquistare piastrelle e ho trovato Stefano, persona squisita che ha saputo aiutarmi nella scelta. Posto consigliatissimo.</p></article>
+      <article class="rev"><header><span class="av" style="background:#C2571A">P</span><span class="who"><b>Piero</b><small>Recensione su Google · 5 anni fa</small></span><span class="g" aria-label="Google">G</span></header><p class="st" aria-label="5 stelle su 5">★★★★★</p><p class="tx">Esperienza molto positiva. Abbiamo trattato col Sig. Beppe, persona di indubbia esperienza, competenza e senso pratico. Azienda che dispone di un vasto assortimento di materiali. Consigliato!</p></article>
+      <article class="rev"><header><span class="av" style="background:#3A6EA5">V</span><span class="who"><b>Vittoria A.</b><small>Recensione su Google · 9 anni fa</small></span><span class="g" aria-label="Google">G</span></header><p class="st" aria-label="5 stelle su 5">★★★★★</p><p class="tx">Negozio molto fornito. Materiali di qualità a prezzi competitivi. I proprietari sono molto gentili e disponibili. Consigliato al 100%.</p></article>
+    </div>
+  </section>
+
+  <!-- 9 · CONTATTI -->
+  <section class="contact dark" id="contatti">
+    <div class="l">
+      <p class="eyebrow">Contatti</p>
+      <h2><span class="ln"><span>Passa</span></span><span class="ln"><span class="it">a trovarci.</span></span></h2>
+      <dl>
+        <dt>Indirizzo</dt><dd>Via per Calepio 214, 25031 Capriolo (BS)</dd>
+        <dt>Telefono</dt><dd><a href="tel:+390307364273">030 7364273</a></dd>
+        <dt>Email</dt><dd><a href="mailto:info@corsiniceramiche.it">info@corsiniceramiche.it</a></dd>
+        <dt>Orari</dt><dd>Lunedì – sabato<br>8:00 – 12:30 e 14:00 – 19:30</dd>
+      </dl>
+      <div class="acts"><a class="btn" href="tel:+390307364273">Chiamaci per un preventivo <i></i></a><a class="lnk" href="mailto:info@corsiniceramiche.it">Scrivici una email</a></div>
+    </div>
+    <div class="map" id="mapBox"><p class="maphint" id="mapHint">Clicca sulla mappa per ingrandire con la rotella</p>
+      <div id="map" aria-label="Mappa: Corsini Ceramiche, via per Calepio 214, Capriolo"></div>
+      <div class="mapcard"><b>Corsini Ceramiche</b><p>Via per Calepio 214, Capriolo (BS)<br>Località Porto, sull'Oglio</p><div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Corsini+Ceramiche+Via+per+Calepio+214+Capriolo" target="_blank" rel="noopener">Come arrivare <i></i></a><a class="ghost" href="tel:+390307364273">Chiama</a></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="r1"><a class="logo" href="#"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a><p class="motto2">Esperienza, qualità e competenza.</p></div>
+  <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · P.IVA <span class="todo">da chiedere</span> · Privacy · Cookie</span></div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.3.4/+esm';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const OUT = 'cubic-bezier(.16,1,.3,1)';
+const anim = (el, kf, o) => reduce ? (Object.assign(el.style, kf[kf.length - 1]), { finished: Promise.resolve() }) : el.animate(kf, { fill: 'both', easing: OUT, ...o });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = (k) => 1 - Math.pow(1 - k, 3);
+
+/* ---------- il logo vero (misurato sul loro logo): trapezio 4x4 in prospettiva, primo quadro in basso a sinistra rosso ---------- */
+const CELLS = (() => { const BL = [6, 47.5], BR = [74, 47.5], TR = [122, 14.5], TL = [64, 14.5], ys = [47.5, 39, 30.5, 22.5, 14.5];
+  const pt = (u, r) => { const y = ys[r], t = (47.5 - y) / 33, L = BL[0] + (TL[0] - BL[0]) * t, R = BR[0] + (TR[0] - BR[0]) * t; return [L + (R - L) * u - 4, y - 12]; };
+  const out = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) out.push({ r, c, red: (r + c) % 2 === 0, p: [pt(c / 4, r), pt((c + 1) / 4, r), pt((c + 1) / 4, r + 1), pt(c / 4, r + 1)] });
+  return out; })();
+const SPARK = '<path class="sp" d="M60 .5 L61 4 M56.5 2.3 L59.6 4.2 M63.8 2 L61.4 4.3 M54 5 L58 5.2"/>';
+const markSVG = () => CELLS.map((k) => `<path data-r="${k.r}" data-c="${k.c}" class="${k.red ? 'rd' : 'wh'}" d="M${k.p.map((q) => q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join(' L')}Z"/>`).join('') + SPARK;
+$$('.mark').forEach((m) => m.innerHTML = markSVG()); $('#ldMark').innerHTML = markSVG();
+
+/* ---------- palcoscenico su canvas: le tessere si posano una dopo l'altra (fluido, una sola tela) ---------- */
+const cache = new Map();
+const loadImg = (src) => { if (!cache.has(src)) cache.set(src, new Promise((r) => { const i = new Image(); i.decoding = 'async'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; })); return cache.get(src); };
+class Stage {
+  constructor(cv, { fx = .5, fy = .5 } = {}) { this.cv = cv; this.ctx = cv.getContext('2d'); this.cur = null; this.fx = fx; this.fy = fy; this.job = 0; new ResizeObserver(() => this.fit()).observe(cv); this.fit(); }
+  fit() { const r = this.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.75); this.cv.width = Math.max(2, Math.round(r.width * d)); this.cv.height = Math.max(2, Math.round(r.height * d)); if (this.cur) this.paint(this.cur); }
+  box(img) { const W = this.cv.width, H = this.cv.height, s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s; return [(W - w) * this.fx, (H - h) * this.fy, w, h]; }
+  paint(img) { if (!img) return; this.ctx.drawImage(img, ...this.box(img)); }
+  async show(src) { const img = await loadImg(src); this.cur = img; this.paint(img); }
+  // nuova immagine che si posa tessera per tessera, a onda dal punto (ox, oy) in 0..1
+  async lay(src, { ox = 0, oy = 1, cols = 12, dur = 760, spread = 900 } = {}) {
+    const to = await loadImg(src); if (!to) return; const from = this.cur, id = ++this.job;
+    if (reduce || !from) { this.cur = to; this.paint(to); return; }
+    const W = this.cv.width, H = this.cv.height, sz = W / cols, rows = Math.ceil(H / sz), ctx = this.ctx, bt = this.box(to), bf = this.box(from);
+    const cells = []; let maxd = 0; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const d = Math.hypot((c + .5) * sz - ox * W, (r + .5) * sz - oy * H); maxd = Math.max(maxd, d); cells.push({ c, r, d }); }
+    cells.forEach((k) => k.d = k.d / maxd * spread);
+    const t0 = performance.now();
+    await new Promise((done) => { const fr = (t) => { if (id !== this.job) return done();
+      const el = t - t0; ctx.drawImage(from, ...bf); ctx.save(); ctx.beginPath(); let all = true;
+      for (const k of cells) { const p = clamp((el - k.d) / dur); if (p < 1) all = false; if (p <= 0) continue;
+        const a = eout(clamp(p * 1.6)) * .82, x = k.c * sz, y = k.r * sz;
+        if (p < 1) { ctx.fillStyle = (k.c + k.r) % 2 ? '#FAF8F4' : '#D2141C'; const s1 = sz * a * (1 - eio(clamp((p - .35) / .65)) * .02); ctx.globalAlpha = .9 * (1 - eio(clamp((p - .25) / .5))); ctx.fillRect(x + (sz - s1) / 2, y + (sz - s1) / 2, s1, s1); ctx.globalAlpha = 1; }
+        const b = eio(clamp((p - .1) / .9)), s2 = sz * b + .6; if (b > 0) ctx.rect(x + (sz - s2) / 2, y + (sz - s2) / 2, s2, s2); }
+      ctx.clip(); ctx.drawImage(to, ...bt); ctx.restore();
+      if (all) { this.cur = to; this.paint(to); done(); } else requestAnimationFrame(fr); }; requestAnimationFrame(fr); });
+  }
+}
+
+/* ---------- dati: collezioni della hero e marchi (dalla loro pagina Fornitori) ---------- */
+const IMG = (n) => `./img/web/${n}.webp`;
+const COLL = [
+  { img: 'tonalite-esagone', brand: 'Tonalite', name: 'Esagone' }, { img: 'pietra-sarnico', brand: 'Pietra di Sarnico', name: 'di recupero' },
+  { img: 'cerasarda', brand: 'Cerasarda', name: 'Scaglie smaltate' }, { img: 'gazzotti-parquet', brand: 'Gazzotti', name: 'Vintage Armagnac' },
+  { img: 'fioranese-cementine', brand: 'Ceramica Fioranese', name: 'Cementine' }, { img: 'savoia-vietri', brand: 'Savoia', name: 'Vietri' },
+];
+const LOGHI = [["marazzi",7.43],["atlas_concorde",3.23],["casalgrande1",3.28],["ariostea",1.05],["mirage",4.41],["cottodeste",4.56],["bisazza",4.48],["naxos",3.53],["monocibec",3.39],["Sichenia",3.98],["iris",1.62],["delconca",3.44],["tonalite",4.41],["cesi",4.81],["vietri",2.38],["gazzotti",1.77],["listonegiordano",2.06],["garbellotto",3.98],["granorte",1.03],["tarkett",4.48],["berryalloc",3.17],["apavisa",4.05],["ariana1",1.72],["century",2.94],["fap",2.88],["novabell",1.88],["imola",3.8],["rondine",3.03],["cerdomus",5.78],["caesar",3.97],["kis",3.52],["astor",2.75],["blustyle",3.27],["boxer1",3.3],["ceramichedaytona",2.88],["coem",5.31],["sintesi",4.81],["trend",4.91],["mgm",1.56],["moda",3.34],["armonie",3.38],["SAINTPIERRE",4.41],["KERMA",4.91],["alfalux",6.34],["antoniazzi",3.97],["castelvetro",6.05],["crz64",2.64],["euro",1.98],["ideaceramiche",7.03],["isla",2.38],["lamett-1",3.19],["likeceramiche",2.0],["mac3",2.34],["manifattura-veneta",5.1],["mariner",2.05],["phorma",6.5],["rubiera",2.73],["sadon",3.53],["shine",2.48],["verde1999",3.3],["woodco",3.55],["mazzonetto",4.0],["dadoceramica",2.3],["ceramichealta",2.5],["ceramichevalsecchia",3.14],["cisa",2.02],["casadolcecasa",6.34]];
+const row = $('#brandRow');
+const logoImg = ([f, ar]) => { const h = Math.round(clamp(30 / Math.sqrt(ar / 3), 20, 46)); return `<img src="./img/loghi/${f}.webp" alt="" style="height:${h}px" loading="eager">`; };
+row.innerHTML = LOGHI.map(logoImg).join('') + LOGHI.map(logoImg).join('');
+
+/* ---------- caricamento: il logo si posa tessera per tessera, poi il sipario scende ---------- */
+const ldP = $$('#ldMark path[data-r]');
+ldP.forEach((p) => { const r = +p.dataset.r, c = +p.dataset.c; anim(p, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 150 + (r * 4 + c) * 55 }); });
+anim($('#ldMark .sp'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1150 });
+const ldY = $('#ldY'), y0 = performance.now();
+(function yr(t) { const k = clamp((t - y0) / 1500), e = 1 - Math.pow(1 - k, 3); ldY.textContent = Math.round(1953 + 73 * e); if (k < 1 && !reduce) requestAnimationFrame(yr); })(y0);
+const curtain = $('#curtain'), NC = innerWidth > 900 ? 10 : 5; curtain.style.setProperty('--cs', `${innerWidth / NC / 2}px`);
+curtain.innerHTML = '<i></i>'.repeat(NC);
+const heroSt = new Stage($('#heroCv'), { fx: .5, fy: .62 });
+Promise.all([document.fonts.ready, heroSt.show(IMG(COLL[0].img)), wait(reduce ? 0 : 1850)]).then(async () => {
+  setColl(0);
+  await anim($('#loader .mk'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(30px) scale(.96)' }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)' }).finished;
+  $('#loader').remove(); document.body.classList.remove('lock'); heroIn();
+  // le colonne scendono una dopo l'altra: si vede il bordo a scacchi che va verso il basso
+  await Promise.all($$('i', curtain).map((c, k) => anim(c, [{ transform: 'translateY(0)' }, { transform: 'translateY(calc(100% + var(--cs)))' }], { duration: 1150, delay: Math.abs(k - (NC - 1) / 2) * 70, easing: 'cubic-bezier(.7,0,.2,1)' }).finished));
+  curtain.remove(); startHero();
+});
+function heroIn() {
+  $$('.hero h1 .ln > span').forEach((s, i) => anim(s, [{ transform: 'translateY(140%)' }, { transform: 'none' }], { duration: 1300, delay: 380 + i * 110 }));
+  $$('.hero .eyebrow, .hero .lead, .hero .acts, .hero .rating, .hero .coll, .brands').forEach((s, i) => anim(s, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 600 + i * 100 }));
+}
+
+/* hero: una collezione ogni 6 s, a tessere dall'angolo in basso a destra */
+let hi = 0, hBusy = false, hT0 = 0, hAuto = true, heroVisible = true;
+const dots = $('#heroDots'); dots.innerHTML = COLL.map((c, i) => `<button type="button" aria-label="${c.brand} ${c.name}" data-i="${i}"><i></i></button>`).join('');
+COLL.forEach((c) => loadImg(IMG(c.img)));
+function setColl(i) { $('#cBrand').textContent = COLL[i].brand; $('#cName').textContent = COLL[i].name; }
+async function heroTo(i) {
+  if (hBusy || i === hi) return; hBusy = true; hi = i; hT0 = performance.now();
+  $$('.hero .coll b, .hero .coll em').forEach((e) => anim(e, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 260 }));
+  setTimeout(() => { setColl(i); $$('.hero .coll b, .hero .coll em').forEach((e, k) => anim(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: k * 80 })); }, 520);
+  await heroSt.lay(IMG(COLL[i].img), { ox: 1, oy: 1, cols: innerWidth > 900 ? 14 : 7, dur: 820, spread: 1000 });
+  hBusy = false;
+}
+dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { hAuto = false; heroTo(+b.dataset.i); } });
+/* versione B della prima schermata: tre pannelli, ognuno alterna due collezioni con le tessere, sfalsati */
+const TRI = [[0, 4], [2, 5], [3, 1]];   // indici in COLL: esagone+cementine · scaglie+vietri · rovere+pietra di Sarnico
+const isTri = new URLSearchParams(location.search).get('hero') === 'tre';
+
+if (isTri) document.documentElement.classList.add('h-tri');
+const triSt = isTri ? $$('.tp').map((tp, k) => { const st = new Stage($('canvas', tp), { fx: .5, fy: .6 }); st.k = 0; return st; }) : [];
+function triLabel(k) { const c = COLL[TRI[k][triSt[k].k]], tp = $$('.tp')[k]; $('b', tp).textContent = c.brand; $('em', tp).textContent = c.name; }
+async function triStart() { if (!isTri) return;
+  await Promise.all(triSt.map((st, k) => st.show(IMG(COLL[TRI[k][0]].img)).then(() => triLabel(k))));
+  triSt.forEach((st, k) => setTimeout(function loop() { if (heroVisible && !reduce) { st.k = 1 - st.k; triLabel(k);
+      st.lay(IMG(COLL[TRI[k][st.k]].img), { ox: k === 2 ? 0 : 1, oy: 1, cols: 6, dur: 760, spread: 900 }); }
+    setTimeout(loop, 7000); }, 2600 + k * 2300)); }
+triStart();
+if (isTri && matchMedia('(hover: hover)').matches && !reduce) { const tps = $$('.tp'), depth = [10, 22, 16];
+  addEventListener('pointermove', (e) => { if (!heroVisible) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    tps.forEach((tp, k) => tp.style.transform = `translate3d(${(-x * depth[k]).toFixed(1)}px,${(-y * depth[k]).toFixed(1)}px,0)`); }, { passive: true }); }
+/* ===== idee per la hero: ?hero=fasce | muro | striscia | panorama ===== */
+const HV = new URLSearchParams(location.search).get('hero') || '';
+if (HV) document.documentElement.classList.add('hv-' + HV);
+$$('.hsw a').forEach((a) => a.classList.toggle('on', a.dataset.v === HV));
+const fineHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const damp = (a, b, k) => a + (b - a) * k;
+
+/* 1 · FASCE — la stessa stanza, il pavimento posato a strisce di materiali diversi.
+   Le pareti delle sei foto coincidono: le giunture si vedono solo sul pavimento. */
+const FASCE = [
+  { img: './img/v5/soggiorno-parquet.webp', t: 'Parquet', b: 'Gazzotti', n: 'Vintage Armagnac' },
+  { img: './img/v5/soggiorno-gres.webp', t: 'Gres', b: 'Grande formato', n: 'effetto pietra' },
+  { img: './img/v5/soggiorno-cementine.webp', t: 'Cementine', b: 'Fioranese', n: 'Cementine' },
+  { img: './img/v5/soggiorno-esagone.webp', t: 'Esagone', b: 'Tonalite', n: 'Esagone' },
+  { img: './img/v5/soggiorno-pietra.webp', t: 'Pietra', b: 'Pietra di Sarnico', n: 'di recupero' },
+];
+async function fasceStart() {
+  const cv = $('#hvCv'), ctx = cv.getContext('2d'), imgs = await Promise.all(FASCE.map((f) => loadImg(f.img)));
+  const lab = $('#hvLab'); lab.innerHTML = FASCE.map((f) => `<span class="hl"><small>${f.t}</small><b>${f.b}</b><em>${f.n}</em></span>`).join('');
+  const labs = $$('.hl', lab), N = FASCE.length, A = .5;           // le strisce 1..4 occupano la metà destra
+  let W = 0, H = 0, d = 1;
+  const fit = () => { const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 1.75); W = cv.width = Math.round(r.width * d); H = cv.height = Math.round(r.height * d); };
+  new ResizeObserver(fit).observe(cv); fit();
+  // bordi delle strisce in frazioni di larghezza: all'inizio tutti a destra (c'è solo il parquet), poi si posano uno dopo l'altro
+  const edge = Array(N).fill(1), want = Array(N).fill(1); edge[0] = want[0] = 0;
+  let hov = -1, auto = 0, t0 = performance.now(), laid = 0;
+  const layout = () => { const base = (1 - A) / (N - 1); let x = A;
+    if (hov === 0) { const a2 = A + .1, w = (1 - a2) / (N - 1); for (let k = 1; k < N; k++) want[k] = a2 + (k - 1) * w; return; }
+    const big = .25, small = (1 - A - (hov > 0 ? big : 0)) / (N - 1 - (hov > 0 ? 1 : 0));
+    for (let k = 1; k < N; k++) { want[k] = x; x += hov > 0 ? (k === hov ? big : small) : base; } };
+  FASCE.forEach((_, k) => k && setTimeout(() => { laid = k; layout(); }, reduce ? 0 : 3300 + k * 300));
+  const box = (img) => { const s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s; return [(W - w) * .5, (H - h) * .62, w, h]; };
+  const horizon = () => { const [, y, , h] = box(imgs[0]); return y + h * .53; };
+  if (fineHover) { $('#hero').addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth; let k = 0; for (let j = 1; j < N; j++) if (x >= edge[j]) k = j; if (x < .42 && k === 0) k = -1; if (k !== hov) { hov = k; layout(); } });
+    $('#hero').addEventListener('pointerleave', () => { hov = -1; layout(); }); }
+  (function fr(t) { requestAnimationFrame(fr); if (!heroVisible) return;
+    // senza mouse (telefono) la striscia "aperta" cambia da sola ogni 3 s
+    if (!fineHover && laid === N - 1 && t - t0 > 3000) { t0 = t; auto = auto % (N - 1) + 1; hov = auto; layout(); }
+    for (let k = 1; k < N; k++) { if (k > laid) continue; edge[k] = reduce ? want[k] : damp(edge[k], want[k], .075); }
+    ctx.drawImage(imgs[0], ...box(imgs[0]));
+    for (let k = 1; k < N; k++) { const x0 = edge[k] * W, x1 = (k < N - 1 ? edge[k + 1] : 1) * W; if (x1 - x0 < .5) continue;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, H); ctx.clip(); ctx.drawImage(imgs[k], ...box(imgs[k])); ctx.restore(); }
+    // le giunture: un filo chiaro solo sul pavimento, che sfuma verso l'orizzonte
+    const hy = horizon(); for (let k = 1; k < N; k++) { const x = Math.round(edge[k] * W); if (x >= W - 1) continue;
+      const g = ctx.createLinearGradient(0, hy, 0, H); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,.7)');
+      ctx.fillStyle = g; ctx.fillRect(x - d * .75, hy, d * 1.5, H - hy); }
+    labs.forEach((l, k) => { const x0 = edge[k], x1 = k < N - 1 ? edge[k + 1] : 1;
+      if (k === 0) { l.style.transform = `translate3d(calc(${edge[1] * innerWidth}px - 100% - 14px),0,0)`; }
+      else { const w = l.offsetWidth, cx = clamp(((x0 + x1) / 2) * innerWidth, w / 2 + 16, innerWidth - w / 2 - 24);
+        l.style.transform = `translate3d(${(cx - w / 2).toFixed(1)}px,0,0)`; l.dataset.fit = (x1 - x0) * innerWidth > w + 12 ? 1 : 0; }
+      l.classList.toggle('vis', k === 0 ? laid >= 1 : k <= laid && l.dataset.fit === '1'); l.classList.toggle('on', k === hov); }); })(performance.now());
+}
+
+/* 3 · STRISCIA — la foto grande resta; sotto, i campioni: toccandone uno il pavimento si posa a tessere */
+function strisciaStart() {
+  const st = $('#hvStrip'); st.innerHTML = COLL.map((c, i) => `<button type="button" data-i="${i}" aria-label="${c.brand} ${c.name}" style="background-image:url(./img/v9/thumb-${c.img}.webp)"><i></i></button>`).join('');
+  const bs = $$('button', st);
+  st.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b) { hAuto = false; heroTo(+b.dataset.i); } });
+  st.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { hAuto = false; heroTo(+b.dataset.i); } });
+  st.addEventListener('pointerleave', () => { hAuto = true; hT0 = performance.now(); });
+  (function fr(t) { bs.forEach((b, k) => { b.classList.toggle('on', k === hi); $('i', b).style.transform = `scaleX(${k === hi && hAuto ? clamp((t - hT0) / 6000) : 0})`; }); requestAnimationFrame(fr); })(performance.now());
+}
+
+/* 2 · MURO — colonne di campioni che scorrono a velocità diverse (riempito quando arrivano i campioni) */
+const SAMPLES = [
+  ['01', 'Cementina esagonale'], ['02', 'Cementina geometrica'], ['03', 'Maiolica di Vietri'], ['04', 'Smaltata a mano'],
+  ['05', 'Gres effetto pietra'], ['06', 'Effetto travertino'], ['07', 'Effetto cemento'], ['08', 'Effetto marmo'],
+  ['09', 'Rovere'], ['10', 'Noce a spina'], ['11', 'Sughero'], ['12', 'Pietra di Sarnico'],
+  ['13', 'Mosaico in vetro'], ['14', 'Cotto fatto a mano'], ['16', 'Metro bianche'],
+].map(([n, t]) => ({ img: `./img/v9/sample-${n}.webp`, t }));
+async function muroStart() {
+  const wall = $('#hvWall'), list = SAMPLES.length ? SAMPLES : COLL.map((c) => ({ img: `./img/v9/thumb-${c.img}.webp`, t: `${c.brand} · ${c.name}` }));
+  const NCOL = innerWidth > 900 ? 4 : 3, speed = [.32, -.24, .4, -.3];
+  wall.innerHTML = Array.from({ length: NCOL }, (_, c) => { const mine = list.filter((_, i) => i % NCOL === c), seq = mine.length ? mine : list;
+    const html = seq.concat(seq).concat(seq).map((s) => `<div class="tile" style="background-image:url(${s.img})"><span>${s.t}</span></div>`).join(''); return `<div class="col">${html}</div>`; }).join('');
+  const cols = $$('.col', wall), off = cols.map(() => 0);
+  let mx = 0; if (fineHover) addEventListener('pointermove', (e) => { mx = e.clientY / innerHeight - .5; }, { passive: true });
+  (function fr() { requestAnimationFrame(fr); if (!heroVisible || reduce) return;
+    cols.forEach((c, k) => { const third = c.scrollHeight / 3; off[k] += speed[k % 4] * (1 + mx * .6); if (off[k] < -third) off[k] += third; if (off[k] > 0) off[k] -= third; c.style.transform = `translate3d(0,${(off[k] - (speed[k % 4] > 0 ? third : 0)).toFixed(1)}px,0)`; }); })();
+}
+
+/* 4 · PANORAMA — una sola ripresa larga che attraversa la casa, stanza dopo stanza (riempito quando arrivano le immagini) */
+const PANO = { img: './img/v9/pano-strip.webp', rooms: [
+  { at: .12, room: 'Soggiorno', b: 'Parquet', n: 'rovere a spina' }, { at: .42, room: 'Cucina', b: 'Cementine', n: 'decoro grigio' },
+  { at: .69, room: 'Bagno', b: 'Gres', n: 'effetto pietra' }, { at: .92, room: 'Terrazzo', b: 'Pietra', n: 'di recupero' } ] };
+async function panoramaStart() {
+  const tr = $('#hvPanoTr'); tr.innerHTML = `<img src="${PANO.img}" alt="">`; const im = $('img', tr); await im.decode().catch(() => {});
+  const lab = $('#hvLab'); lab.innerHTML = PANO.rooms.map((p) => `<span class="hl"><small>${p.room}</small><b>${p.b}</b><em>${p.n}</em></span>`).join(''); const labs = $$('.hl', lab);
+  let x = 0, v = .6, want = .6, dir = 1;
+  if (fineHover) $('#hero').addEventListener('pointermove', (e) => { want = .25 + (e.clientX / innerWidth) * 1.2; });
+  (function fr() { requestAnimationFrame(fr); if (!heroVisible) return; v = damp(v, want, .04);
+    const w = im.getBoundingClientRect().width, max = w - innerWidth; if (!reduce) x += v * dir;
+    if (x > max) { x = max; dir = -1; } if (x < 0) { x = 0; dir = 1; }
+    tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
+    labs.forEach((l, k) => { const lw = l.offsetWidth, cx = PANO.rooms[k].at * w - x;
+      l.style.transform = `translate3d(${(cx - lw / 2).toFixed(1)}px,0,0)`; l.classList.toggle('vis', cx > innerWidth * .5 && cx < innerWidth - lw / 2 - 20); }); })();
+}
+
+if (HV === 'fasce') fasceStart(); else if (HV === 'striscia') strisciaStart(); else if (HV === 'muro') muroStart(); else if (HV === 'panorama') panoramaStart();
+function startHero() { if (isTri || HV === 'fasce' || HV === 'muro' || HV === 'panorama') return; hT0 = performance.now(); (function tick(t) {
+  $$('i', dots).forEach((d, k) => d.style.transform = `scaleX(${k === hi ? clamp((t - hT0) / 6000) : 0})`);
+  if (hAuto && !hBusy && t - hT0 > 6000 && heroVisible) heroTo((hi + 1) % COLL.length);
+  requestAnimationFrame(tick); })(performance.now()); }
+new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($('#hero'));
+let bx = 0; (function mq() { if (!reduce) bx -= .5; const half = row.scrollWidth / 2; if (half && -bx > half) bx += half; row.style.transform = `translate3d(${bx}px,0,0)`; requestAnimationFrame(mq); })();
+
+/* ---------- scorrimento ---------- */
+const lenis = new Lenis({ duration: 1.15, smoothWheel: !reduce, virtualScroll: (d) => wheelGate(d) });
+(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const id = a.getAttribute('href'); if (id.length < 2) return; e.preventDefault();
+  if (id === '#mestiere') { filmEnter(0); return; } fl.active = false; lenis.scrollTo(id, { duration: 1.6, force: true }); }));
+const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+
+/* barra sempre visibile: chiara sulle sezioni chiare, scura su quelle scure */
+/* tendina: dopo il clic su una sezione si chiude, così in alto restano le pagine */
+document.querySelectorAll('.top .dd').forEach((dd) => { dd.querySelectorAll('.ddm a').forEach((a) => a.addEventListener('click', () => { a.blur(); dd.classList.add('shut'); })); dd.addEventListener('mouseleave', () => dd.classList.remove('shut')); });
+const top = $('#top'), proof = $('.proof'), darkSecs = $$('.film, .storia-cta, .motto, .contact'), navA = $$('.top .ddm a');
+function topState() {
+  const y = lenis.scroll, onHero = y < innerHeight - 90, dark = darkSecs.some((s) => { const r = s.getBoundingClientRect(); return r.top < 60 && r.bottom > 60; });
+  top.classList.toggle('on-hero', onHero); top.classList.toggle('on-dark', !onHero && dark); top.classList.toggle('solid', !onHero && !dark);
+  proof.classList.toggle('gone', y > 40); $('.hsw').classList.toggle('gone', y > 40);
+  navA.forEach((a) => { const s = $(a.getAttribute('href')); const r = s.getBoundingClientRect(); a.classList.toggle('is-cur', r.top < innerHeight * .4 && r.bottom > innerHeight * .4); });
+}
+
+/* titoli per righe e numeri che contano */
+$$('section:not(.hero) h2').forEach((h) => { const sp = $$('.ln > span', h); if (h.closest('.film')) return; sp.forEach((s) => { if (!reduce) s.style.transform = 'translateY(140%)'; });
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); sp.forEach((s, i) => anim(s, [{ transform: 'translateY(140%)' }, { transform: 'none' }], { duration: 1200, delay: i * 100 })); }, { threshold: .3 }).observe(h); });
+$$('[data-count]').forEach((el) => new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+  const n = +el.dataset.count, from = n > 1000 ? 1900 : 0, suf = el.dataset.suffix || '', t0 = performance.now();
+  (function f(t) { const k = clamp((t - t0) / 1600), v = Math.round(from + (n - from) * eout(k)); el.firstChild.nodeValue = v + suf; if (k < 1 && !reduce) requestAnimationFrame(f); })(t0); }, { threshold: .6 }).observe(el));
+$$('.why .col, .fact, .rev, .storia-cta .years li').forEach((el, i) => new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+  anim(el, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: (i % 3) * 110 }); }, { threshold: .15 }).observe(el));
+
+/* ---------- fotogrammi su canvas: avanti e indietro senza scatti (niente video da "cercare") ---------- */
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+function cover(cv, img, fx = .5, fy = .5) { const W = cv.width, H = cv.height, s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s; return [(W - w) * fx, (H - h) * fy, w, h]; }
+class Seq {
+  constructor(cv, dir, files) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.files = files; this.imgs = []; this.target = 0; this.cur = 0; this.dirty = true;
+    new ResizeObserver(() => this.fit()).observe(cv); this.fit();
+    // prima un fotogramma ogni 8, poi si riempie: si vede subito qualcosa
+    const seen = new Set(), order = []; [8, 4, 2, 1].forEach((s) => { for (let i = 0; i < files.length; i += s) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
+      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { this.imgs[i] = im; this.loaded = (this.loaded || 0) + 1; this.dirty = true; next(); }); }; im.onerror = next; im.src = `${dir}/${String(files[i]).padStart(3, '0')}.webp`; };
+    for (let n = 0; n < 6; n++) next();
+  }
+  fit() { const r = this.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); this.cv.width = Math.max(2, Math.round(r.width * d)); this.cv.height = Math.max(2, Math.round(r.height * d)); this.dirty = true; }
+  near(i) { i = Math.max(0, Math.min(this.files.length - 1, i)); for (let d = 0; d < this.files.length; d++) { if (this.imgs[i - d]) return this.imgs[i - d]; if (this.imgs[i + d]) return this.imgs[i + d]; } return null; }
+  tick(dt) { const k = reduce ? 1 : 1 - Math.pow(1 - .12, dt / 16.7); this.cur += (this.target - this.cur) * k; if (Math.abs(this.target - this.cur) < .02) this.cur = this.target;
+    const key = this.cur.toFixed(2); if (!this.dirty && key === this.key) return; this.key = key; this.dirty = false; this.draw(this.cur); }
+  draw(v) { this.blend(v, (i) => this.near(i)); }
+  blend(v, get) { const i = Math.floor(v), f = v - i, a = get(i), b = f > .02 ? get(i + 1) : null; if (!a) return;
+    const c = this.ctx; c.globalAlpha = 1; c.drawImage(a, ...cover(this.cv, a)); if (b && b !== a) { c.globalAlpha = f; c.drawImage(b, ...cover(this.cv, b)); c.globalAlpha = 1; } }
+}
+// passaggio a tessere guidato dallo scroll (k da 0 a 1): sostituisce gli stacchi brutti del film
+function tileWave(cv, from, to, k, { ox = .5, oy = 1, cols = 14 } = {}) {
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, sz = W / cols, rows = Math.ceil(H / sz), bf = cover(cv, from), bt = cover(cv, to);
+  const maxd = Math.hypot(Math.max(ox, 1 - ox) * W, Math.max(oy, 1 - oy) * H);
+  ctx.drawImage(from, ...bf); ctx.save(); ctx.beginPath();
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const d = Math.hypot((c + .5) * sz - ox * W, (r + .5) * sz - oy * H) / maxd, p = clamp((k - d * .55) / .45); if (p <= 0) continue;
+    const x = c * sz, y = r * sz;
+    if (p < 1) { ctx.fillStyle = (c + r) % 2 ? '#FAF8F4' : '#D2141C'; const s1 = sz * eout(clamp(p * 1.6)) * .8; ctx.globalAlpha = .85 * (1 - eio(clamp((p - .25) / .5))); ctx.fillRect(x + (sz - s1) / 2, y + (sz - s1) / 2, s1, s1); ctx.globalAlpha = 1; }
+    const s2 = sz * eio(clamp((p - .1) / .9)) + .6; ctx.rect(x + (sz - s2) / 2, y + (sz - s2) / 2, s2, s2); }
+  ctx.clip(); ctx.drawImage(to, ...bt); ctx.restore();
+}
+
+/* ---------- 2 · il film: i capitoli scorrono come pagina, il film li segue ---------- */
+// il film: 3 clip incatenate, l'ultimo fotogramma di ognuna è il primo della successiva (03/12, Flow Omni 720p):
+// 1-120 sala mostre → tavolo del progetto · 121-240 la mano porta la piastrella dal progetto alla posa · 241-360 la camera si alza sulla cucina finita
+const film = $('#mestiere'), fSeq = new Seq($('#filmCv'), './img/v9/seq/home', range(1, 390));
+const chaps = $$('.chap'), fDots = $$('#filmDots i'), HOLD = [0, 119, 239, 389];
+// fermate del film: ogni titolo sta "sopra" (già passato, -1), "in scena" (0) o "sotto" (in arrivo, 1)
+function chapAt(pos) { chaps.forEach((ch, k) => { ch.classList.toggle('on', k === pos); ch.style.setProperty('--d', k < pos ? -1 : k > pos ? 1 : 0); });
+  fDots.forEach((d, k) => d.classList.toggle('on', k === Math.round(pos))); $('#filmHint').classList.toggle('gone', pos !== 0); }
+chapAt(-1); chaps.forEach((ch) => ch.style.setProperty('--d', 1));
+const fl = { active: false, idx: 0, flight: null, arrived: 0, entered: 0 };
+const filmTop = () => film.getBoundingClientRect().top + lenis.scroll;
+const easeSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+function filmEnter(idx) {   // la pagina si ferma sul film e lo schermo resta suo finché non finisce
+  fl.active = true; fl.idx = idx; fl.entered = performance.now(); fSeq.target = fSeq.cur = HOLD[idx]; fSeq.dirty = true;
+  lenis.scrollTo(filmTop(), { duration: .8, easing: eout, force: true, onComplete: () => chapAt(fl.idx) });
+}
+function filmGo(dir) {
+  const now = performance.now(); if (fl.flight || now - fl.arrived < 450 || now - fl.entered < 850) return;
+  const to = fl.idx + dir;
+  if (to < 0 || to >= HOLD.length) {   // prima della prima fermata o dopo l'ultima: la pagina riprende a scorrere
+    fl.active = false; chapAt(dir > 0 ? HOLD.length : -1);
+    lenis.scrollTo(filmTop() + dir * innerHeight, { duration: 1.3, easing: eio, force: true }); return; }
+  const a = HOLD[fl.idx], b = HOLD[to];
+  const fast = Math.min(fl.idx, to) === 0 ? .45 : .75;   // dal 1° al 2° capitolo più veloce (Daniele, 03/12)
+  fl.flight = { a, b, to, t0: now, dur: Math.max(1500, Math.abs(b - a) / 24 * 1000 * fast) };
+  chapAt(fl.idx + dir * .5);
+}
+function filmTick(now) { const f = fl.flight; if (!f) return; const k = clamp((now - f.t0) / f.dur);
+  fSeq.target = fSeq.cur = f.a + (f.b - f.a) * easeSine(k);
+  if (k >= 1) { fl.flight = null; fl.idx = f.to; fl.arrived = now; chapAt(f.to); } }
+// la rotella dentro il film non fa scorrere la pagina: fa partire il pezzo di film dopo
+function wheelGate({ deltaY, event }) {
+  if (Math.abs(deltaY) < 1) return true;
+  if (fl.active) { event.preventDefault?.(); if (Math.abs(deltaY) > 3) filmGo(Math.sign(deltaY)); return false; }
+  const top = filmTop(), s = lenis.targetScroll;
+  // basta un colpo quando il film è già un po' in vista: la pagina scivola da sola fino al film
+  const near = innerHeight * .78;
+  if (deltaY > 0 && s < top - 2 && s + deltaY >= top - near) { event.preventDefault?.(); filmEnter(0); return false; }
+  if (deltaY < 0 && s > top + 2 && s + deltaY <= top + near) { event.preventDefault?.(); filmEnter(HOLD.length - 1); return false; }
+  return true;
+}
+addEventListener('keydown', (e) => { if (!fl.active) return; const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); filmGo(d); } });
+function filmScroll() {}
+// saltare il video: si esce subito verso la sezione dopo (o quella prima)
+function filmSkip(dir) { fl.active = false; fl.flight = null; chapAt(dir > 0 ? HOLD.length : -1);
+  fSeq.target = fSeq.cur = dir > 0 ? HOLD[HOLD.length - 1] : 0; fSeq.dirty = true;
+  lenis.scrollTo(filmTop() + dir * innerHeight, { duration: 1.2, easing: eio, force: true }); }
+$$('.film .skip button').forEach((b) => b.addEventListener('click', () => filmSkip(+b.dataset.d)));
+
+/* ---------- 3 · chi siamo: la foto si apre ad arco dal basso quando la sezione entra ---------- */
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $('#distingue').classList.add('in');
+  $$('#distingue .team li, #distingue .stats > div').forEach((el, k) => anim(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 300 + k * 90 })); }, { threshold: .3 }).observe($('#distingue'));
+
+/* ---------- 4 · la stanza interattiva ---------- */
+const V5 = (n) => `./img/v5/${n}.webp`;
+const ROOMS = [
+  { id: 'soggiorno', label: 'Soggiorno', sub: 'pavimenti', where: 'Pavimento', spot: [.6, .8], items: [
+    { k: 'gres', n: 'Gres effetto pietra', type: 'Gres porcellanato · pavimento', brand: 'Gres grande formato', name: 'effetto pietra', text: 'Lastre grandi, poche fughe: la stanza sembra più ampia. Non teme macchie né graffi e si pulisce con un panno.', use: 'Tutta la casa', look: 'Pietra chiara, opaca' },
+    { k: 'esagone', n: 'Esagone', type: 'Gres porcellanato · pavimento', brand: 'Tonalite', name: 'Esagone', text: 'Esagoni effetto cementina con decori diversi uno dall\'altro: stelle, fiori, cubi. Posati come un tappeto.', use: 'Pavimenti e pareti', look: 'Cementina decorata' },
+    { k: 'cementine', n: 'Cementine', type: 'Gres porcellanato · pavimento', brand: 'Ceramica Fioranese', name: 'Cementine', text: 'Il fascino delle cementine di una volta, in gres: decori misti blu, grigi e bianchi, senza la manutenzione del cemento.', use: 'Pavimenti e pareti', look: 'Cementina, decori misti' },
+    { k: 'pietra', n: 'Pietra di Sarnico', type: 'Pietra naturale · pavimento', brand: 'Pietra di Sarnico', name: 'di recupero', text: 'La pietra del lago d\'Iseo recuperata: bordi consumati, grana fine, un colore che c\'è solo qui. Ogni lastra è diversa.', use: 'Interni ed esterni', look: 'Arenaria, levigata a mano' },
+    { k: 'parquet', n: 'Rovere', type: 'Parquet · rovere', brand: 'Gazzotti', name: 'Vintage Armagnac', text: 'Rovere dal tono ambrato, superficie spazzolata e venatura viva. Un parquet che sembra lì da sempre.', use: 'Zona giorno e notte', look: 'Rovere spazzolato, ambrato' },
+    { k: 'sughero', n: 'Sughero', type: 'Sughero · pavimento', brand: 'Granorte', name: 'pavimento in sughero', text: 'Caldo sotto i piedi, silenzioso, elastico. Il sughero assorbe i rumori e isola: ideale per camere e studi.', use: 'Camere, studi, soggiorni', look: 'Grana naturale, opaco' },
+  ] },
+  { id: 'bagno', label: 'Bagno', sub: 'rivestimenti', where: 'Parete', spot: [.47, .3], items: [
+    { k: 'metro', n: 'Metro bianche', type: 'Ceramica · rivestimento', brand: 'Cesi', name: 'Metro', text: 'Il classico mattoncino bianco lucido: pulito, luminoso, sta bene con tutto. Posato a correre o in verticale.', use: 'Bagni e cucine', look: 'Bianco lucido' },
+    { k: 'scaglie', n: 'Scaglie', type: 'Ceramica · rivestimento', brand: 'Cerasarda', name: 'Scaglie smaltate', text: 'Scaglie di ceramica sarda, smalto lucido e irregolare: turchese con qualche nota bordeaux. La luce ci gioca sopra.', use: 'Pareti di bagni e cucine', look: 'Smalto lucido, a mano' },
+    { k: 'vietri', n: 'Vietri', type: 'Ceramica · rivestimento', brand: 'Savoia', name: 'Vietri', text: 'Decori blu su smalto bianco lucido, come le maioliche della costiera. Per bagni e cucine che si fanno notare.', use: 'Pareti, anche a pavimento', look: 'Maiolica dipinta' },
+    { k: 'esagone', n: 'Esagone', type: 'Gres porcellanato · rivestimento', brand: 'Tonalite', name: 'Esagone', text: 'Gli stessi esagoni del pavimento, portati su tutta la parete della doccia: un bagno con carattere.', use: 'Pareti e pavimenti', look: 'Cementina decorata' },
+  ] },
+  { id: 'piscina', label: 'Piscina', sub: 'mosaici', where: 'Vasca', spot: [.44, .62], items: [
+    { k: 'acqua', n: 'Acqua', type: 'Mosaico in pasta di vetro', brand: 'Mosaico vetroso', name: 'Acqua', text: 'Tessere 2×2 in pasta di vetro color acqua: l\'acqua diventa turchese. Resiste al cloro, al gelo e al sole.', use: 'Piscine, docce, spa', look: 'Vetro, tessera 2×2' },
+    { k: 'blu', n: 'Blu cobalto', type: 'Mosaico in pasta di vetro', brand: 'Mosaico vetroso', name: 'Blu cobalto', text: 'Un blu profondo che rende l\'acqua più scura e brillante, come quella del mare aperto.', use: 'Piscine, docce, spa', look: 'Vetro, sfumato' },
+    { k: 'sabbia', n: 'Sabbia', type: 'Mosaico in pasta di vetro', brand: 'Mosaico vetroso', name: 'Sabbia', text: 'Bianco e sabbia: l\'acqua diventa chiara e trasparente, da spiaggia caraibica.', use: 'Piscine, docce, spa', look: 'Vetro, chiaro' },
+  ] },
+];
+const cfgSt = new Stage($('#cfgCv')); let ri = 0, ii = 0, cBusy = false;
+ROOMS.forEach((r) => r.items.forEach((it) => loadImg(V5(`${r.id}-${it.k}`))));
+const tabs = $('#tabs'); tabs.insertAdjacentHTML('beforeend', ROOMS.map((r, i) => `<button type="button" role="tab" data-i="${i}">${r.label}<small>${r.sub}</small></button>`).join(''));
+function pill() { const b = $$('button', tabs)[ri]; $('#pill').style.width = b.offsetWidth + 'px'; $('#pill').style.transform = `translateX(${b.offsetLeft - 6}px)`; $$('button', tabs).forEach((x, k) => x.classList.toggle('on', k === ri)); }
+function swatches() { const R = ROOMS[ri];
+  $('#sw').innerHTML = R.items.map((it, k) => `<button type="button" role="radio" aria-label="${it.brand} ${it.name}" data-k="${k}" style="background-image:url(${V5(`${R.id}-${it.k}`)});background-position:${R.spot[0] * 100}% ${R.spot[1] * 100}%"><em>${it.n}</em></button>`).join('');
+  $$('#sw button').forEach((b, k) => { anim(b, [{ opacity: 0, transform: 'translateY(16px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: k * 50 }); }); }
+function info() { const R = ROOMS[ri], it = R.items[ii], card = $('#card'); card.classList.add('chg');
+  setTimeout(() => { $('#kType').textContent = it.type; $('#kBrand').textContent = it.brand; $('#kName').textContent = it.name; $('#kText').textContent = it.text;
+    $('#kDl').innerHTML = `${it.use} · ${it.look}`; card.classList.remove('chg'); }, 220);
+  $$('#sw button').forEach((b, k) => { b.classList.toggle('on', k === ii); b.setAttribute('aria-checked', k === ii); });
+  $('#spotTxt').innerHTML = `${R.where}: <b>${it.brand}</b> ${it.name}`; }
+async function pick(k, origin) { if (cBusy || k === ii) return; cBusy = true; ii = k; info(); const R = ROOMS[ri];
+  await cfgSt.lay(V5(`${R.id}-${R.items[k].k}`), { ox: origin ? origin[0] : R.spot[0], oy: origin ? origin[1] : R.spot[1], cols: 16, dur: 640, spread: 760 }); cBusy = false; }
+async function room(i) { if (cBusy || i === ri) return; cBusy = true; ri = i; ii = 0; pill(); swatches(); info(); const R = ROOMS[ri];
+  $('#cfgWhere').textContent = `${R.label} · ${R.where.toLowerCase()}`; const sp = $('#spot'); sp.style.left = R.spot[0] * 100 + '%'; sp.style.top = R.spot[1] * 100 + '%';
+  await cfgSt.lay(V5(`${R.id}-${R.items[0].k}`), { ox: 0, oy: 0, cols: 12, dur: 820, spread: 1000 }); cBusy = false; }
+tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) room(+b.dataset.i); });
+$('#sw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.k); });
+$('#cfgView').addEventListener('click', (e) => { if (e.target.closest('.card')) return; if (e.target.closest('.spot')) { pick((ii + 1) % ROOMS[ri].items.length); return; } const r = e.currentTarget.getBoundingClientRect(); pick((ii + 1) % ROOMS[ri].items.length, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); });
+(async () => { const R = ROOMS[0]; await cfgSt.show(V5(`${R.id}-${R.items[0].k}`)); pill(); swatches(); info(); $('#cfgWhere').textContent = `${R.label} · ${R.where.toLowerCase()}`; $('#spot').style.left = R.spot[0] * 100 + '%'; $('#spot').style.top = R.spot[1] * 100 + '%'; })();
+addEventListener('resize', pill);
+
+/* ---------- 5 · materiali: a sinistra l'immagine ferma che cambia a tessere, a destra l'elenco che scorre ---------- */
+const CAT = {"G": [["Alfalux", "Civitas Pietra"], ["Aparici", "Carpet"], ["Aparici", "Carpet Vestige"], ["Apavisa", "Hydraulic"], ["Apavisa", "Metal Copper"], ["Apavisa", "Oak"], ["Ariana", "Bali Camou"], ["Ariana", "Bamboo"], ["Ariana", "Canvas"], ["Ariana", "Convivium"], ["Ariana", "Habitat"], ["Ariana", "Materia"], ["Ariana", "Metalgres"], ["Ariana", "Preziosa"], ["Ariana", "Rovere"], ["Armonie", "Antares"], ["Armonie", "Briccola Grigio"], ["Armonie", "New Concrete"], ["Armonie", "Trodena"], ["Armonie", "Wild Noce"], ["Astor", "Fusion Darks"], ["Astor", "Fusion Ochres"], ["Astor", "Planks Chestnut"], ["Atlas Concorde", "Adore"], ["Casalgrande Padana", "Metalwood"], ["Casalgrande Padana", "Meteor"], ["Casalgrande Padana", "Mineral Chrome"], ["Casalgrande Padana", "Pietre Estrusche"], ["Casalgrande Padana", "Marte"], ["Cedir", "Chakra"], ["Century", "Kosmos Orion"], ["Ceramica Fioranese", "Cementine Mix"], ["Cerasarda", "Abitare la Terra"], ["Cerasarda", "Pitrizza"], ["Cerasarda", "Scaglie"], ["Cerdomus", "Pietra di Borgogna Oro"], ["Cesi", "Diamantato"], ["Cesi", "Metro"], ["Cisa", "Informal Wood"], ["Cisa", "Mondrian"], ["Coem", "Travertino Romano"], ["Daytona", "Capecode"], ["Daytona", "Concept"], ["Daytona", "Madeira"], ["Del Conca", "Amarcord"], ["Del Conca", "Carpegna"], ["Del Conca", "Foreste d’Italia"], ["Elios", "D-Esign"], ["Elios", "D-Esign Evo"], ["Euro", "Antares"], ["Euro", "Marte"], ["Faetano", "Agata"], ["Faetano", "Lupin III"], ["Fap", "Maku Nut"], ["Fiandre", "Fahrenheit"], ["Floor Gres", "Industrial"], ["Habita", "Progress"], ["Herberia", "Composizioni"], ["Idea Ceramica", "Amalfi Onda Mare"], ["Idea Ceramica", "Vernissage"], ["Isla Tiles", "Queen Stone"], ["Mac3", "Decoro Cascine"], ["Marazzi", "Bloch Silver"], ["Marazzi", "Paris"], ["Marazzi", "Treverk"], ["Mariner", "Cardoso Avio"], ["Mariner", "Cottage Beige"], ["MGM", "Canvas"], ["MGM", "Gran Canyon"], ["Moda", "Ambition"], ["Moda", "Materie Tortora"], ["Moda", "Over Silver"], ["Monocibec", "Cotto della Rosa"], ["Monocibec", "District Antracite"], ["Monocibec", "Echo Fiemme"], ["Monocibec", "Echo Siusi"], ["Monocibec", "Geobrick Bruges"], ["Monocibec", "Geobrick Siena"], ["Monocibec", "Geobrick Volterra"], ["Monocibec", "Manitoba"], ["Monocibec", "Thema"], ["Monocibec", "Thema Earth"], ["Monocibec", "Woodtime"], ["Monocibec", "Woodtime Carpino"], ["Naxos", "Evoque"], ["Naxos", "Fiber"], ["Naxos", "Flair"], ["Naxos", "Greenway"], ["Naxos", "Lithos"], ["Naxos", "Maker"], ["Naxos", "Project"], ["Naxos", "Raku"], ["Naxos", "Soft Ottanio"], ["Naxos", "Start"], ["Naxos", "Surface"], ["Naxos", "Surface Canvas"], ["Phorma", "Cementi Bianco"], ["Phorma", "Cemento Antracite"], ["Phorma", "Essenze Abete"], ["Phorma", "I Legni"], ["Rex", "Unique"], ["Rondine", "Brick Sunset"], ["Rondine", "Living Marrone"], ["Savoia", "Cementine"], ["Savoia", "Rinascimento"], ["Savoia", "Vietri"], ["Sichenia", "Magic"], ["Sichenia", "Masqat"], ["Sichenia", "Nature Nocciola"], ["Sichenia", "Pavé Melange"], ["Sichenia", "Pavé Quarz"], ["Sichenia", "Pavé Techstone"], ["Sichenia", "Pavé Wall House"], ["Sichenia", "Pavé Wild"], ["Sichenia", "Pavé Wild Verde"], ["Sichenia", "Pietra Celtica"], ["Sichenia", "Pietra Celtica Tabacco"], ["Tonalite", "Esagone"], ["Tonalite", "Mirò"]], "P": [["Gazzotti", "Vintage Armagnac"], ["Swiss Noblesse", "Rovere Cordoba, laminato"], ["", "Rovere naturale spazzolato"]], "S": [["Granorte", "Bloom"], ["Granorte", "Studio"], ["Granorte", "Vinylcork Artesan"], ["Granorte", "Vinylcork Sunset"], ["Granorte", "Vita Decor Chevron Classic"], ["Granorte", "Vita Oak Antique"], ["Granorte", "Vita Oak Seashell"], ["Granorte", "Vita Tweed"]], "T": [["", "Pietra di Sarnico di recupero"], ["", "Pietra naturale Genova"], ["", "Travertino"], ["", "Pietra ricostruita"], ["", "Cotto di recupero"]], "M": [["Bisazza", "Mosaico per piscine"], ["Habita", "Vitrex"], ["Trend", "Punto Colla"]]};
+const V6 = (n) => `./img/v6/${n}.webp`;
+const MATS = [
+  { n: 'Gres e ceramica', img: V6('mat-gres'), cap: 'In sala mostre · gres e ceramica', cat: CAT.G, slug: 'gres', cta: 'Tutto il gres e la ceramica nel catalogo', p: 'Pavimenti e rivestimenti per ogni stanza, dentro e fuori casa: effetto pietra, legno, cemento, marmo, decori. Grandi lastre e piccoli formati.', lg: ['marazzi', 'atlas_concorde', 'casalgrande1', 'ariostea', 'mirage', 'cottodeste', 'iris', 'naxos'] },
+  { n: 'Parquet', img: V6('mat-parquet'), cap: 'In sala mostre · parquet', cat: CAT.P, slug: 'parquet', cta: 'Tutti i parquet nel catalogo', p: 'Legni prefiniti in tante tonalità, finiture e misure: linee classiche, vintage o moderne. A listoni, a spina, a quadrotte.', lg: ['gazzotti', 'listonegiordano', 'garbellotto', 'berryalloc', 'woodco'] },
+  { n: 'Sughero', img: V6('mat-sughero'), cap: 'In sala mostre · sughero', cat: CAT.S, slug: 'sughero', cta: 'Tutto il sughero nel catalogo', p: 'Caldo, silenzioso, elastico, isola dal freddo e dai rumori. Listoni flottanti, piastrelle per pavimento e per parete, fogli per sottopavimenti.', lg: ['granorte'] },
+  { n: 'Pietra e cotto', img: V6('mat-pietra'), cap: 'In sala mostre · pietra e cotto', cat: CAT.T, slug: 'pietra', cta: 'Pietra e cotto nel catalogo', p: 'Pietra naturale e ricostruita, anche di recupero, e cotto antico per interni, esterni, scale e bordi piscina.', lg: [] },
+  { n: 'Mosaico', img: V6('mat-mosaico'), cap: 'In sala mostre · mosaico', cat: CAT.M, slug: 'mosaico', cta: 'Tutti i mosaici nel catalogo', p: 'Vetro, ceramica, pietra: tessere piccole per bagni, cucine e piscine.', lg: ['bisazza'] },
+  { n: 'Arredo bagno', img: V6('mat-bagno'), cap: 'In sala mostre · arredo bagno', cat: [], slug: 'bagno', cta: 'L\'arredo bagno nel catalogo', p: 'Mobili, sanitari, docce e rubinetti, scelti insieme ai rivestimenti, così il bagno è progettato tutto insieme. Le collezioni le vedi in sala mostre.', lg: [] },
+];
+const SHOW = 8, SLUG = { G: 'gres', P: 'parquet', S: 'sughero', T: 'pietra', M: 'mosaico' };
+const chip = ([b, c], k) => `<li${k >= SHOW ? ' class="x"' : ''}>${b ? `<b>${b}</b> ` : ''}${c}</li>`;
+$('#matList').innerHTML = MATS.map((m, i) => `<article class="mat" data-i="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${m.n}</h3><p>${m.p}</p>${m.lg.length ? `<div class="lg">${m.lg.map((f) => `<img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy">`).join('')}</div>` : ''}${m.cat.length ? `<div class="cat"><p class="ct">Dal nostro catalogo · ${m.cat.length} ${m.cat.length === 1 ? 'collezione' : 'collezioni'}</p><ul>${m.cat.map(chip).join('')}</ul><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>` : `<div class="cat"><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>`}</article>`).join('');
+const matSt = new Stage($('#matCv')); let mi = -1, mBusy = false, mWant = 0;
+matSt.show(MATS[0].img).then(() => { mi = 0; $('#matCap').textContent = MATS[0].cap; });
+async function matTo(i) { mWant = i; if (mBusy || i === mi || mi < 0) return; mBusy = true; const from = mi; mi = i;
+  $('#matCap').textContent = MATS[i].cap; anim($('#matN'), [{ opacity: 0, transform: `translateY(${i > from ? 60 : -60}px)` }, { opacity: .9, transform: 'none' }], { duration: 800 }); $('#matN').textContent = String(i + 1).padStart(2, '0');
+  await matSt.lay(MATS[i].img, { ox: i > from ? 0 : 1, oy: i > from ? 1 : 0, cols: 9, dur: 700, spread: 800 }); mBusy = false; if (mWant !== mi) matTo(mWant); }
+const mats = $$('.mat');
+function matScroll() { let cur = 0; mats.forEach((m, k) => { const r = m.getBoundingClientRect(); if (r.top < innerHeight * .55) cur = k; }); mats.forEach((m, k) => m.classList.toggle('on', k === cur)); matTo(cur); }
+
+const motto = $$('#motto span'); new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); motto.forEach((s, i) => anim(s, [{ opacity: 0, transform: 'translateY(40px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { duration: 1300, delay: i * 140 })); }, { threshold: .5 }).observe($('#motto'));
+
+/* ---------- 7 · lavori: la galleria scorre di lato mentre scendi ---------- */
+const works = $('#lavori'), track = $('#track'), wImgs = $$('.work img');
+function worksFit() { works.style.height = `${track.scrollWidth - innerWidth + innerHeight * 1.6}px`; }
+worksFit(); addEventListener('resize', worksFit); addEventListener('load', worksFit);
+function worksScroll() { const p = prog(works), dx = (track.scrollWidth - innerWidth) * p; track.style.transform = `translate3d(${-dx}px,0,0)`;
+  $('#wProg').style.setProperty('--k', p.toFixed(3)); const nw = track.children.length; $('#wN').textContent = String(Math.min(nw, 1 + Math.floor(p * (nw - .01)))).padStart(2, '0');
+  wImgs.forEach((im) => { const r = im.parentNode.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; im.style.transform = `translate3d(${(-c * 7).toFixed(2)}%,0,0)`; }); }
+
+/* ---------- 9 · la mappa a colori ---------- */
+(function map() { if (!window.L) return; const at = [45.648628, 9.9177691];   // punto della scheda Google
+  const m = L.map('map', { center: [45.6452, 9.9105], zoom: 14, minZoom: 9, scrollWheelZoom: false, wheelPxPerZoomLevel: 90, zoomControl: false, attributionControl: true });
+  // la rotella ingrandisce la mappa solo dopo un clic: così la pagina non resta bloccata quando ci passi sopra
+  const box = $('#mapBox'), on = (v) => { v ? m.scrollWheelZoom.enable() : m.scrollWheelZoom.disable(); v ? box.setAttribute('data-lenis-prevent', '') : box.removeAttribute('data-lenis-prevent'); $('#mapHint').classList.toggle('gone', v); };
+  m.on('click', () => on(true)); box.addEventListener('mouseleave', () => on(false));
+  /* mappa realistica: foto satellitare, con sopra strade e nomi dei luoghi */
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Foto &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19 }).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .75 }).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(m);
+  L.control.zoom({ position: 'bottomright' }).addTo(m);
+  const icon = L.divIcon({ className: '', html: `<div class="pinM"><span class="b"></span><svg viewBox="0 0 122 38">${CELLS.map((k) => `<path class="${k.red ? 'rd' : 'wh'}" d="M${k.p.map((q) => q.join(' ')).join(' L')}Z"/>`).join('')}</svg></div>`, iconSize: [58, 70], iconAnchor: [29, 70] });
+  L.marker(at, { icon, title: 'Corsini Ceramiche' }).addTo(m);
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); m.invalidateSize(); if (!reduce) m.flyTo([45.6466, 9.9128], 15, { duration: 2.2 }); }, { threshold: .4 }).observe($('#map'));
+})();
+
+/* un solo ciclo per tutto quello che segue lo scroll */
+function onScroll() { topState(); filmScroll(); matScroll(); worksScroll(); }
+lenis.on('scroll', onScroll); onScroll();
+let lastT = performance.now();
+(function loop(t) { const dt = Math.min(64, Math.max(0, t - lastT)); lastT = t; filmTick(t); fSeq.tick(dt); requestAnimationFrame(loop); })(lastT);
+
+/* ---------- cursore ---------- */
+(function cursor() { if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reduce) return;
+  const c = $('#cur'), dot = $('.dot', c), ring = $('.ring', c), lab = $('b', ring); document.documentElement.classList.add('has-cur');
+  let x = -100, y = -100, rx = x, ry = y, seen = false;
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; if (!seen) { seen = true; rx = x; ry = y; } c.classList.remove('gone');
+    const t = e.target, tile = t.closest('#cfgView, .sw button'), link = !tile && t.closest('a, button, .tabs button');
+    c.classList.toggle('on-tile', !!tile); c.classList.toggle('on-link', !!link); c.classList.toggle('on-map', !tile && !link && !!t.closest('#map'));
+    if (tile) lab.textContent = t.closest('#cfgView') ? 'Cambia' : 'Prova'; }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => c.classList.add('gone'));
+  addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'));
+  (function f() { rx += (x - rx) * .2; ry += (y - ry) * .2; dot.style.transform = `translate3d(${x}px,${y}px,0)`; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(f); })();
+})();
+</script>
+</body>
+</html>
