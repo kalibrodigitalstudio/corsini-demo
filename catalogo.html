@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogo · Corsini Ceramiche, Capriolo (BS)</title>
 <meta name="description" content="Il catalogo di Corsini Ceramiche: gres e ceramica, parquet, sughero, pietra e cotto, mosaico e arredo bagno, divisi per materiale e per marca.">
 <!-- ANTEPRIMA PAGINA CATALOGO (03/12/2026). Collezioni dalle schede "Lavori" del vecchio sito: da aggiornare con la sala mostre. -->
@@ -67,6 +67,7 @@
   .ask .lnk { color: var(--white); }
   @media (max-width: 960px) { .tools { flex-direction: column; align-items: stretch; } .search { width: 100%; } .fam .hd, .ask { grid-template-columns: 1fr; } .brands { grid-template-columns: 1fr; } .logos { grid-template-columns: repeat(3, 1fr); } .bagno { flex-direction: column; align-items: flex-start; } }
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
@@ -153,5 +154,6 @@ if (location.hash && $(location.hash)) { history.scrollRestoration = 'manual';
   const go = () => { lenis.resize?.(); lenis.scrollTo(location.hash, { immediate: true, force: true }); };
   requestAnimationFrame(go); setTimeout(go, 300); addEventListener('load', () => setTimeout(go, 50)); }
 </script>
+<script type="module" src="./menu.js"></script>
 </body>
 </html>

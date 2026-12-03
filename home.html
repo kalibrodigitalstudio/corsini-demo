@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corsini Ceramiche · Pavimenti, rivestimenti, parquet e arredo bagno a Capriolo dal 1953</title>
 <meta name="description" content="Corsini Ceramiche, Capriolo (BS): quattro generazioni di pavimenti. Sala mostre con oltre 50 case produttrici, progetto della posa e posa in opera.">
 <!-- ANTEPRIMA HOME v7 (03/12/2026). v6 in home-v6.html, v5 in home-v5.html, v4 in home-v4.html.
@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./menu.css">
 <style>
   :root {
     --white: #FAF8F4; --paper: #F2EEE7; --stone: #E6E0D6; --ink: #151311; --ink2: #3B3631; --mute: #807870; --line: rgba(21,19,17,.12);
@@ -116,6 +117,7 @@
 
   /* ---------- 2 · film "come lavoriamo", come Gincana: un colpo di rotella = il film va da solo alla fermata dopo ---------- */
   .film { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #0f0c0a; color: #fff; }
+  .film .fpin { position: absolute; inset: 0; overflow: hidden; }
   .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .film .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,9,7,.72) 0%, rgba(12,9,7,.34) 38%, rgba(12,9,7,0) 62%), linear-gradient(0deg, rgba(12,9,7,.45), rgba(12,9,7,0) 30%); pointer-events: none; }
   .film .head { position: absolute; left: var(--pad); top: calc(var(--hh) + 26px); display: flex; align-items: center; gap: 14px; font: 600 11.5px/1 'Albert Sans'; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
@@ -224,6 +226,7 @@
   .mat .more { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 600; font-size: 14.5px; border-bottom: 1.5px solid var(--red); padding-bottom: 4px; }
   .mat .more i { width: 14px; height: 1.5px; background: currentColor; position: relative; } .mat .more i::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
   .mats .all { margin-top: 30px; }
+  .mat .mf { display: none; }
   .mat .lg { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; margin-top: 24px; }
   .mat .lg img { height: 30px; width: auto; filter: grayscale(1) contrast(1.2); opacity: .95; mix-blend-mode: multiply; transition: filter .4s, opacity .4s; }
   .mat .lg img:hover { filter: none; opacity: 1; }
@@ -270,22 +273,29 @@
   .motto p span { display: inline-block; }
   .motto p .r { color: var(--red); }
 
-  /* ---------- 7 · lavori, scorrimento orizzontale ---------- */
-  .works { position: relative; background: var(--white); }
-  .works .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--hh); }
-  .works .hd { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding: 0 var(--pad); margin-bottom: 34px; }
-  .works h2 { font-size: clamp(40px, 4.6vw, 84px); }
+  /* ---------- 7 · lavori: titolo fermo a sinistra, a destra le carte che si impilano una sull'altra ---------- */
+  .works { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); padding: clamp(90px, 13vh, 150px) var(--pad) clamp(70px, 10vh, 120px); background: var(--white); }
+  .works .whd { position: sticky; top: calc(var(--hh) + 60px); align-self: start; }
+  .works h2 { margin: 22px 0 22px; font-size: clamp(44px, 5vw, 92px); }
   .works h2 .it { color: var(--red); }
-  .works .hd p { max-width: 28em; color: var(--ink2); }
-  .works .count { font: 800 15px/1 'Archivo'; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
-  .track { display: flex; gap: 26px; padding: 0 var(--pad); width: max-content; will-change: transform; }
-  .work { width: clamp(320px, 36vw, 620px); flex: none; }
-  .work .im { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
-  .work .im img { position: absolute; top: 0; left: -8%; width: 116%; height: 100%; object-fit: cover; will-change: transform; }
-  .work .c { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; font-size: 14px; color: var(--mute); }
-  .work .c b { font: 800 16px/1.2 'Archivo'; font-stretch: 85%; text-transform: uppercase; color: var(--ink); }
-  .works .prog { margin: 34px var(--pad) 0; height: 2px; background: var(--line); position: relative; }
-  .works .prog i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, 0)); }
+  .works .whd > p:not(.eyebrow):not(.count) { max-width: 26em; color: var(--ink2); font-size: 17px; }
+  .works .count { margin: 34px 0 6px; font: 800 clamp(54px, 5vw, 88px)/.9 'Archivo'; font-stretch: 75%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--line); }
+  .works .count span:first-child { color: var(--ink); }
+  .works .whd .lnk { height: 44px; }
+  .stack { display: grid; gap: 7vh; padding-bottom: 4vh; }
+  .work { position: sticky; top: calc(var(--hh) + 34px + var(--i) * 14px); display: block; height: min(74vh, 760px); border-radius: 22px; overflow: hidden; background: #2b2520; color: #fff; transform-origin: 50% 0; box-shadow: 0 -18px 40px -26px rgba(21,19,17,.45); will-change: transform; }
+  .work .im { position: absolute; inset: 0; }
+  .work .im img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.6s var(--out); }
+  .work.in .im img { transform: scale(1); }
+  .work::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,10,8,.78) 0%, rgba(14,10,8,.3) 32%, rgba(14,10,8,0) 55%); pointer-events: none; }
+  .work .veil { position: absolute; inset: 0; z-index: 2; background: #151311; opacity: var(--v, 0); pointer-events: none; }
+  .work .c { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 24px; padding: 28px 30px; }
+  .work .n { font: 800 15px/1 'Archivo'; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  .work .n small { font-size: 1em; opacity: .55; }
+  .work h3 { font-size: clamp(28px, 2.6vw, 44px); }
+  .work h3 .it { display: block; margin-top: 2px; font-size: .78em; color: rgba(255,255,255,.9); }
+  .work p { text-align: right; font: italic 400 19px/1.2 'Instrument Serif'; color: rgba(255,255,255,.92); }
+  .work p small { display: block; margin-top: 6px; font: 600 10.5px/1 'Albert Sans'; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 
   /* ---------- 8 · recensioni ---------- */
   .reviews { padding: clamp(90px, 13vh, 150px) var(--pad); background: var(--white); }
@@ -421,17 +431,146 @@
     .cur.gone { opacity: 0; }
   }
 
+  /* film sui dispositivi touch (anche tablet): scorre col dito, il perno resta fermo */
+  html.film-touch .film { height: 600svh; min-height: 0; overflow: visible; }
+  html.film-touch .film .fpin { position: sticky; top: 0; height: 100svh; }
+  /* ===================== TELEFONO E TABLET (≤ 960 px), 03/12: ogni sezione ridisegnata, non solo stretta ===================== */
   @media (max-width: 960px) {
-    :root { --hh: 70px; }
+    :root { --hh: 66px; --pad: 20px; }
+    .top { gap: 12px; }
     .top nav { display: none; }
-    .hero .in { width: auto; right: var(--pad); } .chap .tx { width: auto; }
+    .logo svg { width: 56px; } .logo span { font-size: 13px; }
+    .proof { left: var(--pad); right: auto; top: calc(var(--hh) + 6px); max-width: calc(100% - 2 * var(--pad)); font-size: 9px; line-height: 1.35; padding: 6px 10px; }
+    .hsw { left: var(--pad); right: auto; top: calc(var(--hh) + 38px); font-size: 10.5px; }
+    .hsw span { display: none; }
+
+    /* 1 · apertura: testo in basso, sopra la fascia delle marche; il buio sale dal basso */
+    .hero { min-height: 560px; }
+    .hero::before { background: linear-gradient(0deg, rgba(16,12,9,.88) 0%, rgba(16,12,9,.62) 38%, rgba(16,12,9,.12) 66%, rgba(16,12,9,.38) 100%); }
+    .hero .in { left: var(--pad); right: var(--pad); width: auto; top: auto; bottom: 84px; justify-content: flex-end; }
+    .hero h1 { margin: 14px 0 14px; font-size: clamp(42px, 12.6vw, 72px); }
+    .hero p.lead { font-size: 15px; line-height: 1.55; }
+    .hero .acts { gap: 12px 16px; margin-top: 20px; }
+    .hero .acts .btn { height: 50px; padding: 0 22px; }
+    .hero .acts .lnk { display: none; }
+    .rating { margin-left: 0; font-size: 12.5px; padding: 7px 14px 7px 8px; }
     .hero .coll { display: none; }
-    .why, .contact, .revs, .mats, .storia-cta, .room { grid-template-columns: 1fr; height: auto; } .wimg { height: 60vh; } .mats .fix { margin: 0; border-radius: 0; }
-    .gtabs, .mtabs { grid-template-columns: repeat(2, 1fr); } .room .view { height: 60vh; } .mimg { height: 50vh; }
-    .sw { grid-template-columns: repeat(3, 1fr); }
-    .why .col + .col { padding-left: 0; margin-top: 30px; } .fact + .fact { border-left: 0; border-top: 1px solid var(--line); }
-    .mats .fix, .story .fix { height: 56svh; z-index: 2; }
-    .contact { height: auto; } .contact .map { height: 460px; }
+    .brands { height: 62px; }
+    .brands .lab { display: none; }
+    .brands .rw { -webkit-mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent); }
+    .brands .row { gap: 40px; }
+    .brands .row img { transform: scale(.82); }
+
+    /* 2 · film: il perno resta fermo, il testo in basso su un velo scuro */
+    .film .shade { background: linear-gradient(0deg, rgba(12,9,7,.9) 0%, rgba(12,9,7,.62) 34%, rgba(12,9,7,0) 62%), linear-gradient(180deg, rgba(12,9,7,.45), rgba(12,9,7,0) 22%); }
+    .film .head { top: calc(var(--hh) + 16px); }
+    .film .dots2 { top: calc(var(--hh) + 50px); transform: none; right: auto; left: var(--pad); display: flex; gap: 8px; }
+    .film .dots2 i { width: 6px; height: 6px; }
+    .film .skip { top: calc(var(--hh) + 8px); bottom: auto; }
+    .film .skip button { height: 34px; padding: 0 14px; font-size: 12.5px; }
+    .film .skip button[data-d="-1"] { display: none; }
+    .film .hint { display: none; }   /* sugli schermi piccoli copriva il testo del primo capitolo */
+    .chap { left: var(--pad); right: var(--pad); width: auto; bottom: max(64px, calc(env(safe-area-inset-bottom) + 54px)); }
+    .chap h2 { margin: 0 0 12px; font-size: clamp(34px, 10.4vw, 56px); }
+    .chap p { font-size: 15px; line-height: 1.55; }
+
+    /* 3 · chi siamo: testo, poi la foto ad arco */
+    .why { grid-template-columns: 1fr; height: auto; min-height: 0; gap: 40px; padding: 90px var(--pad) 70px; }
+    .why h2 { font-size: clamp(36px, 10.4vw, 56px); margin: 16px 0 16px; }
+    .why .lead { font-size: 15.5px; }
+    .team { grid-template-columns: 1fr; gap: 0; margin-top: 26px; }
+    .team li { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .team li:first-child { border-top: 2px solid var(--ink); }
+    .team b { font-size: 19px; } .team span { font-size: 17px; }
+    .tnote .todo { white-space: normal; margin-left: 0; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 0 16px; margin-top: 28px; }
+    .stats dt { font-size: 40px; }
+    .stats dd { font-size: 12px; line-height: 1.35; }
+    .wimg { height: auto; max-height: none; }
+    .wimg img { height: auto; aspect-ratio: 4 / 5; }
+
+    /* 5 · materiali: niente metà schermo ferma, ogni famiglia con la sua foto */
+    .mats { grid-template-columns: 1fr; }
+    .mats .fix { display: none; }
+    .mats .list { padding: 90px var(--pad) 80px; }
+    .mats .list > h2 { font-size: clamp(38px, 11vw, 60px); }
+    .mats .list > p { font-size: 15.5px; margin-bottom: 36px; }
+    .mat { min-height: 0; opacity: 1; padding: 30px 0 34px; }
+    .mat .mf { display: block; position: relative; margin-bottom: 22px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #2b2520; }
+    .mat .mf img { width: 100%; height: 100%; object-fit: cover; }
+    .mat h3 { margin: 12px 0 10px; font-size: clamp(30px, 8.6vw, 44px); }
+    .mat p { font-size: 15.5px; }
+    .mat .lg { gap: 16px 22px; } .mat .lg img { height: 24px; }
+    .mat .cat li { font-size: 12.5px; padding: 6px 11px; }
+    .mats .all { width: 100%; justify-content: space-between; }
+
+    /* 4 · prova i materiali: titolo, stanze, foto, poi i campioni sotto il pollice */
+    .room { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 0; padding: 90px var(--pad) 70px; }
+    .rl { display: contents; }
+    .room h2 { font-size: clamp(36px, 10.4vw, 56px); margin: 14px 0 12px; }
+    .room .lead { font-size: 15px; }
+    .tabs { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+    .tabs button { padding: 0 6px; font-size: 14px; }
+    .room .view { order: 2; height: auto; aspect-ratio: 4 / 5; max-height: 70svh; border-radius: 18px; }
+    .sw { order: 3; grid-template-columns: repeat(3, 1fr); margin: 14px 0 0; }
+    .sw button:hover { transform: none; }
+    .room .spot span { display: none; }
+    .card { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 14px 16px; border-radius: 14px; }
+    .card h3 { font-size: 21px; margin-top: 8px; } .card em { font-size: 16px; }
+    .card p:not(.kmeta), .card .kmeta { display: none; }
+    .card .btn { margin-top: 10px; height: 40px; width: 100%; justify-content: space-between; font-size: 13.5px; }
+
+    /* 6 · la storia e il motto */
+    .storia-cta { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding: 100px var(--pad) 80px; }
+    .storia-cta h2 { font-size: clamp(50px, 15vw, 84px); margin: 18px 0 18px; }
+    .storia-cta .in > p:not(.eyebrow) { font-size: 15.5px; }
+    .storia-cta .years li { gap: 16px; padding: 14px 0; }
+    .storia-cta .years b { font-size: 40px; }
+    .storia-cta .years span { font-size: 16.5px; max-width: 14em; }
+    .motto { padding: 90px var(--pad); }
+    .motto p { font-size: clamp(38px, 11vw, 60px); }
+
+    /* 7 · lavori: titolo sopra, carte a tutta larghezza che si impilano */
+    .works { grid-template-columns: 1fr; gap: 30px; padding: 90px var(--pad) 70px; }
+    .works .whd { position: static; }
+    .works h2 { font-size: clamp(40px, 11.6vw, 62px); margin: 16px 0 16px; }
+    .works .whd > p:not(.eyebrow):not(.count) { font-size: 15.5px; }
+    .works .count, .works .whd .lnk { display: none; }
+    .stack { gap: 22px; padding-bottom: 0; }
+    .work { top: calc(var(--hh) + 14px + var(--i) * 8px); height: min(72svh, 600px); border-radius: 18px; }
+    .work .c { grid-template-columns: 1fr; gap: 10px; padding: 20px 20px 22px; }
+    .work .n { order: -1; font-size: 13px; }
+    .work h3 { font-size: clamp(28px, 8.4vw, 40px); }
+    .work p { text-align: left; font-size: 17px; }
+
+    /* 8 · recensioni: si scorrono di lato col dito */
+    .reviews { padding: 90px 0 70px; }
+    .reviews .rh { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 30px; padding: 0 var(--pad); }
+    .reviews h2 { font-size: clamp(40px, 11.6vw, 62px); margin-top: 16px; }
+    .reviews .rh .btn { height: 48px; font-size: 14px; padding: 0 18px; white-space: normal; }
+    .revs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad) 8px; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+    .revs::-webkit-scrollbar { display: none; }
+    .rev { flex: none; width: 82vw; max-width: 380px; min-height: 0; scroll-snap-align: start; }
+
+    /* 9 · contatti: testo, poi la mappa */
+    .contact { grid-template-columns: 1fr; height: auto; min-height: 0; gap: 34px; padding: 90px var(--pad) 40px; }
+    .contact .l { padding: 0; }
+    .contact h2 { font-size: clamp(44px, 13vw, 70px); margin: 16px 0 22px; }
+    .contact dl { grid-template-columns: 84px 1fr; font-size: 15px; gap: 10px 14px; }
+    .contact .acts { flex-direction: column; align-items: stretch; gap: 6px; }
+    .contact .acts .btn { justify-content: space-between; }
+    .contact .acts .lnk { justify-content: center; }
+    .contact .map { height: 440px; border-radius: 18px; }
+    .mapcard { left: 12px; right: 12px; top: 12px; width: auto; padding: 16px; }
+    .mapcard .row { flex-wrap: wrap; }
+    .maphint { display: none; }
+
+    footer { padding: 50px var(--pad) max(26px, env(safe-area-inset-bottom)); }
+    footer .r1 { flex-direction: column; align-items: flex-start; gap: 18px; padding-bottom: 26px; }
+    footer .logo svg { width: 84px; } footer .logo span { font-size: 19px; }
+    footer .motto2 { font-size: 22px; }
+    footer .r2 { flex-direction: column; gap: 10px; font-size: 12.5px; }
+    footer .todo { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; animation: none !important; } }
   /* sul computer i tasti "chiama" e "scrivi" non servono: si vedono solo sul telefono */
@@ -482,7 +621,7 @@
   </section>
 
   <!-- 2 · FILM: dalla sala mostre alla casa finita, guidato dallo scroll -->
-  <section class="film" id="mestiere" aria-label="Come lavoriamo">
+  <section class="film" id="mestiere" aria-label="Come lavoriamo"><div class="fpin">
     <canvas id="filmCv" aria-hidden="true"></canvas>
     <i class="shade"></i>
     <p class="head"><b style="color:var(--red)">●</b> Come lavoriamo</p>
@@ -495,7 +634,7 @@
       <article class="chap"><div class="tx"><h2><span class="ln"><span>Posata</span></span><span class="ln"><span class="it">a regola d'arte.</span></span></h2><p>La posa la affidiamo a posatori qualificati, scelti da noi. Seguiamo il cantiere dalla preparazione del fondo all'ultima fuga e controlliamo che ogni pezzo sia al suo posto, allineato e pulito.</p></div></article>
       <article class="chap"><div class="tx"><h2><span class="ln"><span>Finita la posa,</span></span><span class="ln"><span class="it">ci trovi ancora qui.</span></span></h2><p>Ti spieghiamo come pulire e curare il pavimento nuovo e ti seguiamo anche nella manutenzione dei materiali. Per un consiglio, un ritocco o il prossimo lavoro chiami la sala mostre e trovi le stesse persone che ti hanno aiutato a scegliere e a posare.</p></div></article>
     </div>
-  </section>
+  </div></section>
 
   <!-- 3 · CHI SIAMO: chi sono oggi, la sala mostre e le persone che ti seguono (la storia sta nella sua sezione) -->
   <section class="why" id="distingue">
@@ -551,18 +690,26 @@
   </section>
   <div class="motto"><small>Il nostro motto, da sempre</small><p id="motto"><span>Esperienza,</span> <span>qualità</span> <span class="r">e</span> <span>competenza.</span></p></div>
 
-  <!-- 7 · LAVORI: galleria che scorre di lato -->
+  <!-- 7 · LAVORI: carte che si impilano mentre scendi (03/12, al posto della galleria di lato) -->
   <section class="works" id="lavori">
-    <div class="pin">
-      <div class="hd"><h2><span class="ln"><span>Case vere,</span></span><span class="ln"><span class="it">posate da noi.</span></span></h2><div><p>Le foto che i clienti hanno pubblicato con le loro recensioni su Google, a lavoro appena finito.</p><p class="count" style="margin-top:14px"><span id="wN">01</span> / <span id="wT">05</span></p></div></div>
-      <div class="track" id="track">
-        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-bagno-foglie.webp" alt="Bagno con parete in piastrelle a foglie tropicali" loading="lazy"></div><div class="c"><b>Bagno, parete a foglie</b><span>Foto di un cliente, da Google</span></div></a>
-        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-soggiorno-spina.webp" alt="Soggiorno con pavimento effetto legno posato a spina" loading="lazy"></div><div class="c"><b>Soggiorno, posa a spina</b><span>Foto di un cliente, da Google</span></div></a>
-        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-cucina-cementine.webp" alt="Cucina con rivestimento in piastrelle decorate effetto cementina" loading="lazy"></div><div class="c"><b>Cucina, rivestimento a cementine</b><span>Dal nostro archivio lavori</span></div></a>
-        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-piscina-mosaico.webp" alt="Piscina con scala rivestita in mosaico azzurro" loading="lazy"></div><div class="c"><b>Piscina, mosaico azzurro</b><span>Dal nostro archivio lavori</span></div></a>
-        <a class="work" href="#recensioni"><div class="im"><img src="./img/v6/lavoro-terrazzo-esterno.webp" alt="Terrazzo esterno con pavimento effetto pietra a correre" loading="lazy"></div><div class="c"><b>Terrazzo, effetto pietra</b><span>Dal nostro archivio lavori</span></div></a>
-      </div>
-      <div class="prog"><i id="wProg"></i></div>
+    <div class="whd">
+      <p class="eyebrow">I nostri lavori</p>
+      <h2><span class="ln"><span>Case vere,</span></span><span class="ln"><span class="it">posate da noi.</span></span></h2>
+      <p>Le foto che i clienti hanno pubblicato con le loro recensioni su Google e i lavori del nostro archivio, a posa appena finita.</p>
+      <p class="count"><span id="wN">01</span> / <span id="wT">05</span></p>
+      <a class="lnk" href="#recensioni">Leggi cosa dicono i clienti</a>
+    </div>
+    <div class="stack" id="stack">
+        <a class="work" href="#recensioni" style="--i:0"><figure class="im"><img src="./img/v6/lavoro-bagno-foglie.webp" alt="Bagno con parete in piastrelle a foglie tropicali" loading="lazy"></figure><i class="veil"></i>
+          <div class="c"><span class="n">01<small> / 05</small></span><h3>Bagno<span class="it">parete a foglie tropicali</span></h3><p>Rivestimento in ceramica decorata<small>Foto di un cliente, da Google</small></p></div></a>
+        <a class="work" href="#recensioni" style="--i:1"><figure class="im"><img src="./img/v6/lavoro-soggiorno-spina.webp" alt="Soggiorno con pavimento effetto legno posato a spina" loading="lazy"></figure><i class="veil"></i>
+          <div class="c"><span class="n">02<small> / 05</small></span><h3>Soggiorno<span class="it">posa a spina</span></h3><p>Gres effetto legno<small>Foto di un cliente, da Google</small></p></div></a>
+        <a class="work" href="#recensioni" style="--i:2"><figure class="im"><img src="./img/v6/lavoro-cucina-cementine.webp" alt="Cucina con rivestimento in piastrelle decorate effetto cementina" loading="lazy"></figure><i class="veil"></i>
+          <div class="c"><span class="n">03<small> / 05</small></span><h3>Cucina<span class="it">rivestimento a cementine</span></h3><p>Gres decorato effetto cementina<small>Dal nostro archivio lavori</small></p></div></a>
+        <a class="work" href="#recensioni" style="--i:3"><figure class="im"><img src="./img/v6/lavoro-piscina-mosaico.webp" alt="Piscina con scala rivestita in mosaico azzurro" loading="lazy"></figure><i class="veil"></i>
+          <div class="c"><span class="n">04<small> / 05</small></span><h3>Piscina<span class="it">mosaico azzurro</span></h3><p>Mosaico in pasta di vetro<small>Dal nostro archivio lavori</small></p></div></a>
+        <a class="work" href="#recensioni" style="--i:4"><figure class="im"><img src="./img/v6/lavoro-terrazzo-esterno.webp" alt="Terrazzo esterno con pavimento effetto pietra a correre" loading="lazy"></figure><i class="veil"></i>
+          <div class="c"><span class="n">05<small> / 05</small></span><h3>Terrazzo<span class="it">effetto pietra</span></h3><p>Gres per esterni, posa a correre<small>Dal nostro archivio lavori</small></p></div></a>
     </div>
   </section>
 
@@ -678,10 +825,11 @@ const heroSt = new Stage($('#heroCv'), { fx: .5, fy: .62 });
 Promise.all([document.fonts.ready, heroSt.show(IMG(COLL[0].img)), wait(reduce ? 0 : 1850)]).then(async () => {
   setColl(0);
   await anim($('#loader .mk'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(30px) scale(.96)' }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)' }).finished;
-  $('#loader').remove(); document.body.classList.remove('lock'); heroIn();
+  $('#loader').remove(); document.body.classList.remove('lock'); heroIn(); fitFilm();
   // le colonne scendono una dopo l'altra: si vede il bordo a scacchi che va verso il basso
   await Promise.all($$('i', curtain).map((c, k) => anim(c, [{ transform: 'translateY(0)' }, { transform: 'translateY(calc(100% + var(--cs)))' }], { duration: 1150, delay: Math.abs(k - (NC - 1) / 2) * 70, easing: 'cubic-bezier(.7,0,.2,1)' }).finished));
   curtain.remove(); startHero();
+  if (location.hash.length > 1 && $(location.hash)) goTo(location.hash);
 });
 function heroIn() {
   $$('.hero h1 .ln > span').forEach((s, i) => anim(s, [{ transform: 'translateY(140%)' }, { transform: 'none' }], { duration: 1300, delay: 380 + i * 110 }));
@@ -825,9 +973,12 @@ let bx = 0; (function mq() { if (!reduce) bx -= .5; const half = row.scrollWidth
 
 /* ---------- scorrimento ---------- */
 const lenis = new Lenis({ duration: 1.15, smoothWheel: !reduce, virtualScroll: (d) => wheelGate(d) });
+window.__lenis = lenis;
 (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const id = a.getAttribute('href'); if (id.length < 2) return; e.preventDefault();
-  if (id === '#mestiere') { filmEnter(0); return; } fl.active = false; lenis.scrollTo(id, { duration: 1.6, force: true }); }));
+  goTo(id); }));
+function goTo(id, immediate = false) { if (id === '#mestiere' && !TOUCH) { filmEnter(0); return; } fl.active = false; lenis.scrollTo(id, { duration: 1.6, force: true, immediate }); }
+window.__goto = (id) => goTo(id);
 const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
 /* barra sempre visibile: chiara sulle sezioni chiare, scura su quelle scure */
@@ -887,6 +1038,8 @@ function tileWave(cv, from, to, k, { ox = .5, oy = 1, cols = 14 } = {}) {
 /* ---------- 2 · il film: i capitoli scorrono come pagina, il film li segue ---------- */
 // il film: 3 clip incatenate, l'ultimo fotogramma di ognuna è il primo della successiva (03/12, Flow Omni 720p):
 // 1-120 sala mostre → tavolo del progetto · 121-311 la mano del posatore porta la cementina dal tavolo alla posa (Veo) · 312-492 la camera si alza sulla stanza finita (Veo)
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+if (TOUCH) document.documentElement.classList.add('film-touch');
 const film = $('#mestiere'), fSeq = new Seq($('#filmCv'), './img/v10/seq/home', range(1, 492));
 const chaps = $$('.chap'), fDots = $$('#filmDots i'), HOLD = [0, 119, 310, 491];
 // fermate del film: ogni titolo sta "sopra" (già passato, -1), "in scena" (0) o "sotto" (in arrivo, 1)
@@ -916,7 +1069,7 @@ function filmTick(now) { const f = fl.flight; if (!f) return; const k = clamp((n
   if (k >= 1) { fl.flight = null; fl.idx = f.to; fl.arrived = now; chapAt(f.to); } }
 // la rotella dentro il film non fa scorrere la pagina: fa partire il pezzo di film dopo
 function wheelGate({ deltaY, event }) {
-  if (Math.abs(deltaY) < 1) return true;
+  if (TOUCH || Math.abs(deltaY) < 1) return true;
   if (fl.active) { event.preventDefault?.(); if (Math.abs(deltaY) > 3) filmGo(Math.sign(deltaY)); return false; }
   const top = filmTop(), s = lenis.targetScroll;
   // basta un colpo quando il film è già un po' in vista: la pagina scivola da sola fino al film
@@ -926,9 +1079,22 @@ function wheelGate({ deltaY, event }) {
   return true;
 }
 addEventListener('keydown', (e) => { if (!fl.active) return; const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); filmGo(d); } });
-function filmScroll() {}
+// telefono: 4 fermate (mezzo schermo ciascuna) e 3 voli (uno schermo ciascuno), guidati dallo scroll vero
+const DW = .5, FL = 1, UNITS = HOLD.length * DW + (HOLD.length - 1) * FL;
+function fitFilm() { if (TOUCH) film.style.height = `${(UNITS + 1) * innerHeight}px`; }
+fitFilm(); addEventListener('orientationchange', () => setTimeout(fitFilm, 300));
+let lastPos = null;
+function filmScroll() { if (!TOUCH) return;
+  const r = film.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), u = clamp(-r.top / span) * UNITS;
+  let pos, f; let a = 0;
+  for (let k = 0; k < HOLD.length; k++) {
+    if (u <= a + DW || k === HOLD.length - 1) { pos = k; f = HOLD[k]; break; } a += DW;
+    if (u <= a + FL) { const t = (u - a) / FL; pos = k + .5; f = HOLD[k] + (HOLD[k + 1] - HOLD[k]) * easeSine(t); break; } a += FL; }
+  if (r.top > innerHeight * .35) pos = -1; else if (r.bottom < innerHeight * .5) pos = HOLD.length;
+  fSeq.target = f; if (pos !== lastPos) { lastPos = pos; chapAt(pos); } }
 // saltare il video: si esce subito verso la sezione dopo (o quella prima)
-function filmSkip(dir) { fl.active = false; fl.flight = null; chapAt(dir > 0 ? HOLD.length : -1);
+function filmSkip(dir) { if (TOUCH) { lenis.scrollTo(dir > 0 ? film.offsetTop + film.offsetHeight - innerHeight * .2 : film.offsetTop - innerHeight, { duration: 1.2, force: true }); return; }
+  fl.active = false; fl.flight = null; chapAt(dir > 0 ? HOLD.length : -1);
   fSeq.target = fSeq.cur = dir > 0 ? HOLD[HOLD.length - 1] : 0; fSeq.dirty = true;
   lenis.scrollTo(filmTop() + dir * innerHeight, { duration: 1.2, easing: eio, force: true }); }
 $$('.film .skip button').forEach((b) => b.addEventListener('click', () => filmSkip(+b.dataset.d)));
@@ -996,7 +1162,7 @@ const MATS = [
 ];
 const SHOW = 8, SLUG = { G: 'gres', P: 'parquet', S: 'sughero', T: 'pietra', M: 'mosaico' };
 const chip = ([b, c], k) => `<li${k >= SHOW ? ' class="x"' : ''}>${b ? `<b>${b}</b> ` : ''}${c}</li>`;
-$('#matList').innerHTML = MATS.map((m, i) => `<article class="mat" data-i="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${m.n}</h3><p>${m.p}</p>${m.lg.length ? `<div class="lg">${m.lg.map((f) => `<img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy">`).join('')}</div>` : ''}${m.cat.length ? `<div class="cat"><p class="ct">Dal nostro catalogo · ${m.cat.length} ${m.cat.length === 1 ? 'collezione' : 'collezioni'}</p><ul>${m.cat.map(chip).join('')}</ul><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>` : `<div class="cat"><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>`}</article>`).join('');
+$('#matList').innerHTML = MATS.map((m, i) => `<article class="mat" data-i="${i}"><figure class="mf"><img src="${m.img}" alt="${m.cap}" loading="lazy"></figure><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${m.n}</h3><p>${m.p}</p>${m.lg.length ? `<div class="lg">${m.lg.map((f) => `<img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy">`).join('')}</div>` : ''}${m.cat.length ? `<div class="cat"><p class="ct">Dal nostro catalogo · ${m.cat.length} ${m.cat.length === 1 ? 'collezione' : 'collezioni'}</p><ul>${m.cat.map(chip).join('')}</ul><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>` : `<div class="cat"><a class="more" href="catalogo.html#${m.slug}">${m.cta} <i></i></a></div>`}</article>`).join('');
 const matSt = new Stage($('#matCv')); let mi = -1, mBusy = false, mWant = 0;
 matSt.show(MATS[0].img).then(() => { mi = 0; $('#matCap').textContent = MATS[0].cap; });
 async function matTo(i) { mWant = i; if (mBusy || i === mi || mi < 0) return; mBusy = true; const from = mi; mi = i;
@@ -1007,13 +1173,15 @@ function matScroll() { let cur = 0; mats.forEach((m, k) => { const r = m.getBoun
 
 const motto = $$('#motto span'); new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); motto.forEach((s, i) => anim(s, [{ opacity: 0, transform: 'translateY(40px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { duration: 1300, delay: i * 140 })); }, { threshold: .5 }).observe($('#motto'));
 
-/* ---------- 7 · lavori: la galleria scorre di lato mentre scendi ---------- */
-const works = $('#lavori'), track = $('#track'), wImgs = $$('.work img');
-function worksFit() { works.style.height = `${track.scrollWidth - innerWidth + innerHeight * 1.6}px`; }
-worksFit(); addEventListener('resize', worksFit); addEventListener('load', worksFit);
-function worksScroll() { const p = prog(works), dx = (track.scrollWidth - innerWidth) * p; track.style.transform = `translate3d(${-dx}px,0,0)`;
-  $('#wProg').style.setProperty('--k', p.toFixed(3)); const nw = track.children.length; $('#wN').textContent = String(Math.min(nw, 1 + Math.floor(p * (nw - .01)))).padStart(2, '0');
-  wImgs.forEach((im) => { const r = im.parentNode.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; im.style.transform = `translate3d(${(-c * 7).toFixed(2)}%,0,0)`; }); }
+/* ---------- 7 · lavori: ogni carta si ferma in alto e la successiva le scorre sopra; quella coperta si rimpicciolisce e scurisce ---------- */
+const wCards = $$('.work');
+wCards.forEach((c) => new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); c.classList.add('in'); }, { threshold: .25 }).observe(c));
+function worksScroll() { let n = 1;
+  wCards.forEach((c, k) => { const next = wCards[k + 1], r = c.getBoundingClientRect();
+    if (k && r.top < innerHeight * .6) n = k + 1;
+    const cov = next ? clamp((r.bottom - next.getBoundingClientRect().top) / r.height) : 0;
+    c.style.transform = cov > 0 ? `scale(${(1 - cov * .07).toFixed(4)})` : ''; c.style.setProperty('--v', (cov * .55).toFixed(3)); });
+  $('#wN').textContent = String(n).padStart(2, '0'); }
 
 /* ---------- 9 · la mappa a colori ---------- */
 (function map() { if (!window.L) return; const at = [45.648628, 9.9177691];   // punto della scheda Google
@@ -1050,5 +1218,6 @@ let lastT = performance.now();
   (function f() { rx += (x - rx) * .2; ry += (y - ry) * .2; dot.style.transform = `translate3d(${x}px,${y}px,0)`; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(f); })();
 })();
 </script>
+<script type="module" src="./menu.js"></script>
 </body>
 </html>

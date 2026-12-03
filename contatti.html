@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contatti · Corsini Ceramiche, Capriolo (BS)</title>
 <meta name="description" content="Corsini Ceramiche, via per Calepio 214, Capriolo (BS). Telefono 030 7364273, info@corsiniceramiche.it. Aperti dal lunedì al sabato, 8:00-12:30 e 14:00-19:30.">
 <!-- ANTEPRIMA PAGINA CONTATTI (03/12/2026). Orari dal sito ufficiale; punto sulla mappa dalla scheda Google. -->
@@ -48,6 +48,7 @@
   .bring li p { color: var(--ink2); font-size: 15.5px; }
   @media (max-width: 960px) { .cx, .bring ol { grid-template-columns: 1fr; } .cx .map { height: 460px; } .row { grid-template-columns: 1fr; gap: 6px; } }
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
@@ -121,5 +122,6 @@ $('#nowTxt').textContent = txt; $('#now').classList.toggle('off', !open);
   if (!reduce) setTimeout(() => mp.flyTo([45.6482, 9.9165], 16, { duration: 2 }), 600);
 })();
 </script>
+<script type="module" src="./menu.js"></script>
 </body>
 </html>

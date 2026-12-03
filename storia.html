@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La nostra storia · Corsini Ceramiche, dal bilancèr alla sala mostre</title>
 <meta name="description" content="Un secolo di storia: dalle mattonelle stampate a mano con il bilancèr, alla fabbrica sull'Oglio del 1953, fino alla sala mostre di Capriolo.">
 <!-- ANTEPRIMA PAGINA STORIA (03/12/2026). Film a fermate come Gincana: bilancèr + 4 clip Flow incatenate (03/12), le foto vere dell'azienda come stampe; definitivo poi con kie.ai. -->
@@ -63,6 +63,7 @@
   .next em { font: italic 400 26px/1.2 'Instrument Serif'; color: var(--red); }
   @media (max-width: 960px) { .chap, .chap.intro { width: auto; right: var(--pad); } .print { left: var(--pad); right: var(--pad); width: auto; top: calc(var(--hh) + 30px); transform: none; } .next { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
@@ -158,5 +159,6 @@ let last = performance.now();
     if (k >= 1) { idx = flight.to; flight = null; arrived = t; show(idx); } }
   seq.tick(dt); requestAnimationFrame(loop); })(last);
 </script>
+<script type="module" src="./menu.js"></script>
 </body>
 </html>

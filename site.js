@@ -21,6 +21,7 @@ $$('.mark').forEach((m) => m.innerHTML = markSVG());
 /* scorrimento morbido; virtualScroll lo può impostare la pagina (la storia lo usa per il film) */
 export let gate = null; export const setGate = (f) => { gate = f; };
 export const lenis = new Lenis({ duration: 1.15, smoothWheel: !reduce, virtualScroll: (d) => (gate ? gate(d) : true) });
+window.__lenis = lenis;
 (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const id = a.getAttribute('href'); if (id.length < 2 || !$(id)) return; e.preventDefault(); lenis.scrollTo(id, { duration: 1.4, offset: -90 }); }));
 
