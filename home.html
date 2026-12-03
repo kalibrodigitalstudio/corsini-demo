@@ -886,9 +886,9 @@ function tileWave(cv, from, to, k, { ox = .5, oy = 1, cols = 14 } = {}) {
 
 /* ---------- 2 · il film: i capitoli scorrono come pagina, il film li segue ---------- */
 // il film: 3 clip incatenate, l'ultimo fotogramma di ognuna è il primo della successiva (03/12, Flow Omni 720p):
-// 1-120 sala mostre → tavolo del progetto · 121-240 la mano porta la piastrella dal progetto alla posa · 241-360 la camera si alza sulla cucina finita
-const film = $('#mestiere'), fSeq = new Seq($('#filmCv'), './img/v9/seq/home', range(1, 390));
-const chaps = $$('.chap'), fDots = $$('#filmDots i'), HOLD = [0, 119, 239, 389];
+// 1-120 sala mostre → tavolo del progetto · 121-311 la mano del posatore porta la cementina dal tavolo alla posa (Veo) · 312-492 la camera si alza sulla stanza finita (Veo)
+const film = $('#mestiere'), fSeq = new Seq($('#filmCv'), './img/v10/seq/home', range(1, 492));
+const chaps = $$('.chap'), fDots = $$('#filmDots i'), HOLD = [0, 119, 310, 491];
 // fermate del film: ogni titolo sta "sopra" (già passato, -1), "in scena" (0) o "sotto" (in arrivo, 1)
 function chapAt(pos) { chaps.forEach((ch, k) => { ch.classList.toggle('on', k === pos); ch.style.setProperty('--d', k < pos ? -1 : k > pos ? 1 : 0); });
   fDots.forEach((d, k) => d.classList.toggle('on', k === Math.round(pos))); $('#filmHint').classList.toggle('gone', pos !== 0); }
@@ -907,7 +907,7 @@ function filmGo(dir) {
     fl.active = false; chapAt(dir > 0 ? HOLD.length : -1);
     lenis.scrollTo(filmTop() + dir * innerHeight, { duration: 1.3, easing: eio, force: true }); return; }
   const a = HOLD[fl.idx], b = HOLD[to];
-  const fast = Math.min(fl.idx, to) === 0 ? .45 : .75;   // dal 1° al 2° capitolo più veloce (Daniele, 03/12)
+  const fast = Math.min(fl.idx, to) === 0 ? .45 : .5;   // dal 1° al 2° capitolo più veloce (Daniele, 03/12)
   fl.flight = { a, b, to, t0: now, dur: Math.max(1500, Math.abs(b - a) / 24 * 1000 * fast) };
   chapAt(fl.idx + dir * .5);
 }
