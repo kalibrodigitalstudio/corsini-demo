@@ -411,6 +411,85 @@
   .h-tri .hero .in { z-index: 5; width: min(560px, 38vw); }
   .h-tri .hero h1 { font-size: clamp(44px, min(5.6vw, 10vh), 104px); }
 
+
+  /* ===== hero B senza nero (04/12): tre sfondi ===== */
+  /* comune agli sfondi chiari: testo scuro, barra scura, marche scure */
+  .hv-light .hero { color: var(--ink); }
+  .hv-light .hero p.lead { color: var(--ink2); }
+  .hv-light .hero h1 .it { color: var(--red); }
+  .hv-light .hero .lnk { color: var(--ink); }
+  .hv-light .rating { background: rgba(255,255,255,.55); border-color: rgba(21,19,17,.12); color: var(--ink); }
+  .hv-light .top.on-hero { color: var(--ink); background: linear-gradient(180deg, rgba(250,248,244,.7), rgba(250,248,244,0)); }
+  .hv-light .top.on-hero .logo span { color: #1e1c1b; }
+  .hv-light .brands { border-top-color: var(--line); background: rgba(250,248,244,.62); }
+  .hv-light .brands .row img { filter: brightness(0); opacity: .62; }
+  .hv-light .hv-wall .tile { box-shadow: 0 22px 40px -22px rgba(60,40,20,.45), 0 0 0 1px rgba(21,19,17,.05); }
+  /* 1 · calce: intonaco caldo, con una grana leggera */
+  .mb-calce .hero { background: radial-gradient(120% 90% at 80% 30%, #F7F3EC 0%, #EDE6DB 70%), #EDE6DB; }
+  .mb-calce .hero::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .44 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .mb-calce .hero::before { background: linear-gradient(90deg, #EFE9DF 0%, rgba(239,233,223,.96) 42%, rgba(239,233,223,0) 56%), linear-gradient(0deg, rgba(239,233,223,.6) 0%, rgba(239,233,223,0) 22%); }
+  /* 2 · rosso Corsini: il rosso del marchio, testo bianco, pulsante bianco */
+  .mb-rosso .hero { background: radial-gradient(110% 100% at 78% 35%, #DC1F26 0%, #B80F17 75%); }
+  .mb-rosso .hero::before { background: linear-gradient(90deg, #BC1018 0%, rgba(188,16,24,.95) 42%, rgba(188,16,24,0) 56%), linear-gradient(0deg, rgba(120,8,12,.45) 0%, rgba(120,8,12,0) 24%); }
+  .mb-rosso .hero h1 .it { color: #FAF8F4; }
+  .mb-rosso .hero .eyebrow::before { outline-color: #fff; }
+  .mb-rosso .hero .acts .btn { background: #fff; color: var(--ink); } .mb-rosso .hero .acts .btn::after { background: var(--ink); } .mb-rosso .hero .acts .btn:hover { color: #fff; }
+  .mb-rosso .rating { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+  .mb-rosso .top.on-hero { background: linear-gradient(180deg, rgba(120,8,12,.35), rgba(120,8,12,0)); }
+  .mb-rosso .top.on-hero .btn { background: #fff; color: var(--ink); }
+  .mb-rosso .top.on-hero .logo .rd { fill: #fff; } .mb-rosso .top.on-hero .logo .wh { fill: var(--red); stroke: rgba(255,255,255,.6); }
+  .mb-rosso .brands { background: rgba(120,8,12,.28); border-top-color: rgba(255,255,255,.2); }
+  .mb-rosso .hv-wall .tile { box-shadow: 0 22px 40px -20px rgba(70,0,4,.65); }
+  /* 3 · scacchiera: la parete dei campioni sopra un pavimento a scacchi chiaro in prospettiva, come la sala mostre e il logo */
+  .mb-scacchi .hero { background: linear-gradient(180deg, #F4EFE7 0%, #EAE3D8 58%, #DED4C6 58.4%); }
+  .mb-scacchi .hero::after { content: ''; position: absolute; z-index: 0; left: -80%; right: -80%; bottom: 0; height: 58%; pointer-events: none;
+    background: repeating-conic-gradient(#FBF8F3 0 25%, #BCAE98 0 50%) 0 0 / 150px 150px;
+    transform: perspective(560px) rotateX(60deg); transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(0deg, #000 70%, transparent 100%); mask-image: linear-gradient(0deg, #000 70%, transparent 100%); }
+  .mb-scacchi .hero::before { background: linear-gradient(90deg, #F1EBE2 0%, rgba(241,235,226,.94) 40%, rgba(241,235,226,0) 56%); }
+  .mb-scacchi .hv-wall { bottom: 30%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%); }
+  .mb-scacchi .hero::before { z-index: 1; }
+  .mb-scacchi .hero .hv-wall { z-index: 2; }
+  .mb-scacchi .brands { background: rgba(250,248,244,.4); }
+  .hsw a { white-space: nowrap; }
+  @media (max-width: 960px) {
+    .hv-muro .hv-wall { left: 0; opacity: .5; }
+    .mb-calce .hero::before { background: linear-gradient(0deg, #EFE9DF 0%, rgba(239,233,223,.94) 48%, rgba(239,233,223,.2) 78%, rgba(239,233,223,.55) 100%); }
+    .mb-scacchi .hero::before { background: linear-gradient(0deg, #F1EBE2 0%, rgba(241,235,226,.94) 48%, rgba(241,235,226,.2) 78%, rgba(241,235,226,.55) 100%); }
+    .mb-rosso .hero::before { background: linear-gradient(0deg, #B80F17 0%, rgba(184,15,23,.94) 48%, rgba(184,15,23,.2) 78%, rgba(184,15,23,.5) 100%); }
+    .hv-light .top.on-hero { background: rgba(250,248,244,.6); }
+    .hsw { gap: 2px; font-size: 10px; } .hsw a { padding: 6px 8px; }
+    .hv-muro .hero .in { width: auto; }
+    .hv-muro .hero h1 { font-size: clamp(42px, 12.6vw, 72px); }
+    .mb-scacchi .hv-wall { bottom: 0; }
+    .mb-scacchi .hero::before { z-index: 2; }
+  }
+
+  /* ===== hero B, parete intera (04/12): le mattonelle scorrono da bordo a bordo, il testo ci sta dentro ===== */
+  .mw .hv-muro .hv-wall, .mw.hv-muro .hv-wall { left: 0; right: 0; padding: 0; gap: 14px; margin: 0 -7px; }
+  .mw .hv-wall .tile span { display: none; }
+  /* sfumato: dietro il testo le mattonelle si sciolgono nella calce (sfocate e schiarite, senza linea) */
+  .mw-sfumato .hero::before { z-index: 2; background: radial-gradient(ellipse 62% 92% at 20% 56%, rgba(239,233,223,.97) 0%, rgba(239,233,223,.92) 34%, rgba(239,233,223,.55) 56%, rgba(239,233,223,0) 78%), linear-gradient(0deg, rgba(239,233,223,.75) 0%, rgba(239,233,223,0) 20%);
+    -webkit-backdrop-filter: blur(7px) saturate(.85); backdrop-filter: blur(7px) saturate(.85);
+    -webkit-mask-image: radial-gradient(ellipse 70% 100% at 20% 56%, #000 40%, transparent 80%), linear-gradient(0deg, #000, transparent 22%); mask-image: radial-gradient(ellipse 70% 100% at 20% 56%, #000 40%, transparent 80%), linear-gradient(0deg, #000, transparent 22%); }
+  .mw-sfumato .hero .in { z-index: 3; }
+  /* lastra: mattonelle piene ovunque, il testo su una lastra di vetro smerigliato chiaro */
+  .mw-lastra .hero::before { background: linear-gradient(0deg, rgba(239,233,223,.7) 0%, rgba(239,233,223,0) 18%), linear-gradient(180deg, rgba(239,233,223,.55) 0%, rgba(239,233,223,0) 16%); }
+  .mw-lastra .hero .in { top: 50%; bottom: auto; transform: translateY(calc(-50% + 4px)); width: min(600px, 44vw); padding: clamp(26px, 4.6vh, 44px) clamp(28px, 3vw, 46px); border-radius: 24px;
+    background: rgba(250,248,244,.8); -webkit-backdrop-filter: blur(20px) saturate(1.15); backdrop-filter: blur(20px) saturate(1.15);
+    box-shadow: 0 50px 90px -40px rgba(60,40,20,.55), 0 0 0 1px rgba(255,255,255,.6) inset; }
+  .mw-lastra .hero h1 { font-size: clamp(40px, min(4.4vw, 9vh), 92px); margin: 18px 0 16px; }
+  .mw-lastra .hero .acts { margin-top: 22px; }
+  @media (max-width: 960px) {
+    .mw.hv-muro .hv-wall { opacity: 1; }
+    .mw-sfumato .hero::before { background: linear-gradient(0deg, rgba(239,233,223,.98) 0%, rgba(239,233,223,.93) 46%, rgba(239,233,223,.4) 66%, rgba(239,233,223,0) 82%);
+      -webkit-mask-image: linear-gradient(0deg, #000 50%, transparent 80%); mask-image: linear-gradient(0deg, #000 50%, transparent 80%); }
+    .mw-lastra .hero .in { top: auto; bottom: 74px; left: 12px; right: 12px; width: auto; transform: none; padding: 22px 20px; border-radius: 20px; }
+    .mw-lastra .hero h1 { font-size: clamp(38px, 11.4vw, 64px); margin: 12px 0 12px; }
+    .mw-lastra .hero p.lead { font-size: 14.5px; }
+    .mw-lastra .hero .acts { margin-top: 16px; }
+  }
   /* ---------- cursore: una piccola piastrella a scacchi con un anello che la segue ---------- */
   .cur { display: none; }
   @media (hover: hover) and (pointer: fine) {
@@ -584,7 +663,7 @@
 </head>
 <body class="lock">
 <span class="proof">Anteprima · immagini e film fatti con Flow dalle loro collezioni</span>
-<nav class="hsw" aria-label="Prima schermata da scegliere"><span>Prima schermata</span><a href="home.html" data-v="">A · Foto</a><a href="home.html?hero=muro" data-v="muro">B · Muro di campioni</a></nav>
+<nav class="hsw" aria-label="Prima schermata da scegliere"><span>Prima schermata</span><a href="home.html" data-v="">A · Foto</a><a href="home.html?hero=muro&amp;muro=sfumato" data-v="muro" data-w="sfumato">B · Sfumato</a><a href="home.html?hero=muro&amp;muro=lastra" data-v="muro" data-w="lastra">B · Lastra</a></nav>
 <div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
 
 <div class="loader" id="loader" aria-hidden="true"><div class="mk"><svg viewBox="0 0 122 38" id="ldMark"></svg><p class="yr"><span id="ldY">1953</span> · CAPRIOLO</p></div></div>
@@ -868,7 +947,12 @@ if (isTri && matchMedia('(hover: hover)').matches && !reduce) { const tps = $$('
 /* ===== idee per la hero: ?hero=fasce | muro | striscia | panorama ===== */
 const HV = new URLSearchParams(location.search).get('hero') || '';
 if (HV) document.documentElement.classList.add('hv-' + HV);
-$$('.hsw a').forEach((a) => a.classList.toggle('on', a.dataset.v === HV));
+const MB = HV === 'muro' ? (['calce', 'rosso', 'scacchi'].includes(new URLSearchParams(location.search).get('sfondo')) ? new URLSearchParams(location.search).get('sfondo') : 'calce') : '';
+if (MB) document.documentElement.classList.add('mb-' + MB, ...(MB === 'rosso' ? [] : ['hv-light']));
+// parete intera (niente stacco tra mattonelle e sfondo): sfumata dietro il testo, oppure testo su una lastra di vetro
+const MW = HV === 'muro' && !new URLSearchParams(location.search).get('sfondo') ? (new URLSearchParams(location.search).get('muro') === 'lastra' ? 'lastra' : 'sfumato') : '';
+if (MW) document.documentElement.classList.add('mw', 'mw-' + MW);
+$$('.hsw a').forEach((a) => a.classList.toggle('on', a.dataset.v === HV && (MW ? a.dataset.w === MW : (a.dataset.b || '') === MB)));
 const fineHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const damp = (a, b, k) => a + (b - a) * k;
 
@@ -937,13 +1021,14 @@ const SAMPLES = [
 ].map(([n, t]) => ({ img: `./img/v9/sample-${n}.webp`, t }));
 async function muroStart() {
   const wall = $('#hvWall'), list = SAMPLES.length ? SAMPLES : COLL.map((c) => ({ img: `./img/v9/thumb-${c.img}.webp`, t: `${c.brand} · ${c.name}` }));
-  const NCOL = innerWidth > 900 ? 4 : 3, speed = [.32, -.24, .4, -.3];
+  const full = document.documentElement.classList.contains('mw');
+  const NCOL = full ? Math.max(3, Math.round(innerWidth / 215)) : innerWidth > 900 ? 4 : 3, speed = [.32, -.24, .4, -.3, .36, -.27, .29, -.35, .38, -.22];
   wall.innerHTML = Array.from({ length: NCOL }, (_, c) => { const mine = list.filter((_, i) => i % NCOL === c), seq = mine.length ? mine : list;
     const html = seq.concat(seq).concat(seq).map((s) => `<div class="tile" style="background-image:url(${s.img})"><span>${s.t}</span></div>`).join(''); return `<div class="col">${html}</div>`; }).join('');
   const cols = $$('.col', wall), off = cols.map(() => 0);
   let mx = 0; if (fineHover) addEventListener('pointermove', (e) => { mx = e.clientY / innerHeight - .5; }, { passive: true });
   (function fr() { requestAnimationFrame(fr); if (!heroVisible || reduce) return;
-    cols.forEach((c, k) => { const third = c.scrollHeight / 3; off[k] += speed[k % 4] * (1 + mx * .6); if (off[k] < -third) off[k] += third; if (off[k] > 0) off[k] -= third; c.style.transform = `translate3d(0,${(off[k] - (speed[k % 4] > 0 ? third : 0)).toFixed(1)}px,0)`; }); })();
+    cols.forEach((c, k) => { const third = c.scrollHeight / 3; off[k] += speed[k % speed.length] * (1 + mx * .6); if (off[k] < -third) off[k] += third; if (off[k] > 0) off[k] -= third; c.style.transform = `translate3d(0,${(off[k] - (speed[k % speed.length] > 0 ? third : 0)).toFixed(1)}px,0)`; }); })();
 }
 
 /* 4 · PANORAMA — una sola ripresa larga che attraversa la casa, stanza dopo stanza (riempito quando arrivano le immagini) */
