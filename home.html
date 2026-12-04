@@ -55,9 +55,16 @@
   .top.on-dark .logo span, .top.on-hero .logo span { color: #fff; }
 
   /* ---------- caricamento ---------- */
-  .loader { position: fixed; inset: 0; z-index: 1210; display: grid; place-items: center; pointer-events: none; }
-  .loader .mk { display: grid; justify-items: center; gap: 28px; }
-  .loader svg { width: 230px; overflow: visible; }
+  .loader { position: fixed; inset: 0; z-index: 1210; display: grid; place-items: center; pointer-events: none; background: var(--white); }
+  .loader .mk { display: grid; justify-items: stretch; gap: 30px; }
+  .loader .lg { display: flex; align-items: center; gap: 22px; }
+  .loader svg { width: 150px; flex: none; overflow: visible; }
+  .loader .wm { display: grid; gap: 5px; font-family: 'Montserrat', sans-serif; font-size: 32px; line-height: 1; letter-spacing: .02em; color: #1e1c1b; }
+  .loader .wm b { font-weight: 700; } .loader .wm em { font-style: normal; font-weight: 400; }
+  .loader .wm > * { opacity: 0; }
+  .loader .bar { height: 2px; border-radius: 2px; background: rgba(21,19,17,.1); overflow: hidden; }
+  .loader .bar i { display: block; height: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
+  @media (max-width: 600px) { .loader svg { width: 104px; } .loader .wm { font-size: 22px; gap: 4px; } .loader .lg { gap: 15px; } .loader .mk { gap: 24px; } }
   .loader svg path { opacity: 0; }
   .loader .rd { fill: var(--red); } .loader .wh { fill: #fff; stroke: #EE8A8F; stroke-width: .35; } .loader .sp { fill: none; stroke: var(--red); stroke-width: .55; stroke-linecap: round; }
   .loader .yr { font: 800 13px/1 'Archivo'; font-stretch: 85%; letter-spacing: .32em; font-variant-numeric: tabular-nums; }
@@ -664,7 +671,7 @@
 <body class="lock">
 <div class="cur gone" id="cur" aria-hidden="true"><span class="ring"><i></i><b>Tocca</b></span><span class="dot"><i></i></span></div>
 
-<div class="loader" id="loader" aria-hidden="true"><div class="mk"><svg viewBox="0 0 122 38" id="ldMark"></svg></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="mk"><div class="lg"><svg viewBox="0 0 122 38" id="ldMark"></svg><span class="wm"><b>CORSINI</b><em>CERAMICHE</em></span></div><div class="bar"><i id="ldBar"></i></div></div></div>
 <div class="curtain" id="curtain" aria-hidden="true"></div>
 
 <header class="top on-hero" id="top">
@@ -887,10 +894,19 @@ row.innerHTML = LOGHI.map(logoImg).join('') + LOGHI.map(logoImg).join('');
 const ldP = $$('#ldMark path[data-r]');
 ldP.forEach((p) => { const r = +p.dataset.r, c = +p.dataset.c; anim(p, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 150 + (r * 4 + c) * 55 }); });
 anim($('#ldMark .sp'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1150 });
+$$('#loader .wm > *').forEach((w, k) => anim(w, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 520 + k * 120 }));
+// barra: mai più avanti di quello che è davvero arrivato, e mai più veloce di 1,85 s
+const ldBar = $('#ldBar'), ldT0 = performance.now(); let ldDone = 0, ldTot = 1, ldShow = 0, ldEnd = false;
+(function bar(t) { const want = ldEnd ? 1 : Math.min(ldDone / ldTot, clamp((t - ldT0) / 1850)) * .96;
+  ldShow += (want - ldShow) * (reduce ? 1 : .14); ldBar.style.transform = `scaleX(${ldShow.toFixed(4)})`; if ($('#loader')) requestAnimationFrame(bar); })(ldT0);
 const curtain = $('#curtain'), NC = innerWidth > 900 ? 10 : 5; curtain.style.setProperty('--cs', `${innerWidth / NC / 2}px`);
 curtain.innerHTML = '<i></i>'.repeat(NC);
 const heroSt = new Stage($('#heroCv'), { fx: .5, fy: .62 });
-Promise.all([document.fonts.ready, heroSt.show(IMG(COLL[0].img)), wait(reduce ? 0 : 1850)]).then(async () => {
+setTimeout(() => {   // dopo che il resto dello script ha definito campioni e prima schermata
+  const tasks = [document.fonts.ready, ...(HV === 'muro' ? SAMPLES.slice(0, 24).map((x) => loadImg(x.img)) : [heroSt.show(IMG(COLL[0].img))])];
+  ldTot = tasks.length; tasks.forEach((p) => p.then(() => ldDone++, () => ldDone++));
+  Promise.all([Promise.all(tasks), wait(reduce ? 0 : 1850)]).then(async () => {
+  ldEnd = true; await wait(reduce ? 0 : 420);
   setColl(0);
   await anim($('#loader .mk'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(30px) scale(.96)' }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)' }).finished;
   $('#loader').remove(); document.body.classList.remove('lock'); heroIn(); fitFilm();
@@ -898,7 +914,8 @@ Promise.all([document.fonts.ready, heroSt.show(IMG(COLL[0].img)), wait(reduce ? 
   await Promise.all($$('i', curtain).map((c, k) => anim(c, [{ transform: 'translateY(0)' }, { transform: 'translateY(calc(100% + var(--cs)))' }], { duration: 1150, delay: Math.abs(k - (NC - 1) / 2) * 70, easing: 'cubic-bezier(.7,0,.2,1)' }).finished));
   curtain.remove(); startHero();
   if (location.hash.length > 1 && $(location.hash)) goTo(location.hash);
-});
+  });
+}, 0);
 function heroIn() {
   $$('.hero h1 .ln > span').forEach((s, i) => anim(s, [{ transform: 'translateY(140%)' }, { transform: 'none' }], { duration: 1300, delay: 380 + i * 110 }));
   $$('.hero .eyebrow, .hero .lead, .hero .acts, .hero .rating, .hero .coll, .brands').forEach((s, i) => anim(s, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 600 + i * 100 }));
