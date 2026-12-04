@@ -54,18 +54,48 @@ export function reveal(root = document) {
 export const cover = (cv, img, fx = .5, fy = .5) => { const W = cv.width, H = cv.height, s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s; return [(W - w) * fx, (H - h) * fy, w, h]; };
 export class Seq {
   constructor(cv, srcs) {
-    this.cv = cv; this.ctx = cv.getContext('2d'); this.srcs = srcs; this.imgs = []; this.target = 0; this.cur = 0; this.dirty = true; this.loaded = 0;
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.srcs = srcs; this.imgs = []; this.bmp = new Map(); this.pend = new Set();
+    this.target = 0; this.cur = 0; this.dirty = true; this.loaded = 0; this.dir = 1; this.prev = 0;
+    // sui telefoni i fotogrammi decodificati sono più piccoli: meno memoria
+    this.rw = innerWidth < 900 ? 960 : 0;
     new ResizeObserver(() => this.fit()).observe(cv); this.fit();
-    const seen = new Set(), order = []; [8, 4, 2, 1].forEach((st) => { for (let i = 0; i < srcs.length; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
-      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { this.imgs[i] = im; this.loaded++; this.dirty = true; next(); }); }; im.onerror = next; im.src = srcs[i]; };
+    // prima un fotogramma ogni 16, poi si riempie: si vede subito qualcosa. Nessuna attesa tra uno e l'altro.
+    // poi si scaricano prima i fotogrammi dove il film sta andando (non sparsi su tutto il film)
+    const N = srcs.length, req = new Uint8Array(N), coarse = []; for (let i = 0; i < N; i += 16) coarse.push(i); coarse.push(N - 1); let ci = 0;
+    const pick = () => { while (ci < coarse.length) { const i = coarse[ci++]; if (!req[i]) return i; }
+      const c = Math.round(this.target), dir = this.dir || 1;
+      for (let d = 0; d < 120; d++) { const i = c + d * dir; if (i >= 0 && i < N && !req[i]) return i; }
+      for (let d = 0; d < N; d++) for (const i of [c + d * dir, c - d * dir]) if (i >= 0 && i < N && !req[i]) return i;
+      return -1; };
+    const next = () => { const i = pick(); if (i < 0) return; req[i] = 1;
+      fetch(srcs[i]).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) { this.imgs[i] = b; this.loaded++; this.dirty = true; } next(); }, next); };
     for (let n = 0; n < 6; n++) next();
   }
+  // pronto da disegnare (già decodificato) lì o accanto
+  has(v) { const i = Math.round(v); return this.bmp.has(i) || this.bmp.has(i - 1) || this.bmp.has(i + 1); }
   fit() { const r = this.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); this.cv.width = Math.max(2, Math.round(r.width * d)); this.cv.height = Math.max(2, Math.round(r.height * d)); this.dirty = true; }
-  near(i) { i = Math.max(0, Math.min(this.srcs.length - 1, i)); for (let d = 0; d < this.srcs.length; d++) { if (this.imgs[i - d]) return this.imgs[i - d]; if (this.imgs[i + d]) return this.imgs[i + d]; } return null; }
-  tick(dt) { const k = reduce ? 1 : 1 - Math.pow(1 - .12, dt / 16.7); this.cur += (this.target - this.cur) * k; if (Math.abs(this.target - this.cur) < .02) this.cur = this.target;
+  // finestra di fotogrammi pronti: 56 avanti nella direzione del film, 10 dietro
+  pump() {
+    const c = Math.round(this.cur), N = this.srcs.length, AHEAD = 56, BACK = 10;
+    if (Math.abs(this.target - this.cur) > .5) this.dir = this.target > this.cur ? 1 : -1; else if (c !== this.prev) this.dir = c > this.prev ? 1 : -1;
+    this.prev = c;
+    const lo = Math.max(0, this.dir > 0 ? c - BACK : c - AHEAD), hi = Math.min(N - 1, this.dir > 0 ? c + AHEAD : c + BACK);
+    for (const [i, b] of this.bmp) if (i < lo - 8 || i > hi + 8) { b.close && b.close(); this.bmp.delete(i); }
+    for (let d = 0; d <= AHEAD && this.pend.size < 4; d++) for (const i of d ? [c + d * this.dir, c - d * this.dir] : [c]) {
+      if (this.pend.size >= 4 || i < lo || i > hi || this.bmp.has(i) || this.pend.has(i) || !this.imgs[i]) continue;
+      this.pend.add(i);
+      const opt = this.rw ? { resizeWidth: this.rw, resizeHeight: Math.round(this.rw * 9 / 16), resizeQuality: 'high' } : undefined;
+      createImageBitmap(this.imgs[i], opt).then((b) => { this.pend.delete(i); const cc = Math.round(this.cur); if (Math.abs(i - cc) > AHEAD + 16) { b.close && b.close(); return; } b.__src = this.srcs[i]; this.bmp.set(i, b); this.dirty = true; }, () => this.pend.delete(i));
+    }
+  }
+  // il fotogramma da disegnare: quello pronto più vicino; se nessuno è pronto vicino, l'immagine scaricata più vicina
+  near(i) { const N = this.srcs.length; i = Math.max(0, Math.min(N - 1, i));
+    for (let d = 0; d <= 6; d++) { if (this.bmp.has(i - d * this.dir)) return this.bmp.get(i - d * this.dir); if (this.bmp.has(i + d * this.dir)) return this.bmp.get(i + d * this.dir); }
+    let best = null, bd = 1e9; for (const [k, b] of this.bmp) { const dd = Math.abs(k - i); if (dd < bd) { bd = dd; best = b; } } return best; }
+  tick(dt) { this.pump(); const k = reduce ? 1 : 1 - Math.pow(1 - .12, dt / 16.7); this.cur += (this.target - this.cur) * k; if (Math.abs(this.target - this.cur) < .02) this.cur = this.target;
     const key = this.cur.toFixed(2); if (!this.dirty && key === this.key) return; this.key = key; this.dirty = false; this.draw(this.cur); }
-  draw(v) { const i = Math.floor(v), f = v - i, a = this.near(i), b = f > .02 ? this.near(i + 1) : null; if (!a) return;
+  // tra due fotogrammi una dissolvenza, ma solo se tutti e due sono già pronti (niente decodifiche mentre si disegna)
+  draw(v) { const i = Math.floor(v), f = v - i, a = this.near(i), b = f > .02 && this.bmp.has(i + 1) && this.bmp.has(i) ? this.bmp.get(i + 1) : null; if (!a) return;
     const c = this.ctx; c.globalAlpha = 1; c.drawImage(a, ...cover(this.cv, a)); if (b && b !== a) { c.globalAlpha = f; c.drawImage(b, ...cover(this.cv, b)); c.globalAlpha = 1; } }
 }
 

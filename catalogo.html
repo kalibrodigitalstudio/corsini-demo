@@ -81,7 +81,7 @@
   <section class="phead">
     <p class="eyebrow">Catalogo</p>
     <h1><span class="ln"><span>Le nostre</span></span><span class="ln"><span>collezioni,</span></span><span class="ln"><span class="it">materiale per materiale.</span></span></h1>
-    <p class="lead" data-in>Le collezioni che abbiamo scelto e posato negli anni, divise per materiale e per marca. Le vedi in sala mostre accanto a tante altre: se cerchi qualcosa che qui non c'è, chiedicelo. <span class="todo">elenco dalle schede del vecchio sito: marchi e collezioni attivi oggi da confermare</span></p>
+    <p class="lead" data-in>Le collezioni che abbiamo scelto e posato negli anni, divise per materiale e per marca. Le vedi in sala mostre accanto a tante altre: se cerchi qualcosa che qui non c'è, chiedicelo.</p>
   </section>
 
   <div class="tools" id="tools">
@@ -107,7 +107,7 @@
 
 <footer>
   <div class="r1"><a class="logo" href="home.html"><svg viewBox="0 0 122 38" class="mark" aria-hidden="true"></svg><span><b>CORSINI</b><em>CERAMICHE</em></span></a><p class="motto2">Esperienza, qualità e competenza.</p></div>
-  <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · P.IVA <span class="todo">da chiedere</span> · Privacy · Cookie</span></div>
+  <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · Privacy · Cookie</span></div>
 </footer>
 
 <script type="module">
@@ -127,7 +127,7 @@ $('#list').innerHTML = FAMIGLIE.map((f) => `<section class="fam" id="${f.slug}" 
   ${CAT[f.k] ? `<div class="brands">${byBrand(CAT[f.k]).map(([b, cs]) => `<article class="brand" data-in>
     <div class="bh">${BRAND_LOGO[b] ? `<img src="./img/loghi/${BRAND_LOGO[b]}.webp" alt="${esc(b)}" loading="lazy">` : `<b>${esc(b)}</b>`}<small>${cs.length} ${cs.length === 1 ? 'collezione' : 'collezioni'}</small></div>
     <ul>${cs.map((c) => `<li data-t="${esc((b + ' ' + c).toLowerCase())}"><span class="ci"><em style="font-style:normal">${esc(c)}</em></span></li>`).join('')}</ul>
-  </article>`).join('')}</div>` : `<div class="bagno" data-in><p>Mobili, sanitari, box doccia e rubinetteria li scegli in sala mostre insieme ai rivestimenti, così il bagno è progettato tutto insieme. <span class="todo">marche e collezioni di arredo bagno da chiedere</span></p><a class="btn" href="contatti.html">Prenota una visita <i></i></a></div>`}
+  </article>`).join('')}</div>` : `<div class="bagno" data-in><p>Mobili, sanitari, box doccia e rubinetteria li scegli in sala mostre insieme ai rivestimenti, così il bagno è progettato tutto insieme.</p><a class="btn" href="contatti.html">Prenota una visita <i></i></a></div>`}
 </section>`).join('');
 
 $('#logos').innerHTML = LOGHI.map(([f]) => `<span data-in><img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy"></span>`).join('');
