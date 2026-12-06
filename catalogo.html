@@ -6,67 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogo · Corsini Ceramiche, Capriolo (BS)</title>
 <meta name="description" content="Il catalogo di Corsini Ceramiche: gres e ceramica, parquet, sughero, pietra e cotto, mosaico e arredo bagno, divisi per materiale e per marca.">
-<!-- ANTEPRIMA PAGINA CATALOGO (03/12/2026). Collezioni dalle schede "Lavori" del vecchio sito: da aggiornare con la sala mostre. -->
 <link rel="icon" type="image/png" href="./img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css">
-<style>
-  /* barra dei filtri: resta sotto la barra del sito mentre scorri */
-  .tools { position: sticky; top: var(--hh); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); background: rgba(250,248,244,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-  .fams { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .fams a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 99px; font-weight: 600; font-size: 14px; color: var(--ink2); transition: background-color .35s, color .35s; }
-  .fams a small { font-weight: 500; color: var(--mute); transition: color .35s; }
-  .fams a:hover { background: var(--paper); }
-  .fams a.on { background: var(--ink); color: #fff; } .fams a.on small { color: rgba(255,255,255,.65); }
-  .search { position: relative; flex: none; width: min(340px, 34vw); }
-  .search input { width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font: 400 15px 'Albert Sans'; color: var(--ink); }
-  .search input:focus { outline: none; border-color: var(--ink); }
-  .search::before { content: ''; position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -8px; border: 1.6px solid var(--mute); border-radius: 50%; }
-  .search::after { content: ''; position: absolute; left: 27px; top: 50%; width: 6px; height: 1.6px; margin-top: 3px; background: var(--mute); transform: rotate(45deg); }
-
-  .fam { padding: clamp(70px, 11vh, 120px) var(--pad) 20px; scroll-margin-top: calc(var(--hh) + 72px); }
-  .fam .hd { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; padding-bottom: 30px; border-bottom: 1px solid var(--ink); margin-bottom: 26px; }
-  .fam h2 { font-size: clamp(44px, 5.4vw, 92px); }
-  .fam h2 small { display: block; margin-top: 12px; font: italic 400 24px/1 'Instrument Serif'; text-transform: none; letter-spacing: 0; color: var(--red); }
-  .fam .hd p { max-width: 34em; color: var(--ink2); font-size: 17px; }
-  .brands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .brand { display: flex; flex-direction: column; padding: 24px 24px 22px; border-radius: 8px; background: #fff; border: 1px solid #E6E0D6; transition: border-color .35s, box-shadow .5s var(--out), transform .5s var(--out); }
-  .brand:hover { border-color: #CFC6B8; box-shadow: 0 24px 40px -30px rgba(40,24,10,.45); transform: translateY(-3px); }
-  .brand .bh { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
-  .brand .bh img { height: 30px; width: auto; max-width: 70%; object-fit: contain; object-position: left; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; transition: filter .4s; }
-  .brand:hover .bh img { filter: none; }
-  .brand .bh b { font: 800 20px/1 'Archivo'; font-stretch: 85%; text-transform: uppercase; }
-  .brand .bh small { flex: none; font-size: 12.5px; color: var(--mute); }
-  .brand ul { list-style: none; display: grid; gap: 2px; }
-  .brand li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; margin: 0 -10px; border-radius: 6px; font-size: 15px; color: var(--ink2); transition: background-color .3s, color .3s; }
-  .brand li a span { font-size: 12px; font-weight: 600; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .4s var(--out); white-space: nowrap; }
-  .brand li a:hover { background: var(--paper); color: var(--ink); }
-  .brand li a:hover span { opacity: 1; transform: none; }
-  .brand li .ci { display: block; padding: 8px 0; font-size: 15px; color: var(--ink2); }
-  .brand mark { background: #FBE3B0; color: inherit; border-radius: 2px; }
-  .bagno { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border-radius: 8px; background: var(--paper); }
-  .bagno p { max-width: 40em; color: var(--ink2); }
-  .none { display: none; padding: 60px var(--pad); font-size: 18px; color: var(--ink2); }
-  .none.on { display: block; }
-  .hidden { display: none !important; }
-
-  .wall { padding: clamp(90px, 13vh, 150px) var(--pad); }
-  .wall h2 { font-size: clamp(40px, 4.4vw, 76px); margin: 22px 0 16px; }
-  .wall h2 .it { color: var(--red); }
-  .wall > p { max-width: 38em; color: var(--ink2); margin-bottom: 40px; }
-  .logos { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .logos span { display: grid; place-items: center; height: 96px; padding: 0 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .logos img { max-height: 34px; max-width: 100%; width: auto; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: .85; transition: filter .4s, opacity .4s; }
-  .logos span:hover img { filter: none; opacity: 1; }
-  .ask { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; padding: clamp(90px, 13vh, 140px) var(--pad); background: var(--ink); color: var(--white); }
-  .ask h2 { font-size: clamp(44px, 5vw, 88px); } .ask h2 .it { color: var(--red); }
-  .ask p { color: rgba(250,248,244,.8); font-size: 17px; margin-bottom: 30px; max-width: 32em; }
-  .ask .acts { display: flex; gap: 26px; align-items: center; }
-  .ask .lnk { color: var(--white); }
-  @media (max-width: 960px) { .tools { flex-direction: column; align-items: stretch; } .search { width: 100%; } .fam .hd, .ask { grid-template-columns: 1fr; } .brands { grid-template-columns: 1fr; } .logos { grid-template-columns: repeat(3, 1fr); } .bagno { flex-direction: column; align-items: flex-start; } }
-</style>
+<style>.tools{position:sticky;top:var(--hh);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);background:rgba(250,248,244,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}.fams{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.fams a{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;font-weight:600;font-size:14px;color:var(--ink2);transition:background-color .35s,color .35s}.fams a small{font-weight:500;color:var(--mute);transition:color .35s}.fams a:hover{background:var(--paper)}.fams a.on{background:var(--ink);color:#fff}.fams a.on small{color:rgba(255,255,255,.65)}.search{position:relative;flex:none;width:min(340px,34vw)}.search input{width:100%;height:44px;padding:0 16px 0 42px;border-radius:99px;border:1px solid var(--line);background:#fff;font:400 15px "Albert Sans";color:var(--ink)}.search input:focus{outline:none;border-color:var(--ink)}.search::before{content:"";position:absolute;left:16px;top:50%;width:12px;height:12px;margin-top:-8px;border:1.6px solid var(--mute);border-radius:50%}.search::after{content:"";position:absolute;left:27px;top:50%;width:6px;height:1.6px;margin-top:3px;background:var(--mute);transform:rotate(45deg)}.fam{padding:clamp(70px,11vh,120px) var(--pad) 20px;scroll-margin-top:calc(var(--hh) + 72px)}.fam .hd{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;padding-bottom:30px;border-bottom:1px solid var(--ink);margin-bottom:26px}.fam h2{font-size:clamp(44px,5.4vw,92px)}.fam h2 small{display:block;margin-top:12px;font:italic 400 24px/1 "Instrument Serif";text-transform:none;letter-spacing:0;color:var(--red)}.fam .hd p{max-width:34em;color:var(--ink2);font-size:17px}.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.brand{display:flex;flex-direction:column;padding:24px 24px 22px;border-radius:8px;background:#fff;border:1px solid #E6E0D6;transition:border-color .35s,box-shadow .5s var(--out),transform .5s var(--out)}.brand:hover{border-color:#CFC6B8;box-shadow:0 24px 40px -30px rgba(40,24,10,.45);transform:translateY(-3px)}.brand .bh{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding-bottom:16px;border-bottom:1px dashed var(--line);margin-bottom:14px}.brand .bh img{height:30px;width:auto;max-width:70%;object-fit:contain;object-position:left;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;transition:filter .4s}.brand:hover .bh img{filter:none}.brand .bh b{font:800 20px/1 "Archivo";font-stretch:85%;text-transform:uppercase}.brand .bh small{flex:none;font-size:12.5px;color:var(--mute)}.brand ul{list-style:none;display:grid;gap:2px}.brand li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;margin:0 -10px;border-radius:6px;font-size:15px;color:var(--ink2);transition:background-color .3s,color .3s}.brand li a span{font-size:12px;font-weight:600;color:var(--red);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s var(--out);white-space:nowrap}.brand li a:hover{background:var(--paper);color:var(--ink)}.brand li a:hover span{opacity:1;transform:none}.brand li .ci{display:block;padding:8px 0;font-size:15px;color:var(--ink2)}.brand mark{background:#FBE3B0;color:inherit;border-radius:2px}.bagno{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px;border-radius:8px;background:var(--paper)}.bagno p{max-width:40em;color:var(--ink2)}.none{display:none;padding:60px var(--pad);font-size:18px;color:var(--ink2)}.none.on{display:block}.hidden{display:none!important}.wall{padding:clamp(90px,13vh,150px) var(--pad)}.wall h2{font-size:clamp(40px,4.4vw,76px);margin:22px 0 16px}.wall h2 .it{color:var(--red)}.wall>p{max-width:38em;color:var(--ink2);margin-bottom:40px}.logos{display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.logos span{display:grid;place-items:center;height:96px;padding:0 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.logos img{max-height:34px;max-width:100%;width:auto;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.85;transition:filter .4s,opacity .4s}.logos span:hover img{filter:none;opacity:1}.ask{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;padding:clamp(90px,13vh,140px) var(--pad);background:var(--ink);color:var(--white)}.ask h2{font-size:clamp(44px,5vw,88px)}.ask h2 .it{color:var(--red)}.ask p{color:rgba(250,248,244,.8);font-size:17px;margin-bottom:30px;max-width:32em}.ask .acts{display:flex;gap:26px;align-items:center}.ask .lnk{color:var(--white)}@media(max-width:960px){.tools{flex-direction:column;align-items:stretch}.search{width:100%}.fam .hd,.ask{grid-template-columns:1fr}.brands{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}.bagno{flex-direction:column;align-items:flex-start}}</style>
 <link rel="stylesheet" href="./menu.css">
 </head>
 <body>
@@ -110,50 +55,13 @@
   <div class="r2"><span>Corsini Ceramiche · Via per Calepio 214, 25031 Capriolo (BS) · 030 7364273 · info@corsiniceramiche.it</span><span>Corsini Ceramiche Snc di Corsini Luigi &amp; Simonini Giuseppe · Privacy · Cookie</span></div>
 </footer>
 
-<script type="module">
-import { $, $$, anim, lenis, reveal, reduce } from './site.js';
-import { CAT, LOGHI, BRAND_LOGO, FAMIGLIE } from './catalogo-dati.js';
-
-const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const mail = (b, c) => `mailto:info@corsiniceramiche.it?subject=${encodeURIComponent(`Campione: ${b ? b + ' ' : ''}${c}`)}`;
-// le collezioni di ogni famiglia, raggruppate per marca (la marca vuota = pietre e cotti senza marchio)
-const byBrand = (rows) => { const m = new Map(); rows.forEach(([b, c]) => { const k = b || 'Altre collezioni'; if (!m.has(k)) m.set(k, []); m.get(k).push(c); }); return [...m]; };
-
-$('#fams').innerHTML = `<a href="#tutto" data-f="all" class="on">Tutto <small>${Object.values(CAT).flat().length}</small></a>` +
-  FAMIGLIE.map((f) => `<a href="#${f.slug}" data-f="${f.slug}">${f.n}${CAT[f.k] ? ` <small>${CAT[f.k].length}</small>` : ''}</a>`).join('');
-
-$('#list').innerHTML = FAMIGLIE.map((f) => `<section class="fam" id="${f.slug}" data-f="${f.slug}">
-  <div class="hd"><h2><span class="ln"><span>${f.n}</span></span>${CAT[f.k] ? `<small>${CAT[f.k].length} ${CAT[f.k].length === 1 ? 'collezione' : 'collezioni'}</small>` : ''}</h2><p>${f.p}</p></div>
-  ${CAT[f.k] ? `<div class="brands">${byBrand(CAT[f.k]).map(([b, cs]) => `<article class="brand" data-in>
-    <div class="bh">${BRAND_LOGO[b] ? `<img src="./img/loghi/${BRAND_LOGO[b]}.webp" alt="${esc(b)}" loading="lazy">` : `<b>${esc(b)}</b>`}<small>${cs.length} ${cs.length === 1 ? 'collezione' : 'collezioni'}</small></div>
-    <ul>${cs.map((c) => `<li data-t="${esc((b + ' ' + c).toLowerCase())}"><span class="ci"><em style="font-style:normal">${esc(c)}</em></span></li>`).join('')}</ul>
-  </article>`).join('')}</div>` : `<div class="bagno" data-in><p>Mobili, sanitari, box doccia e rubinetteria li scegli in sala mostre insieme ai rivestimenti, così il bagno è progettato tutto insieme.</p><a class="btn" href="contatti.html">Prenota una visita <i></i></a></div>`}
-</section>`).join('');
-
-$('#logos').innerHTML = LOGHI.map(([f]) => `<span data-in><img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy"></span>`).join('');
-reveal();
-
-/* filtri per materiale: il clic porta alla famiglia, e la voce attiva segue lo scorrimento */
-$$('#fams a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const f = a.dataset.f;
-  lenis.scrollTo(f === 'all' ? '#tools' : `#${f}`, { duration: 1.3, offset: f === 'all' ? -84 : 0 }); }));
-const fams = $$('.fam');
-lenis.on('scroll', () => { let cur = 'all'; fams.forEach((s) => { if (!s.classList.contains('hidden') && s.getBoundingClientRect().top < innerHeight * .4) cur = s.dataset.f; });
-  $$('#fams a').forEach((a) => a.classList.toggle('on', a.dataset.f === cur)); });
-
-/* ricerca: filtra marche e collezioni mentre scrivi, evidenzia le lettere trovate */
-$('#q').addEventListener('input', (e) => { const q = e.target.value.trim().toLowerCase(); let any = false;
-  fams.forEach((s) => { let famAny = false;
-    $$('.brand', s).forEach((b) => { let n = 0; $$('li', b).forEach((li) => { const hit = !q || li.dataset.t.includes(q); li.classList.toggle('hidden', !hit); if (hit) n++;
-        const em = $('em', li), txt = em.textContent; em.innerHTML = q && txt.toLowerCase().includes(q) ? esc(txt).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), (m) => `<mark>${m}</mark>`) : esc(txt); });
-      b.classList.toggle('hidden', n === 0); if (n) famAny = true; });
-    const isBagno = !$('.brand', s); s.classList.toggle('hidden', q ? (isBagno || !famAny) : false); if (famAny || (!q && isBagno)) any = true; });
-  $('#none').classList.toggle('on', !!q && !any); lenis.resize?.(); });
-
-/* arrivo da un link della home (es. catalogo.html#parquet): porta subito alla famiglia giusta */
-if (location.hash && $(location.hash)) { history.scrollRestoration = 'manual';
-  const go = () => { lenis.resize?.(); lenis.scrollTo(location.hash, { immediate: true, force: true }); };
-  requestAnimationFrame(go); setTimeout(go, 300); addEventListener('load', () => setTimeout(go, 50)); }
-</script>
+<script type="module">import{$,$$,anim,lenis,reveal,reduce}from"./site.js";import{CAT,LOGHI,BRAND_LOGO,FAMIGLIE}from"./catalogo-dati.js";const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);const mail=(b,c)=>`mailto:info@corsiniceramiche.it?subject=${encodeURIComponent(`Campione: ${b?b+" ":""}${c}`)}`;const byBrand=rows=>{const m=new Map;rows.forEach(([b,c])=>{const k=b||"Altre collezioni";if(!m.has(k))m.set(k,[]);m.get(k).push(c)});return[...m]};$("#fams").innerHTML=`<a href="#tutto" data-f="all" class="on">Tutto <small>${Object.values(CAT).flat().length}</small></a>`+FAMIGLIE.map(f=>`<a href="#${f.slug}" data-f="${f.slug}">${f.n}${CAT[f.k]?` <small>${CAT[f.k].length}</small>`:""}</a>`).join("");$("#list").innerHTML=FAMIGLIE.map(f=>`<section class="fam" id="${f.slug}" data-f="${f.slug}">
+  <div class="hd"><h2><span class="ln"><span>${f.n}</span></span>${CAT[f.k]?`<small>${CAT[f.k].length} ${CAT[f.k].length===1?"collezione":"collezioni"}</small>`:""}</h2><p>${f.p}</p></div>
+  ${CAT[f.k]?`<div class="brands">${byBrand(CAT[f.k]).map(([b,cs])=>`<article class="brand" data-in>
+    <div class="bh">${BRAND_LOGO[b]?`<img src="./img/loghi/${BRAND_LOGO[b]}.webp" alt="${esc(b)}" loading="lazy">`:`<b>${esc(b)}</b>`}<small>${cs.length} ${cs.length===1?"collezione":"collezioni"}</small></div>
+    <ul>${cs.map(c=>`<li data-t="${esc((b+" "+c).toLowerCase())}"><span class="ci"><em style="font-style:normal">${esc(c)}</em></span></li>`).join("")}</ul>
+  </article>`).join("")}</div>`:`<div class="bagno" data-in><p>Mobili, sanitari, box doccia e rubinetteria li scegli in sala mostre insieme ai rivestimenti, così il bagno è progettato tutto insieme.</p><a class="btn" href="contatti.html">Prenota una visita <i></i></a></div>`}
+</section>`).join("");$("#logos").innerHTML=LOGHI.map(([f])=>`<span data-in><img src="./img/loghi/${f}.webp" alt="${f}" loading="lazy"></span>`).join("");reveal();$$("#fams a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const f=a.dataset.f;lenis.scrollTo(f==="all"?"#tools":`#${f}`,{duration:1.3,offset:f==="all"?-84:0})}));const fams=$$(".fam");lenis.on("scroll",()=>{let cur="all";fams.forEach(s=>{if(!s.classList.contains("hidden")&&s.getBoundingClientRect().top<innerHeight*.4)cur=s.dataset.f});$$("#fams a").forEach(a=>a.classList.toggle("on",a.dataset.f===cur))});$("#q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let any=false;fams.forEach(s=>{let famAny=false;$$(".brand",s).forEach(b=>{let n=0;$$("li",b).forEach(li=>{const hit=!q||li.dataset.t.includes(q);li.classList.toggle("hidden",!hit);if(hit)n++;const em=$("em",li),txt=em.textContent;em.innerHTML=q&&txt.toLowerCase().includes(q)?esc(txt).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig"),m=>`<mark>${m}</mark>`):esc(txt)});b.classList.toggle("hidden",n===0);if(n)famAny=true});const isBagno=!$(".brand",s);s.classList.toggle("hidden",q?isBagno||!famAny:false);if(famAny||!q&&isBagno)any=true});$("#none").classList.toggle("on",!!q&&!any);lenis.resize?.()});if(location.hash&&$(location.hash)){history.scrollRestoration="manual";const go=()=>{lenis.resize?.();lenis.scrollTo(location.hash,{immediate:true,force:true})};requestAnimationFrame(go);setTimeout(go,300);addEventListener("load",()=>setTimeout(go,50))}</script>
 <script type="module" src="./menu.js"></script>
 </body>
 </html>
